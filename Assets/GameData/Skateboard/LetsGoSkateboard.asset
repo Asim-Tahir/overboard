@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: LetsGoSkateboard
   m_EditorClassIdentifier: Assembly-CSharp::Skateboard
   Name: Let's Go Skateboard
-  PreviewPrefab: {fileID: 1361310033449853206, guid: 659a1c03dcdfda04a8a37170f2e10264, type: 3}
-  PlayablePrefab: {fileID: 1361310033449853206, guid: 659a1c03dcdfda04a8a37170f2e10264, type: 3}
+  PreviewPrefab: {fileID: 6505617437473111824, guid: fa46a5e5676234caf993b6793b9bff8d, type: 3}
+  PlayablePrefab: {fileID: 6818118895625521342, guid: b79f42b5e6bff4a7fb8c6a0b4d1677bb, type: 3}
+  WheelMaterial: {fileID: 2100000, guid: 9ef9952876893411f9bd47626c108183, type: 2}
+  BoardMaterial: {fileID: 2100000, guid: 9ef9952876893411f9bd47626c108183, type: 2}
   Speed: 59
   Handling: 52

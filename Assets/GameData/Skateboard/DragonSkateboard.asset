@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: DragonSkateboard
   m_EditorClassIdentifier: Assembly-CSharp::Skateboard
   Name: Dragon Skateboard
-  PreviewPrefab: {fileID: 6475117691310186780, guid: a6966d42a3ec0624c97a95028391dc8d, type: 3}
-  PlayablePrefab: {fileID: 6475117691310186780, guid: a6966d42a3ec0624c97a95028391dc8d, type: 3}
+  PreviewPrefab: {fileID: 6505617437473111824, guid: fa46a5e5676234caf993b6793b9bff8d, type: 3}
+  PlayablePrefab: {fileID: 6818118895625521342, guid: b79f42b5e6bff4a7fb8c6a0b4d1677bb, type: 3}
+  WheelMaterial: {fileID: 2100000, guid: 8cc7ab145f751413eac61b26f0b1c538, type: 2}
+  BoardMaterial: {fileID: 2100000, guid: 8cc7ab145f751413eac61b26f0b1c538, type: 2}
   Speed: 95
   Handling: 92

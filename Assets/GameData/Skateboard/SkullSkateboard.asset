@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: SkullSkateboard
   m_EditorClassIdentifier: Assembly-CSharp::Skateboard
   Name: Skull Skateboard
-  PreviewPrefab: {fileID: 1683282144007041448, guid: 2b44a1aa0a8b0b244b10bb5a2836ad40, type: 3}
-  PlayablePrefab: {fileID: 1683282144007041448, guid: 2b44a1aa0a8b0b244b10bb5a2836ad40, type: 3}
+  PreviewPrefab: {fileID: 6505617437473111824, guid: fa46a5e5676234caf993b6793b9bff8d, type: 3}
+  PlayablePrefab: {fileID: 6818118895625521342, guid: b79f42b5e6bff4a7fb8c6a0b4d1677bb, type: 3}
+  WheelMaterial: {fileID: 2100000, guid: 98e18417f79ba4af8854f60848fedd8c, type: 2}
+  BoardMaterial: {fileID: 2100000, guid: 98e18417f79ba4af8854f60848fedd8c, type: 2}
   Speed: 7
   Handling: 23

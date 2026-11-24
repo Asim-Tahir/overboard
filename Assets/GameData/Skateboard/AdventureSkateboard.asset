@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: AdventureSkateboard
   m_EditorClassIdentifier: Assembly-CSharp::Skateboard
   Name: Adventure Skateboard
-  PreviewPrefab: {fileID: 6460158909610403985, guid: bdec2cd963224e24fa4215ffc158e51e, type: 3}
-  PlayablePrefab: {fileID: 6460158909610403985, guid: bdec2cd963224e24fa4215ffc158e51e, type: 3}
+  PreviewPrefab: {fileID: 6505617437473111824, guid: fa46a5e5676234caf993b6793b9bff8d, type: 3}
+  PlayablePrefab: {fileID: 6818118895625521342, guid: b79f42b5e6bff4a7fb8c6a0b4d1677bb, type: 3}
+  WheelMaterial: {fileID: 2100000, guid: c98f1a6b977a8436c983c049adc3d8ad, type: 2}
+  BoardMaterial: {fileID: 2100000, guid: c98f1a6b977a8436c983c049adc3d8ad, type: 2}
   Speed: 85
   Handling: 65

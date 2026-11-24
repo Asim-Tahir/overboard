@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: OrangeSkateboard
   m_EditorClassIdentifier: Assembly-CSharp::Skateboard
   Name: Orange Skateboard
-  PreviewPrefab: {fileID: 7554161026780883148, guid: dc7e8ce046957754e8dfc6e0a21f9a54, type: 3}
-  PlayablePrefab: {fileID: 7554161026780883148, guid: dc7e8ce046957754e8dfc6e0a21f9a54, type: 3}
+  PreviewPrefab: {fileID: 6505617437473111824, guid: fa46a5e5676234caf993b6793b9bff8d, type: 3}
+  PlayablePrefab: {fileID: 6818118895625521342, guid: b79f42b5e6bff4a7fb8c6a0b4d1677bb, type: 3}
+  WheelMaterial: {fileID: 2100000, guid: fc1169fb67ad047139e2367c308c835d, type: 2}
+  BoardMaterial: {fileID: 2100000, guid: fc1169fb67ad047139e2367c308c835d, type: 2}
   Speed: 86
   Handling: 40

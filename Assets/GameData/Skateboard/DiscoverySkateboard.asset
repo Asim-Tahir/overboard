@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: DiscoverySkateboard
   m_EditorClassIdentifier: Assembly-CSharp::Skateboard
   Name: Discover Skateboard
-  PreviewPrefab: {fileID: 7567757456413496572, guid: dd5699a6b27051142bf2131f688751c0, type: 3}
-  PlayablePrefab: {fileID: 7567757456413496572, guid: dd5699a6b27051142bf2131f688751c0, type: 3}
+  PreviewPrefab: {fileID: 6505617437473111824, guid: fa46a5e5676234caf993b6793b9bff8d, type: 3}
+  PlayablePrefab: {fileID: 6818118895625521342, guid: b79f42b5e6bff4a7fb8c6a0b4d1677bb, type: 3}
+  WheelMaterial: {fileID: 2100000, guid: b2713b0d0ad254e1c9a88feaae8ff2d4, type: 2}
+  BoardMaterial: {fileID: 2100000, guid: b2713b0d0ad254e1c9a88feaae8ff2d4, type: 2}
   Speed: 88
   Handling: 30

@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: 28Skateboard
   m_EditorClassIdentifier: Assembly-CSharp::Skateboard
   Name: 28 Skateboard
-  PreviewPrefab: {fileID: 6599606625183185328, guid: c5ec27bbd66bc2b48ba663e99472b5c6, type: 3}
-  PlayablePrefab: {fileID: 6599606625183185328, guid: c5ec27bbd66bc2b48ba663e99472b5c6, type: 3}
+  PreviewPrefab: {fileID: 6505617437473111824, guid: fa46a5e5676234caf993b6793b9bff8d, type: 3}
+  PlayablePrefab: {fileID: 6818118895625521342, guid: b79f42b5e6bff4a7fb8c6a0b4d1677bb, type: 3}
+  WheelMaterial: {fileID: 2100000, guid: b8e38a6c3b8cc41afbabd80565453e0a, type: 2}
+  BoardMaterial: {fileID: 2100000, guid: b8e38a6c3b8cc41afbabd80565453e0a, type: 2}
   Speed: 59
   Handling: 24
