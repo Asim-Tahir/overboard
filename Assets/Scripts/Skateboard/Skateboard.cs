@@ -10,6 +10,10 @@ public class Skateboard : ScriptableObject
     public GameObject PreviewPrefab;
     public GameObject PlayablePrefab;
 
+    [Header("Customization")]
+    public Material WheelMaterial;
+    public Material BoardMaterial;
+
     [Header("Stats")]
     [Range(1f, 100f)] public float Speed;
     [Range(1f, 100f)] public float Handling;
