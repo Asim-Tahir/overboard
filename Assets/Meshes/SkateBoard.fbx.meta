@@ -39,7 +39,12 @@ ModelImporter:
   - first:
       74: -5649724262000965821
     second: Speed_up
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aiStandardSurface4
+    second: {fileID: 2100000, guid: 85703d9e9f0044f248f1a2c544513783, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -423,7 +428,7 @@ ModelImporter:
     addColliders: 0
     useSRGBMaterialColor: 1
     sortHierarchyByName: 1
-    preBakeConvexCollisionMesh: 1
+    preBakeConvexCollisionMesh: 0
     preBakeTriangleCollisionMesh: 1
     importPhysicalCameras: 1
     importVisibility: 1
