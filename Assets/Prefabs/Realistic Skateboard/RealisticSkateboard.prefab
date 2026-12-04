@@ -1257,6 +1257,7 @@ GameObject:
   - component: {fileID: 3744177203329630790}
   - component: {fileID: 2388776791287488466}
   - component: {fileID: 3578713609513538616}
+  - component: {fileID: 3038489593808890042}
   m_Layer: 6
   m_Name: RealisticSkateboard
   m_TagString: Untagged
@@ -1327,6 +1328,8 @@ MonoBehaviour:
   _ollieNoseStabilizeDelay: 0.2
   _ollieTailOffset: {x: 0, y: 0.21, z: -3.2}
   _ollieNoseOffset: {x: 0, y: 0, z: 1.2}
+  _respawnSmoothDuration: 0.7
+  _respawnHeightOffset: 2
 --- !u!95 &3578713609513538616
 Animator:
   serializedVersion: 7
@@ -1349,6 +1352,23 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &3038489593808890042
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4088756057795746044}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36760cdb821f047ddb1802bfbcab3915, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RealisticSkateboardMaterialController
+  _frontLeftWheelRenderer: {fileID: 7362619752007622289}
+  _frontRightWheelRenderer: {fileID: 2869197675557070969}
+  _backLeftWheelRenderer: {fileID: 7225601798088201196}
+  _backRightWheelRenderer: {fileID: 6241083951753107191}
+  _deckRenderer: {fileID: 5907104144489960834}
 --- !u!1 &4367002050050094956
 GameObject:
   m_ObjectHideFlags: 0
