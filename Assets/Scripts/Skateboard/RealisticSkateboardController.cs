@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Animator))]
-public class SkateboardController : MonoBehaviour, InputSystem_Actions.ISkateboardActions
+public class RealisticSkateboardController : MonoBehaviour, InputSystem_Actions.ISkateboardActions
 {
     #region Animation
     private Animator _animator;
@@ -132,10 +132,12 @@ public class SkateboardController : MonoBehaviour, InputSystem_Actions.ISkateboa
     private void OnEnable()
     {
         InitializeInputActions();
+
         if (_animator == null)
             _animator = GetComponent<Animator>();
 
-        _skateboardActions.Enable();
+        if (_actions != null)
+            _skateboardActions.Enable();
     }
 
     private void OnDisable()

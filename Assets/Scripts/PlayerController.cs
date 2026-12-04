@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour, InputSystem_Actions.IPlayerActions
 {
-    SkateboardController _skateboardControl;
+    RealisticSkateboardController _skateboardControl;
 
     [Header("Inputs")]
     private InputSystem_Actions _actions;
@@ -28,7 +28,7 @@ public class PlayerController : MonoBehaviour, InputSystem_Actions.IPlayerAction
 
     private void Start()
     {
-        _skateboardControl = GetComponentInChildren<SkateboardController>();
+        _skateboardControl = GetComponentInChildren<RealisticSkateboardController>();
     }
 
     private void OnEnable()
