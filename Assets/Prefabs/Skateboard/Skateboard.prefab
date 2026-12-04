@@ -746,9 +746,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6184853710742688260}
-  - component: {fileID: 6921928691194309224}
   - component: {fileID: 6481556014216931338}
-  - component: {fileID: 718536322373632586}
+  - component: {fileID: 6921928691194309224}
   - component: {fileID: 2305776245860964546}
   m_Layer: 0
   m_Name: Skateboard
@@ -787,23 +786,6 @@ Transform:
   - {fileID: 8887350581019609990}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6921928691194309224
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6818118895625521342}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1b80a810f94db4d05ac39d0fed029dc4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SkateboardMaterialController
-  _frontLeftWheelRenderer: {fileID: 887059362676292173}
-  _frontRightWheelRenderer: {fileID: 5127921658388360216}
-  _backLeftWheelRenderer: {fileID: 8440866460998681244}
-  _backRightWheelRenderer: {fileID: 5133460466628153532}
-  _boardRenderer: {fileID: 4883787543120204003}
 --- !u!54 &6481556014216931338
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -831,7 +813,7 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 2
---- !u!114 &718536322373632586
+--- !u!114 &6921928691194309224
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -840,27 +822,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 6818118895625521342}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f9c9b844f35f4376806d2de8487c2b6, type: 3}
+  m_Script: {fileID: 11500000, guid: 1b80a810f94db4d05ac39d0fed029dc4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SkateboardController
-  _centreOfGravityOffset: -0.3
-  _moveAction: {fileID: 607422508464794576, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  _brakeAction: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  _wheelControls: []
-  _maxPushAcceleration: 10
-  _pushRampUp: 5
-  _pushRampDown: 8
-  _maxSpeed: 20
-  _brakeDeceleration: 15
-  _maxLeanAngle: 3
-  _leanStiffness: 0.5
-  _leanDamping: 2
-  _turnResponse: 0.2
-  _groundCheck: {fileID: 8887350581019609990}
-  _groundCheckDistance: 0.2
-  _groundLayers:
-    serializedVersion: 2
-    m_Bits: 8
+  m_EditorClassIdentifier: Assembly-CSharp::SkateboardMaterialController
+  _frontLeftWheelRenderer: {fileID: 887059362676292173}
+  _frontRightWheelRenderer: {fileID: 5127921658388360216}
+  _backLeftWheelRenderer: {fileID: 8440866460998681244}
+  _backRightWheelRenderer: {fileID: 5133460466628153532}
+  _boardRenderer: {fileID: 4883787543120204003}
 --- !u!95 &2305776245860964546
 Animator:
   serializedVersion: 7
