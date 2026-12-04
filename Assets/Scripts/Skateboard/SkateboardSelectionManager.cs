@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 public class SkateboardSelectionManager : MonoBehaviour
 {
-    [SerializeField] private List<Skateboard> _skateboards;
+    [SerializeField] private List<RealisticSkateboardSO> _skateboards;
     [SerializeField] private Transform _previewSpawnPoint;
     [SerializeField] private float _rotationSpeed = 25f;
 
@@ -24,11 +24,13 @@ public class SkateboardSelectionManager : MonoBehaviour
     [SerializeField] private InputActionReference _navigateAction;
     [SerializeField] private InputActionReference _submitAction;
 
+    private Rigidbody _deckRigidbody;
+
     private int _currentIndex = 0;
 
     private GameObject _currentPreviewInstance;
 
-    public static Skateboard SelectedSkateboard { get; private set; }
+    public static RealisticSkateboardSO SelectedSkateboard { get; private set; }
 
     private void OnEnable()
     {
@@ -110,12 +112,28 @@ public class SkateboardSelectionManager : MonoBehaviour
         UpdateSkateboardDisplay();
     }
 
-    private void Update()
+    private void FixedUpdate()
     {
-        if (_currentPreviewInstance != null)
+        RotateSkateboard();
+    }
+
+    private void RotateSkateboard()
+    {
+        if (_deckRigidbody == null) return;
+
+        var deltaRotation = Quaternion.Euler(_rotationSpeed * Time.fixedDeltaTime * Vector3.forward);
+        _deckRigidbody.MoveRotation(_deckRigidbody.rotation * deltaRotation);
+    }
+
+    private Rigidbody FindRigidbodyChild(Transform parent, string childName)
+    {
+        foreach (var rb in parent.GetComponentsInChildren<Rigidbody>(false))
         {
-            _currentPreviewInstance.transform.Rotate(Vector3.up, _rotationSpeed * Time.deltaTime);
+            if (rb.gameObject.name == childName)
+                return rb;
         }
+
+        return null;
     }
 
     private void OnNavigatePerformed(InputAction.CallbackContext context)
@@ -159,19 +177,33 @@ public class SkateboardSelectionManager : MonoBehaviour
         _speedSlider.value = currentSkateboard.Speed / 100f;
         _handlingSlider.value = currentSkateboard.Handling / 100f;
 
+        InitializePreview();
+    }
+
+    private void InitializePreview()
+    {
+        if (SelectedSkateboard.PreviewPrefab == null) return;
+
         if (_currentPreviewInstance != null)
         {
             Destroy(_currentPreviewInstance);
         }
 
-        if (currentSkateboard.PreviewPrefab != null)
+        var verticalRotation = _previewSpawnPoint.rotation * Quaternion.Euler(270f, 0f, 120f);
+
+        _currentPreviewInstance = Instantiate(
+            SelectedSkateboard.PreviewPrefab,
+            _previewSpawnPoint.position,
+            verticalRotation
+        );
+        _currentPreviewInstance.name = "Preview Skateboard";
+
+        _deckRigidbody = FindRigidbodyChild(_currentPreviewInstance.transform, "Deck");
+        _deckRigidbody.isKinematic = true;
+
+        if (_currentPreviewInstance.TryGetComponent<RealisticSkateboardMaterialController>(out var previewSkateboardMaterialControl))
         {
-            _currentPreviewInstance = Instantiate(
-                currentSkateboard.PreviewPrefab,
-                _previewSpawnPoint.position,
-                _previewSpawnPoint.rotation
-            );
-            _currentPreviewInstance.transform.localScale = new Vector3(6, 6, 6);
+            previewSkateboardMaterialControl.AssignMaterials(SelectedSkateboard);
         }
     }
 
