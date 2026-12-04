@@ -1309,11 +1309,11 @@ MonoBehaviour:
   - Hanger: {fileID: 18972518377555646}
     RotationDirection: -1
     BaseLocalRotation: {x: 0, y: 0, z: 0, w: 0}
-  _wheels:
+  _wheelControls:
   - {fileID: 4643288029546834973}
   - {fileID: 214518365665430935}
   - {fileID: 1804967512679840804}
-  - {fileID: 4643288029546834973}
+  - {fileID: 5703839318432465970}
   _pushDelta: 5
   _maxSpeed: 10
   _maxLeanAngle: 10
