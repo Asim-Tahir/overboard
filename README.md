@@ -69,3 +69,5 @@ The build scenes are configured in `ProjectSettings/EditorBuildSettings.asset`:
   - Link: https://assetstore.unity.com/packages/3d/vehicles/skateboard-animated-cartoonic-225277
 - Lostar by Riyadh Rahman
   - Link: https://www.dafont.com/lostar.font
+- Realistic Skateboard by MatiDe
+  - Link: https://www.cgtrader.com/free-3d-models/sports/equipment/realistic-skateboard-high-poly-3d-model-with-4k-textures?utm_source=credit_item_page
