@@ -2,20 +2,24 @@
   <img width="384" height="128" alt="Overboard Logo" src="https://github.com/user-attachments/assets/7efb8637-e350-4ecb-9227-e87f86e9fa8d" />
 </p>
 
-Overboard is a simple 3D skateboarding game where you ride around, and explore skate parks.
+Overboard is a simple 3D skateboarding game where you pick a skateboard, ride around, and explore skate parks.
 
 ## Features
 
-- Keyboard navigation
-- 3D character movement with directional animations
-- URP 3D rendering
+- Skateboard selection scene with a rotating 3D preview, name, and speed/handling stats
+- Physics-based skateboarding: push, brake, lean with truck steering, ollie, and respawn
+- Third-person skater driven by Animator (idle, push, jump) and attached to the deck
+- Cinemachine orbital follow camera with mouse look
+- ScriptableObject-based skateboard definitions with per-skateboard material customization
+- Keyboard and mouse input via the Unity Input System
+- URP 3D rendering (PC and Mobile pipeline assets)
 
 ## Requirements
 
 - Unity **6000.6.7f1** (Unity 6)
 - A desktop build target supported by Unity
 
-The Unity project is configured for 3D URP and uses the Unity Input System package.
+The Unity project is configured for 3D URP and uses the Unity Input System, Cinemachine, and URP packages.
 
 ## Getting Started
 
@@ -28,40 +32,54 @@ The Unity project is configured for 3D URP and uses the Unity Input System packa
 
 2. Open the repository folder in Unity Hub.
 3. Select **Unity 6000.6.7f1**.
-4. Open `Assets/Scenes/GameScene.unity`.
+4. Open `Assets/Scenes/SelectionScene.unity` (the starting scene), or `Assets/Scenes/GameScene.unity` to play directly — the game scene falls back to a default skateboard when none was selected.
 5. Press **Play** in the Unity Editor.
 
 ## Controls
 
-| Action        | Control                          |
-| ------------- | -------------------------------- |
-| Move          | `W`, `A`, `S`, `D` or arrow keys |
-| Brake         | `Space`                          |
-| Back / Cancel | `Escape`                         |
+### Skating
+
+| Action            | Control                |
+| ----------------- | ---------------------- |
+| Push / accelerate | `W` or `↑`             |
+| Brake             | `S` or `↓`             |
+| Lean / steer      | `A` / `D` or `←` / `→` |
+| Jump / Ollie      | `Space`                |
+| Respawn           | `R`                    |
+| Look around       | Mouse                  |
+
+### Menus
+
+| Action   | Control                      |
+| -------- | ---------------------------- |
+| Navigate | `W`, `A`, `S`, `D` or arrows |
+| Confirm  | `Enter`                      |
+| Cancel   | `Escape`                     |
 
 ## Project Structure
 
 ```text
 Assets/
-├── Animations/   Character and animation assets
-├── Fonts/        Custom fonts
-├── GameData/     Scriptable object definitions (skateboard items, game data configuration)
-├── Materials/    Material assets
-├── Meshes/       Mesh and model assets
-├── Prefabs/      Reusable UI and game objects
-├── Scenes/       Main menu and game scenes
-├── Scripts/      C# gameplay and UI scripts
-├── Settings/     URP and input settings
-├── Sounds/       Background music and SFX
-├── Textures/     Texture images
-└── Vendor/       Third-party assets (Full skateboard asset pack)
+├── Animations/            Player and skateboard animation clips and controllers
+├── Fonts/                 Custom fonts
+├── GameData/              Scriptable object definitions (skateboard items, stats, materials)
+├── InputSystem_Actions.*  Project-wide input actions
+├── Materials/             Material assets
+├── Meshes/                Player, skateboard, and realistic skateboard meshes
+├── Prefabs/               Player and skateboard (preview and playable) prefabs
+├── Scenes/                Selection and game scenes
+├── Scripts/               C# gameplay scripts (player, skateboard selection and control)
+├── Settings/              URP assets, renderers, and volume profiles
+├── TextMesh Pro/          TextMesh Pro resources
+└── Textures/              Texture images
 ```
 
 ## Scenes
 
 The build scenes are configured in `ProjectSettings/EditorBuildSettings.asset`:
 
-1. `Assets/Scenes/GameScene.unity`
+1. `Assets/Scenes/SelectionScene.unity` — choose a skateboard, then start the game
+2. `Assets/Scenes/GameScene.unity` — gameplay
 
 ## Credit
 
