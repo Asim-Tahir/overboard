@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(Animator))]
 public class PlayerController : MonoBehaviour, InputSystem_Actions.IPlayerActions
 {
-    RealisticSkateboardController _skateboardControl;
+    private RealisticSkateboardController _skateboardControl;
 
     #region Animations
     Animator _animator;
@@ -38,11 +38,6 @@ public class PlayerController : MonoBehaviour, InputSystem_Actions.IPlayerAction
         _actions = null;
     }
 
-    private void Start()
-    {
-        _skateboardControl = GetComponentInChildren<RealisticSkateboardController>();
-    }
-
     private void OnEnable()
     {
         InitializeInputActions();
@@ -67,6 +62,11 @@ public class PlayerController : MonoBehaviour, InputSystem_Actions.IPlayerAction
         _actions = new InputSystem_Actions();
         _playerActions = _actions.Player;
         _playerActions.AddCallbacks(this);
+    }
+
+    public void SetSkateboardControl(RealisticSkateboardController skateboardControl)
+    {
+        _skateboardControl = skateboardControl;
     }
 
     public void OnJump(InputAction.CallbackContext context)
@@ -109,6 +109,9 @@ public class PlayerController : MonoBehaviour, InputSystem_Actions.IPlayerAction
 
     public void OnRespawn(InputAction.CallbackContext context)
     {
+        if (!context.performed)
+            return;
+
         if (_skateboardControl != null)
         {
             _skateboardControl.Respawn();

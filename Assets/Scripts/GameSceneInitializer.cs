@@ -22,6 +22,14 @@ public class GameSceneInitializer : MonoBehaviour
         if (_playerInstance != null)
             _deckRigidbody = FindRigidbodyChild(_skateboardInstance.transform, "Deck");
 
+        if (
+            _playerInstance != null &&
+            _skateboardInstance != null &&
+            _playerInstance.TryGetComponent<PlayerController>(out var playerControl) &&
+            _skateboardInstance.TryGetComponent<RealisticSkateboardController>(out var skateboardController)
+        )
+            playerControl.SetSkateboardControl(skateboardController);
+
         SetupCameraTracking();
         ConnectPlayerToSkateboard();
     }
