@@ -378,7 +378,7 @@ Transform:
   m_GameObject: {fileID: 879309523}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 25, y: -8, z: -40}
+  m_LocalPosition: {x: 25, y: 36.9, z: -142.6}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -462,8 +462,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameSceneInitializer
   _cinemachineCamera: {fileID: 1925514050}
   _playerSpawnPoint: {fileID: 1514353260}
-  _fallbackPlayerSkateboard: {fileID: 11400000, guid: 1507453a3764d470898355b74bf21641, type: 2}
-  _playerPrefab: {fileID: 1751180863303797367, guid: c23fcdd96f28945709acaac8668d4693, type: 3}
+  _fallbackPlayerSkateboard: {fileID: 11400000, guid: 7f91a7abc27fd4f87b6fe78e37a4de14, type: 2}
+  _playerPrefab: {fileID: 6414617336692312762, guid: 99e52330d5bd14fb0907ea4b1f354bf0, type: 3}
 --- !u!1 &1313192318
 GameObject:
   m_ObjectHideFlags: 0
@@ -669,7 +669,7 @@ Transform:
   m_GameObject: {fileID: 1925514046}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 25, y: -8, z: -40}
+  m_LocalPosition: {x: 25, y: 36.9, z: -142.6}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -791,8 +791,8 @@ MonoBehaviour:
       Enabled: 0
       Size: {x: 0.8, y: 0.8}
       Offset: {x: 0, y: 0}
-  CenterOnActivate: 0
-  TargetOffset: {x: 0, y: 0, z: 0}
+  CenterOnActivate: 1
+  TargetOffset: {x: 0, y: 6, z: 0}
   Damping: {x: 0.5, y: 0.5}
   Lookahead:
     Enabled: 0
@@ -811,32 +811,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b5d7c088409d9a40b7b09aa707777f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineOrbitalFollow
-  TargetOffset: {x: 0, y: 0, z: 0}
+  TargetOffset: {x: 0, y: 11, z: 0}
   TrackerSettings:
-    BindingMode: 4
+    BindingMode: 5
     PositionDamping: {x: 1, y: 1, z: 1}
-    AngularDampingMode: 0
+    AngularDampingMode: 1
     RotationDamping: {x: 1, y: 1, z: 1}
     QuaternionDamping: 1
   OrbitStyle: 0
-  Radius: 11
+  Radius: 14
   Orbits:
     Top:
-      Radius: 2
-      Height: 5
+      Radius: 10
+      Height: 20
     Center:
-      Radius: 4
-      Height: 2.25
+      Radius: 14
+      Height: 16
     Bottom:
-      Radius: 2.5
-      Height: 0.1
+      Radius: 8
+      Height: 8
     SplineCurvature: 0.5
-  RecenteringTarget: 3
+  RecenteringTarget: 2
   HorizontalAxis:
     Value: 0
     Center: 0
-    Range: {x: -180, y: 180}
-    Wrap: 1
+    Range: {x: -45, y: 45}
+    Wrap: 0
     Recentering:
       Enabled: 0
       Wait: 1
@@ -845,7 +845,7 @@ MonoBehaviour:
   VerticalAxis:
     Value: 17
     Center: 17.5
-    Range: {x: -10, y: 45}
+    Range: {x: 0, y: 60}
     Wrap: 0
     Recentering:
       Enabled: 0
