@@ -73,3 +73,9 @@ The build scenes are configured in `ProjectSettings/EditorBuildSettings.asset`:
   - Link: https://www.cgtrader.com/free-3d-models/sports/equipment/realistic-skateboard-high-poly-3d-model-with-4k-textures?utm_source=credit_item_page
 - Bryce Character Mesh by Mixamo
   - Link: https://www.mixamo.com/#/?page=1&query=bryce&type=Character
+- Skateboarding Kick Push Animation by Mixamo
+  - Link: https://www.mixamo.com/#/?page=1&query=Skateboard+Kick+Push&type=Motion%2CMotionPack
+- Skateboarding Idle Animation by Mixamo
+  - Link: https://www.mixamo.com/#/?page=1&query=Skateboarding+Idle&type=Motion%2CMotionPack
+- Jumping Animation by Mixamo
+  - Link: https://www.mixamo.com/#/?page=1&query=%22Jumping+from+Action+Idle%22&type=Motion%2CMotionPack
