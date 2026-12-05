@@ -56,6 +56,18 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: 8c55e221f5dd44884bcb2495a647b077, type: 2}
+    - target: {fileID: 5866666021909216657, guid: c53c25ec90b3d48c58d870136d5685d8, type: 3}
+      propertyPath: m_CullingMode
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: c53c25ec90b3d48c58d870136d5685d8, type: 3}
+      propertyPath: m_AnimatePhysics
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: c53c25ec90b3d48c58d870136d5685d8, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -63,6 +75,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c53c25ec90b3d48c58d870136d5685d8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2631008733692756675}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c53c25ec90b3d48c58d870136d5685d8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4021441213518129933}
   m_SourcePrefab: {fileID: 100100000, guid: c53c25ec90b3d48c58d870136d5685d8, type: 3}
 --- !u!1 &6414617336692312762 stripped
 GameObject:
@@ -81,3 +96,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5a75aaa2034c4f53a5eeb8bb0ec20bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+--- !u!136 &4021441213518129933
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6414617336692312762}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 2
+  m_Height: 11
+  m_Direction: 1
+  m_Center: {x: 0, y: 6.5, z: 0}
