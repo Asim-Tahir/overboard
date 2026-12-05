@@ -1,5 +1,6 @@
 using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.Animations;
 
 public class GameSceneInitializer : MonoBehaviour
 {
@@ -11,13 +12,18 @@ public class GameSceneInitializer : MonoBehaviour
 
     private GameObject _playerInstance;
     private GameObject _skateboardInstance;
+    private Rigidbody _deckRigidbody;
 
     private void Awake()
     {
         SpawnPlayer();
         SpawnPlayerSkateboard();
 
+        if (_playerInstance != null)
+            _deckRigidbody = FindRigidbodyChild(_skateboardInstance.transform, "Deck");
+
         SetupCameraTracking();
+        ConnectPlayerToSkateboard();
     }
 
     private void OnValidate()
@@ -37,7 +43,7 @@ public class GameSceneInitializer : MonoBehaviour
 
     private void SpawnPlayer()
     {
-        if (_playerPrefab == null || _playerSpawnPoint == null || _cinemachineCamera == null)
+        if (_playerPrefab == null || _playerSpawnPoint == null)
             return;
 
         _playerInstance = Instantiate(
@@ -46,6 +52,36 @@ public class GameSceneInitializer : MonoBehaviour
             _playerSpawnPoint.rotation
         );
         _playerInstance.name = "Player";
+    }
+
+    private void SpawnPlayerSkateboard()
+    {
+        if (_playerSpawnPoint == null)
+        {
+            Debug.LogError("Spawn player before spawn player skateboard.");
+            return;
+        }
+
+        var skateboardToSpawn = SkateboardSelectionManager.SelectedSkateboard != null ? SkateboardSelectionManager.SelectedSkateboard : _fallbackPlayerSkateboard;
+
+        if (skateboardToSpawn != null && skateboardToSpawn.PlayablePrefab != null)
+        {
+            _skateboardInstance = Instantiate(
+                skateboardToSpawn.PlayablePrefab,
+                _playerSpawnPoint.position,
+                _playerSpawnPoint.rotation
+            );
+            _skateboardInstance.name = "Player Skateboard";
+
+            if (_skateboardInstance.TryGetComponent<RealisticSkateboardMaterialController>(out var skateboardMaterialControl))
+            {
+                skateboardMaterialControl.AssignMaterials(skateboardToSpawn);
+            }
+        }
+        else
+        {
+            Debug.LogError("The skateboard to create were not found! Assign the fallback player.");
+        }
     }
 
     private Rigidbody FindRigidbodyChild(Transform parent, string childName)
@@ -63,49 +99,62 @@ public class GameSceneInitializer : MonoBehaviour
     {
         if (_cinemachineCamera == null || _playerInstance == null)
         {
-            Debug.LogError("Camera or player is missing; can't set up camera tracking.");
+            Debug.LogError("Camera or skateboard is missing; can't set up camera tracking.");
             return;
         }
 
-        var deckRigidbody = FindRigidbodyChild(_playerInstance.transform, "Deck");
-
-        if (deckRigidbody == null)
-        {
-            Debug.LogError("Couldn't find a Rigidbody on a child named 'Deck'.");
-            return;
-        }
-
-        _cinemachineCamera.Follow = deckRigidbody.transform;
-        _cinemachineCamera.LookAt = _playerInstance.transform;
+        _cinemachineCamera.Follow = _playerInstance.transform;
     }
 
-    private void SpawnPlayerSkateboard()
+    private void ConnectPlayerToSkateboard()
     {
-        if (_playerInstance == null)
+        if (_playerInstance == null || _skateboardInstance == null || _deckRigidbody == null)
         {
-            Debug.LogError("Spawn player before spawn player skateboard.");
+            Debug.LogError("Player or skateboard is missing; can't connect player to skateboard via constraints");
             return;
         }
 
-        var skateboardToSpawn = SkateboardSelectionManager.SelectedSkateboard != null ? SkateboardSelectionManager.SelectedSkateboard : _fallbackPlayerSkateboard;
-
-        if (skateboardToSpawn != null && skateboardToSpawn.PlayablePrefab != null)
+        #region Position Constrains
+        PositionConstraint playerPositionConstraint;
+        if (_playerInstance.TryGetComponent<PositionConstraint>(out var existPlayerPositionConstraint))
         {
-            _skateboardInstance = Instantiate(
-                skateboardToSpawn.PlayablePrefab,
-                _playerInstance.transform,
-                false
-            );
-            _skateboardInstance.name = "Player Skateboard";
-
-            if (_skateboardInstance.TryGetComponent<RealisticSkateboardMaterialController>(out var skateboardMaterialControl))
-            {
-                skateboardMaterialControl.AssignMaterials(skateboardToSpawn);
-            }
+            playerPositionConstraint = existPlayerPositionConstraint;
         }
         else
         {
-            Debug.LogError("Oluşturulacak oyuncu ve kaykayı bulunamadı! Yedek oyuncu ve kaykayının atamasını yapın.");
+            playerPositionConstraint = _playerInstance.AddComponent<PositionConstraint>();
         }
+
+        playerPositionConstraint.AddSource(new()
+        {
+            sourceTransform = _deckRigidbody.transform,
+            weight = 1f
+        });
+        playerPositionConstraint.weight = 1f;
+        playerPositionConstraint.constraintActive = true;
+        playerPositionConstraint.locked = true;
+        // playerPositionConstraint.translationOffset = Vector3.zero + (Vector3.up * -0.4f);
+        #endregion
+
+        #region Rotation Constrains
+        RotationConstraint playerRotationConstraint;
+        if (_playerInstance.TryGetComponent<RotationConstraint>(out var existPlayerRotationConstraint))
+        {
+            playerRotationConstraint = existPlayerRotationConstraint;
+        }
+        else
+        {
+            playerRotationConstraint = _playerInstance.AddComponent<RotationConstraint>();
+        }
+
+        playerRotationConstraint.AddSource(new()
+        {
+            sourceTransform = _deckRigidbody.transform,
+            weight = 1f
+        });
+        playerRotationConstraint.weight = 0.972f;
+        playerRotationConstraint.constraintActive = true;
+        playerRotationConstraint.locked = true;
+        #endregion
     }
 }
