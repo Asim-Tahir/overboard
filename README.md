@@ -97,3 +97,4 @@ The build scenes are configured in `ProjectSettings/EditorBuildSettings.asset`:
   - Link: https://www.mixamo.com/#/?page=1&query=Skateboarding+Idle&type=Motion%2CMotionPack
 - Jumping Animation by Mixamo
   - Link: https://www.mixamo.com/#/?page=1&query=%22Jumping+from+Action+Idle%22&type=Motion%2CMotionPack
+- [Spotlight and structure](https://assetstore.unity.com/packages/3d/props/interior/spotlight-and-structure-141453) by [SpaceZeta](https://assetstore.unity.com/publishers/41600)
