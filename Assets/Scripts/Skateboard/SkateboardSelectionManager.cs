@@ -189,7 +189,7 @@ public class SkateboardSelectionManager : MonoBehaviour
             Destroy(_currentPreviewInstance);
         }
 
-        var verticalRotation = _previewSpawnPoint.rotation * Quaternion.Euler(270f, 0f, 120f);
+        var verticalRotation = _previewSpawnPoint.rotation * Quaternion.Euler(270f, 0f, 360f - 45f);
 
         _currentPreviewInstance = Instantiate(
             SelectedSkateboard.PreviewPrefab,
