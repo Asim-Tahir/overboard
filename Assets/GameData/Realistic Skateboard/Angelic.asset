@@ -10,14 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3c22624822cc849cf8d8a3ad4629b0fa, type: 3}
-  m_Name: Angel Realistic Skateboard
+  m_Name: Angelic
   m_EditorClassIdentifier: Assembly-CSharp::RealisticSkateboardSO
-  Name: Angel Realistic Skateboard
+  Name: Angelic Realistic Skateboard
   PreviewPrefab: {fileID: 8346779853304190936, guid: 1dbe0d806bad543ef944e74782a44418, type: 3}
   PlayablePrefab: {fileID: 4088756057795746044, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
   WheelMaterial: {fileID: 2100000, guid: adbbd25a39f9e42b9a9e962ca8ca2053, type: 2}
   DeckGripMaterial: {fileID: 2100000, guid: bf49e67e88e15486ea3cc93dd7e12020, type: 2}
-  DeckBottomMaterial: {fileID: 2100000, guid: cd2b9bcab41c544e09d1ca3da476326a, type: 2}
+  DeckBottomMaterial: {fileID: 2100000, guid: 7d1156f5671db4e2c92c4460240d3473, type: 2}
   DeckSideMaterial: {fileID: 2100000, guid: 276e48f366e1646a2b7194def8a4efc3, type: 2}
   Speed: 80
   Handling: 70
