@@ -154,6 +154,16 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f51de1c9d080c4f88aeb6d79c25fdd2b, type: 2}
   - {fileID: 11400000, guid: f9c88cbe6c51c479896d9e79363998a2, type: 2}
   - {fileID: 11400000, guid: f46ab1d53999e4992a3b28fe02a6f0cc, type: 2}
+  - {fileID: 11400000, guid: 64a6f04d9461f4e559e6f6fecb63c4c0, type: 2}
+  - {fileID: 11400000, guid: 2a137ab17870b49a5a37c0f1478f24ef, type: 2}
+  - {fileID: 11400000, guid: d8b951271bfbf4a4b98d535bd2081619, type: 2}
+  - {fileID: 11400000, guid: fe227a527d091498d8cc210179bd48e9, type: 2}
+  - {fileID: 11400000, guid: 681bef3aee2d3460880aa4bb86ee863a, type: 2}
+  - {fileID: 11400000, guid: 21b0c8f91dbea4eadbdb19e52f734200, type: 2}
+  - {fileID: 11400000, guid: 8b775b35fc11045f886a716d5b4760df, type: 2}
+  - {fileID: 11400000, guid: beec6ceaa4880478ab710cc3e6f69df5, type: 2}
+  - {fileID: 11400000, guid: 1bf4c06a8a77a435384e79a1180cfcc8, type: 2}
+  - {fileID: 11400000, guid: f31429f38cdd24a4a836bbc3b28951a0, type: 2}
   _previewSpawnPoint: {fileID: 1278628828}
   _rotationSpeed: 25
   _nameText: {fileID: 1855375215}
