@@ -99,3 +99,4 @@ The build scenes are configured in `ProjectSettings/EditorBuildSettings.asset`:
   - Link: https://www.mixamo.com/#/?page=1&query=%22Jumping+from+Action+Idle%22&type=Motion%2CMotionPack
 - [Spotlight and structure](https://assetstore.unity.com/packages/3d/props/interior/spotlight-and-structure-141453) by [SpaceZeta](https://assetstore.unity.com/publishers/41600)
 - [Aston martin car in a show room](https://www.cgtrader.com/free-3d-models/car/luxury-car/aston-martin-car-in-a-show-room?utm_source=credit_item_page) by [tasnimfth72](https://www.cgtrader.com/designers/tasnimfth72?utm_source=credit&utm_source=credit_item_page)
+- [Naughty Attributes](https://github.com/dbrizov/NaughtyAttributes) by [dbrizov](https://github.com/dbrizov)
