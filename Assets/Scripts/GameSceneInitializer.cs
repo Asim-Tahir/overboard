@@ -141,7 +141,6 @@ public class GameSceneInitializer : MonoBehaviour
         playerPositionConstraint.weight = 1f;
         playerPositionConstraint.constraintActive = true;
         playerPositionConstraint.locked = true;
-        // playerPositionConstraint.translationOffset = Vector3.zero + (Vector3.up * -0.4f);
         #endregion
 
         #region Rotation Constrains
