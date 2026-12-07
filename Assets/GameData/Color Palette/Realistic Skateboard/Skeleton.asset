@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd13e19338cf5416f8c58adc0e5e5125, type: 3}
+  m_Name: Skeleton
+  m_EditorClassIdentifier: Assembly-CSharp::ColorPaletteSO
+  Name: Skeleton Color Palette
+  Colors:
+  - {r: 0.95381, g: 0.890966, b: 0.834602, a: 1}
+  - {r: 0.267097, g: 0.642163, b: 0.826364, a: 1}
+  - {r: 0.594094, g: 0.495769, b: 0.464963, a: 1}
+  - {r: 0.927396, g: 0.093301, b: 0.045662, a: 1}
+  - {r: 0.208118, g: 0.156529, b: 0.157462, a: 1}

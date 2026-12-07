@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd13e19338cf5416f8c58adc0e5e5125, type: 3}
+  m_Name: Yelbegen
+  m_EditorClassIdentifier: Assembly-CSharp::ColorPaletteSO
+  Name: Yelbegen Color Palette
+  Colors:
+  - {r: 0.975117, g: 0.813759, b: 0.660759, a: 1}
+  - {r: 0.7903, g: 0.574025, b: 0.4259, a: 1}
+  - {r: 0.526742, g: 0.352088, b: 0.24779, a: 1}
+  - {r: 0.922015, g: 0.23282, b: 0.130478, a: 1}
+  - {r: 0.185829, g: 0.068647, b: 0.028878, a: 1}
