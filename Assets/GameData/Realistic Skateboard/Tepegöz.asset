@@ -15,6 +15,7 @@ MonoBehaviour:
   Name: "Tepeg\xF6z Realistic Skateboard"
   PreviewPrefab: {fileID: 8346779853304190936, guid: 1dbe0d806bad543ef944e74782a44418, type: 3}
   PlayablePrefab: {fileID: 4088756057795746044, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+  ColorPalette: {fileID: 11400000, guid: a57bc50e4d8641afbf5fd329892ddae0, type: 2}
   WheelMaterial: {fileID: 2100000, guid: 12761123f40924bbdb5e6f3c93e1780f, type: 2}
   DeckGripMaterial: {fileID: 2100000, guid: bf49e67e88e15486ea3cc93dd7e12020, type: 2}
   DeckBottomMaterial: {fileID: 2100000, guid: 176484c8d53bb4692808ad90c434eddb, type: 2}

@@ -15,6 +15,7 @@ MonoBehaviour:
   Name: Yelbegen Realistic Skateboard
   PreviewPrefab: {fileID: 8346779853304190936, guid: 1dbe0d806bad543ef944e74782a44418, type: 3}
   PlayablePrefab: {fileID: 4088756057795746044, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+  ColorPalette: {fileID: 11400000, guid: e9282c9165534b92b34e35aab777b633, type: 2}
   WheelMaterial: {fileID: 2100000, guid: 963d37a4dad7949abb0defa02b2e33ab, type: 2}
   DeckGripMaterial: {fileID: 2100000, guid: bf49e67e88e15486ea3cc93dd7e12020, type: 2}
   DeckBottomMaterial: {fileID: 2100000, guid: 84bf265cc19b04dcdbf64aef051eb4df, type: 2}

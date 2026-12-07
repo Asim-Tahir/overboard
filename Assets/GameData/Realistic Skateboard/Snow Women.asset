@@ -15,6 +15,7 @@ MonoBehaviour:
   Name: Snow Women Realistic Skateboard
   PreviewPrefab: {fileID: 8346779853304190936, guid: 1dbe0d806bad543ef944e74782a44418, type: 3}
   PlayablePrefab: {fileID: 4088756057795746044, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+  ColorPalette: {fileID: 11400000, guid: 3579a710fa384e2181ea9caa9d8f032a, type: 2}
   WheelMaterial: {fileID: 2100000, guid: 88f528c02af764f138bce26017953c58, type: 2}
   DeckGripMaterial: {fileID: 2100000, guid: bf49e67e88e15486ea3cc93dd7e12020, type: 2}
   DeckBottomMaterial: {fileID: 2100000, guid: 06b516bc4752947c797676a1c7623aa6, type: 2}

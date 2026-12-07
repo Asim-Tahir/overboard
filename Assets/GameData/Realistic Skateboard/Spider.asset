@@ -15,6 +15,7 @@ MonoBehaviour:
   Name: Spider Realistic Skateboard
   PreviewPrefab: {fileID: 8346779853304190936, guid: 1dbe0d806bad543ef944e74782a44418, type: 3}
   PlayablePrefab: {fileID: 4088756057795746044, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+  ColorPalette: {fileID: 11400000, guid: 6a0065591efe484e9e8680713dafc14b, type: 2}
   WheelMaterial: {fileID: 2100000, guid: 9a61e61bf82d941d7a4c1f7bf1247dae, type: 2}
   DeckGripMaterial: {fileID: 2100000, guid: bf49e67e88e15486ea3cc93dd7e12020, type: 2}
   DeckBottomMaterial: {fileID: 2100000, guid: 9fff5a7c889c743168c9ff0950be3908, type: 2}

@@ -15,6 +15,7 @@ MonoBehaviour:
   Name: Shaman Realistic Skateboard
   PreviewPrefab: {fileID: 8346779853304190936, guid: 1dbe0d806bad543ef944e74782a44418, type: 3}
   PlayablePrefab: {fileID: 4088756057795746044, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+  ColorPalette: {fileID: 11400000, guid: 115d9e53bea742fdb4568351d1e3bd6c, type: 2}
   WheelMaterial: {fileID: 2100000, guid: cfb3b5869a5754f1b8bb8499cdb266f5, type: 2}
   DeckGripMaterial: {fileID: 2100000, guid: bf49e67e88e15486ea3cc93dd7e12020, type: 2}
   DeckBottomMaterial: {fileID: 2100000, guid: 88a2875ecd0064124a6e5b93fc2f64f2, type: 2}

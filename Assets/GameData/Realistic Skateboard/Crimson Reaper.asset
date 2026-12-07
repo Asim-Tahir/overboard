@@ -15,6 +15,7 @@ MonoBehaviour:
   Name: Crimson Reaper Realistic Skateboard
   PreviewPrefab: {fileID: 8346779853304190936, guid: 1dbe0d806bad543ef944e74782a44418, type: 3}
   PlayablePrefab: {fileID: 4088756057795746044, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+  ColorPalette: {fileID: 11400000, guid: 5e92f0503e1b41cfa2fca1bfc260275a, type: 2}
   WheelMaterial: {fileID: 2100000, guid: 7426f1017dcf2486fbdbab1586205d27, type: 2}
   DeckGripMaterial: {fileID: 2100000, guid: bf49e67e88e15486ea3cc93dd7e12020, type: 2}
   DeckBottomMaterial: {fileID: 2100000, guid: cd09e88a774ea4cb7891e621fa77206d, type: 2}

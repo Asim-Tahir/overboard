@@ -15,6 +15,7 @@ MonoBehaviour:
   Name: Nine-tailed Fox Women Realistic Skateboard
   PreviewPrefab: {fileID: 8346779853304190936, guid: 1dbe0d806bad543ef944e74782a44418, type: 3}
   PlayablePrefab: {fileID: 4088756057795746044, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+  ColorPalette: {fileID: 11400000, guid: 3d98515af76a438d861ad421a0fbd6e0, type: 2}
   WheelMaterial: {fileID: 2100000, guid: e1351d4539864481eb8c969f02812d55, type: 2}
   DeckGripMaterial: {fileID: 2100000, guid: bf49e67e88e15486ea3cc93dd7e12020, type: 2}
   DeckBottomMaterial: {fileID: 2100000, guid: ebdaaaa228ffb4660a8d5973fa3c2c81, type: 2}

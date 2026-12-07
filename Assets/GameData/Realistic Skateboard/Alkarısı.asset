@@ -15,6 +15,7 @@ MonoBehaviour:
   Name: "Alkar\u0131s\u0131 Realistic Skateboard"
   PreviewPrefab: {fileID: 8346779853304190936, guid: 1dbe0d806bad543ef944e74782a44418, type: 3}
   PlayablePrefab: {fileID: 4088756057795746044, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+  ColorPalette: {fileID: 11400000, guid: dae052e0057d44e00951d7a812d3ac52, type: 2}
   WheelMaterial: {fileID: 2100000, guid: a90e77e00f2c44efc914dbbb57dc84b4, type: 2}
   DeckGripMaterial: {fileID: 2100000, guid: bf49e67e88e15486ea3cc93dd7e12020, type: 2}
   DeckBottomMaterial: {fileID: 2100000, guid: 63634cd4ed1f4445286ec07541783f36, type: 2}
