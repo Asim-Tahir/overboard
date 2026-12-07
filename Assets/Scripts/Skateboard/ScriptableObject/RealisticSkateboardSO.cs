@@ -11,6 +11,7 @@ public class RealisticSkateboardSO : ScriptableObject
     public GameObject PlayablePrefab;
 
     [Header("Customization")]
+    public ColorPaletteSO ColorPalette;
     public Material WheelMaterial;
     public Material DeckGripMaterial;
     public Material DeckBottomMaterial;
