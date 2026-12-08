@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bdad65876960442ca70789f4c354f2d, type: 3}
+  m_Name: Lighting Truss Front Preset
+  m_EditorClassIdentifier: Assembly-CSharp::LightingTrussPresetSO
+  Name: Lighting Truss Front Preset
+  StartOffset: 1.75
+  EndOffset: 2.25
+  SpotlightPresets:
+  - {fileID: 11400000, guid: 43ca5ad042bcb4c698c4b30b0b701d4a, type: 2}
+  - {fileID: 11400000, guid: 6afa3685318884fb99e2e6e48dd080e6, type: 2}
+  - {fileID: 11400000, guid: 6afa3685318884fb99e2e6e48dd080e6, type: 2}
+  - {fileID: 11400000, guid: fa18b14e40b264071ae6b243de8db068, type: 2}
