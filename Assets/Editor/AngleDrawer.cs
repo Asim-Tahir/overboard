@@ -35,8 +35,10 @@ public class AngleDrawer : PropertyDrawer
       return;
     }
 
-    float min = angleAttribute.Min;
-    float max = angleAttribute.Max;
+    var min = angleAttribute.Min;
+    var max = angleAttribute.Max;
+    var start = angleAttribute.Start;
+    var snap = angleAttribute.Snap;
 
     if (max < min)
     {
@@ -62,12 +64,13 @@ public class AngleDrawer : PropertyDrawer
     float value = GetValue(property);
     value = Mathf.Clamp(value, min, max);
 
-    Color fillColor = ColorForLabel(label.text);
+    var sweepDegrees = value;
+    var fillColor = ColorForLabel(label.text);
 
-    DrawDial(dialRect, value, min, max, fillColor);
-    HandleDialInput(dialRect, property, min, max, angleAttribute.Snap);
+    DrawDial(dialRect, sweepDegrees, start, fillColor);
+    HandleDialInput(dialRect, property, min, max, start, snap);
 
-    float labelWidth = EditorGUIUtility.labelWidth;
+    var labelWidth = EditorGUIUtility.labelWidth;
     Rect labelRect = new(valueRow.x, valueRow.y, labelWidth, valueRow.height);
     Rect fieldRect = new(
       valueRow.x + labelWidth,
@@ -91,7 +94,7 @@ public class AngleDrawer : PropertyDrawer
 
     if (EditorGUI.EndChangeCheck())
     {
-      value = SnapAndClamp(value, min, max, angleAttribute.Snap);
+      value = SnapAndClamp(value, min, max, snap);
       SetValue(property, value);
     }
 
@@ -100,26 +103,35 @@ public class AngleDrawer : PropertyDrawer
 
   private static void DrawDial(
     Rect rect,
-    float value,
-    float min,
-    float max,
+    float sweepDegrees,
+    float start,
     Color fillColor
   )
   {
-    Vector2 center = rect.center;
-    float radius = rect.width * 0.5f - HandleRadius - 2f;
-
-    // The value's position around the dial is its normalized position
-    // between Min and Max. The sweep starts at the top and goes clockwise.
-    float fraction = max > min ? Mathf.Clamp01((value - min) / (max - min)) : 0f;
-    float sweepDegrees = fraction * 360f;
-
-    DrawClockwiseArc(center, radius, sweepDegrees, fillColor);
+    var center = rect.center;
+    var radius = rect.width * 0.5f - HandleRadius - 2f;
+    DrawClockwiseArc(center, radius, start, sweepDegrees, fillColor);
 
     Handles.color = new(0.75f, 0.75f, 0.75f, 1f);
     Handles.DrawWireDisc(center, Vector3.forward, radius);
 
-    Vector2 handlePosition = PointOnDial(center, radius, sweepDegrees);
+    var startPosition = PointOnDial(center, radius + HandleRadius, start);
+    var startInner = PointOnDial(center, radius - HandleRadius * 0.5f, start);
+    Handles.color = Color.white;
+    Handles.DrawLine(startInner, startPosition);
+
+    var handlePosition = PointOnDial(center, radius, start + sweepDegrees);
+
+    Handles.color = Color.white;
+    var dir = (handlePosition - center).normalized;
+    Vector2 perp = new Vector2(-dir.y, dir.x) * 0.5f;
+    Handles.DrawAAConvexPolygon(
+        center - perp,
+        center + perp,
+        handlePosition + perp,
+        handlePosition - perp
+    );
+
     Handles.color = Color.white;
     Handles.DrawSolidDisc(handlePosition, Vector3.forward, HandleRadius);
 
@@ -130,27 +142,30 @@ public class AngleDrawer : PropertyDrawer
   private static void DrawClockwiseArc(
     Vector2 center,
     float radius,
+    float start,
     float sweepDegrees,
     Color color
   )
   {
-    if (sweepDegrees <= 0f)
+    if (sweepDegrees == 0f)
       return;
 
     Handles.color = color;
+    var arcStart = sweepDegrees > 0f ? start : start + sweepDegrees;
+    var arcSweep = Mathf.Abs(sweepDegrees);
 
-    int segments = Mathf.Max(
+    var segments = Mathf.Max(
       1,
-      Mathf.CeilToInt(ArcSegments * sweepDegrees / 360f)
+      Mathf.CeilToInt(ArcSegments * arcSweep / 360f)
     );
 
     for (int i = 0; i < segments; i++)
     {
-      float startAngle = sweepDegrees * i / segments;
-      float endAngle = sweepDegrees * (i + 1) / segments;
+      var segStart = arcStart + arcSweep * i / segments;
+      var segEnd = arcStart + arcSweep * (i + 1) / segments;
 
-      Vector2 p0 = PointOnDial(center, radius, startAngle);
-      Vector2 p1 = PointOnDial(center, radius, endAngle);
+      Vector2 p0 = PointOnDial(center, radius, segStart);
+      Vector2 p1 = PointOnDial(center, radius, segEnd);
 
       Handles.DrawAAConvexPolygon(
         center,
@@ -162,7 +177,7 @@ public class AngleDrawer : PropertyDrawer
 
   private static Vector2 PointOnDial(Vector2 center, float radius, float clockwiseDegrees)
   {
-    float radians = clockwiseDegrees * Mathf.Deg2Rad;
+    var radians = clockwiseDegrees * Mathf.Deg2Rad;
 
     return new(
       center.x + Mathf.Sin(radians) * radius,
@@ -175,6 +190,7 @@ public class AngleDrawer : PropertyDrawer
     SerializedProperty property,
     float min,
     float max,
+    float start,
     float snap
   )
   {
@@ -193,6 +209,7 @@ public class AngleDrawer : PropertyDrawer
             property,
             min,
             max,
+            start,
             snap
           );
           currentEvent.Use();
@@ -208,6 +225,7 @@ public class AngleDrawer : PropertyDrawer
             property,
             min,
             max,
+            start,
             snap
           );
           currentEvent.Use();
@@ -230,6 +248,7 @@ public class AngleDrawer : PropertyDrawer
     SerializedProperty property,
     float min,
     float max,
+    float start,
     float snap
   )
   {
@@ -239,14 +258,16 @@ public class AngleDrawer : PropertyDrawer
       return;
     }
 
-    Vector2 offset = mousePosition - dialRect.center;
-
-    // Convert to clockwise degrees from the top, then to the attribute range.
-    float degrees = Mathf.Atan2(offset.x, -offset.y) * Mathf.Rad2Deg;
+    var offset = mousePosition - dialRect.center;
+    var degrees = Mathf.Atan2(offset.x, -offset.y) * Mathf.Rad2Deg;
     if (degrees < 0f)
       degrees += 360f;
 
-    float value = min + (degrees / 360f) * (max - min);
+    var sweepDegrees = Mathf.Repeat(degrees - start, 360f);
+    if (sweepDegrees > 180f)
+      sweepDegrees -= 360f;
+
+    float value = sweepDegrees;
     SetValue(property, SnapAndClamp(value, min, max, snap));
   }
 
