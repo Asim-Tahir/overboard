@@ -9,6 +9,7 @@ using UnityEngine.UI;
 public class SkateboardSelectionManager : MonoBehaviour
 {
     [SerializeField] private List<RealisticSkateboardSO> _skateboards;
+    [SerializeField] private List<LightingTrussDriver> _lightingTrussDrivers;
     [SerializeField] private Transform _previewSpawnPoint;
     [SerializeField] private float _rotationSpeed = 25f;
 
@@ -176,6 +177,18 @@ public class SkateboardSelectionManager : MonoBehaviour
         _nameText.text = currentSkateboard.Name;
         _speedSlider.value = currentSkateboard.Speed / 100f;
         _handlingSlider.value = currentSkateboard.Handling / 100f;
+
+        if (_lightingTrussDrivers != null)
+        {
+            foreach (var lightingTrussDriver in _lightingTrussDrivers)
+            {
+                if (lightingTrussDriver != null && currentSkateboard.ColorPalette != null)
+                {
+                    lightingTrussDriver.SetColorPalette(currentSkateboard.ColorPalette);
+                    lightingTrussDriver.ApplyColorPalette();
+                }
+            }
+        }
 
         InitializePreview();
     }
