@@ -1,5 +1,6 @@
 using System;
 using System.Globalization;
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
@@ -35,44 +36,94 @@ public sealed class ShowIfDrawer : PropertyDrawer
 
   private bool ShouldShow(SerializedProperty property)
   {
-    var showIf = (ShowIfAttribute)attribute;
-    SerializedProperty condition = property.serializedObject.FindProperty(showIf.ConditionField);
+    var showIfAttr = (ShowIfAttribute)attribute;
+    var condition = property.serializedObject.FindProperty(showIfAttr.ConditionField);
 
     if (condition == null)
       return false;
 
-    string expected = showIf.ExpectedValue;
+    var expectedValues = showIfAttr.ExpectedValues.ToList();
+    bool isSingleExpected = expectedValues.Count == 1;
 
     switch (condition.propertyType)
     {
       case SerializedPropertyType.Boolean:
-        return bool.TryParse(expected, out bool boolValue) && condition.boolValue == boolValue;
+        if (isSingleExpected)
+        {
+          return bool.TryParse(expectedValues[0], out bool boolValue) && condition.boolValue == boolValue;
+        }
+
+        return expectedValues.Any(
+          expected => bool.TryParse(expected, out bool boolValue) &&
+          condition.boolValue == boolValue
+        );
 
       case SerializedPropertyType.Integer:
-        return long.TryParse(
-                expected,
-                NumberStyles.Integer,
-                CultureInfo.InvariantCulture,
-                out long integerValue
-              ) &&
-              condition.longValue == integerValue;
+        if (isSingleExpected)
+        {
+          return long.TryParse(
+              expectedValues[0],
+              NumberStyles.Integer,
+              CultureInfo.InvariantCulture,
+              out long integerValue
+            ) &&
+            condition.longValue == integerValue;
+        }
+
+        return expectedValues.Any(
+          expected => long.TryParse(
+            expected,
+            NumberStyles.Integer,
+            CultureInfo.InvariantCulture,
+            out long integerValue
+          ) &&
+          condition.longValue == integerValue
+        );
 
       case SerializedPropertyType.Float:
-        return double.TryParse(
-                expected,
-                NumberStyles.Float,
-                CultureInfo.InvariantCulture,
-                out double floatValue
+        if (isSingleExpected)
+        {
+          return double.TryParse(
+              expectedValues[0],
+              NumberStyles.Float,
+              CultureInfo.InvariantCulture,
+              out double floatValue
             ) &&
             condition.doubleValue == floatValue;
+        }
+
+        return expectedValues.Any(
+          expected => double.TryParse(
+            expected,
+            NumberStyles.Float,
+            CultureInfo.InvariantCulture,
+            out double floatValue
+          ) &&
+          condition.doubleValue == floatValue
+        );
 
       case SerializedPropertyType.String:
-        return condition.stringValue == expected;
+        if (isSingleExpected)
+        {
+          return condition.stringValue == expectedValues[0];
+        }
+
+        return expectedValues.Any(expected => condition.stringValue == expected);
 
       case SerializedPropertyType.Enum:
-        int enumIndex = Array.IndexOf(condition.enumNames, expected);
+        if (isSingleExpected)
+        {
+          int enumIndex = Array.IndexOf(condition.enumNames, expectedValues[0]);
+          return enumIndex >= 0 && condition.enumValueIndex == enumIndex;
+        }
 
-        return enumIndex >= 0 && condition.enumValueIndex == enumIndex;
+        return expectedValues.Any(
+          expected =>
+          {
+            int enumIndex = Array.IndexOf(condition.enumNames, expected);
+            return enumIndex >= 0 && condition.enumValueIndex == enumIndex;
+          }
+        );
 
       default:
         return false;
