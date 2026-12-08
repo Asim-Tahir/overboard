@@ -1,3 +1,4 @@
+using System;
 using System.Globalization;
 using UnityEngine;
 
@@ -28,5 +29,11 @@ public sealed class ShowIfAttribute : PropertyAttribute
   {
     ConditionField = conditionField;
     ExpectedValue = expectedValue.ToString(CultureInfo.InvariantCulture);
+  }
+
+  public ShowIfAttribute(string conditionField, Enum expectedValue)
+  {
+    ConditionField = conditionField;
+    ExpectedValue = expectedValue.ToString();
   }
 }
