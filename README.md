@@ -101,3 +101,4 @@ The build scenes are configured in `ProjectSettings/EditorBuildSettings.asset`:
 - [Aston martin car in a show room](https://www.cgtrader.com/free-3d-models/car/luxury-car/aston-martin-car-in-a-show-room?utm_source=credit_item_page) by [tasnimfth72](https://www.cgtrader.com/designers/tasnimfth72?utm_source=credit&utm_source=credit_item_page)
 - [Naughty Attributes](https://github.com/dbrizov/NaughtyAttributes) by [dbrizov](https://github.com/dbrizov)
 - [James Character Mesh](https://www.mixamo.com/#/?page=1&query=James&type=Character) by [Mixamo](https://www.mixamo.com)
+- [Adam Character Mesh](https://www.mixamo.com/#/?page=1&query=Adam&type=Character) by [Mixamo](https://www.mixamo.com)
