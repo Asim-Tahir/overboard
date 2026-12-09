@@ -20,4 +20,15 @@ public class RealisticSkateboardSO : ScriptableObject
     [Header("Stats")]
     [Range(1f, 100f)] public float Speed;
     [Range(1f, 100f)] public float Handling;
+
+    [ContextMenu("Randomize Stats")]
+    private void RandomizeStats()
+    {
+        Speed = Random.Range(1f, 100f);
+        Handling = Random.Range(1f, 100f);
+
+#if UNITY_EDITOR
+        UnityEditor.EditorUtility.SetDirty(this);
+#endif
+    }
 }
