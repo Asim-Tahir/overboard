@@ -16,7 +16,7 @@ Overboard is a simple 3D skateboarding game where you pick a skateboard, ride ar
 
 ## Requirements
 
-- Unity **6000.6.7f1** (Unity 6)
+- Unity **6000.6.12f1** (Unity 6)
 - A desktop build target supported by Unity
 
 The Unity project is configured for 3D URP and uses the Unity Input System, Cinemachine, and URP packages.
@@ -31,7 +31,7 @@ The Unity project is configured for 3D URP and uses the Unity Input System, Cine
    ```
 
 2. Open the repository folder in Unity Hub.
-3. Select **Unity 6000.6.7f1**.
+3. Select **Unity 6000.6.12f1**.
 4. Open `Assets/Scenes/SelectionScene.unity` (the starting scene), or `Assets/Scenes/GameScene.unity` to play directly — the game scene falls back to a default skateboard when none was selected.
 5. Press **Play** in the Unity Editor.
 
