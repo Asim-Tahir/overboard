@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ea0cfa162e3e4cbb93af01ca4b88509, type: 3}
+  m_Name: Sophie
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterSO
+  Name: Sophie
+  PreviewPrefab: {fileID: 1484607044763338696, guid: 8b25540e0b60b459f94b39ce6ba1c778, type: 3}
+  PlayablePrefab: {fileID: 5153811075120819811, guid: d4bf1568681aa43fe87d0945a08f6491, type: 3}
+  Speed: 75
+  Handling: 45
