@@ -83,22 +83,17 @@ The build scenes are configured in `ProjectSettings/EditorBuildSettings.asset`:
 
 ## Credit
 
-- Skateboard Animated (Cartoonic) by SR Studios Kerala
-  - Link: https://assetstore.unity.com/packages/3d/vehicles/skateboard-animated-cartoonic-225277
-- Lostar by Riyadh Rahman
-  - Link: https://www.dafont.com/lostar.font
-- Realistic Skateboard by MatiDe
-  - Link: https://www.cgtrader.com/free-3d-models/sports/equipment/realistic-skateboard-high-poly-3d-model-with-4k-textures?utm_source=credit_item_page
-- Bryce Character Mesh by Mixamo
-  - Link: https://www.mixamo.com/#/?page=1&query=bryce&type=Character
-- Skateboarding Kick Push Animation by Mixamo
-  - Link: https://www.mixamo.com/#/?page=1&query=Skateboard+Kick+Push&type=Motion%2CMotionPack
-- Skateboarding Idle Animation by Mixamo
-  - Link: https://www.mixamo.com/#/?page=1&query=Skateboarding+Idle&type=Motion%2CMotionPack
-- Jumping Animation by Mixamo
-  - Link: https://www.mixamo.com/#/?page=1&query=%22Jumping+from+Action+Idle%22&type=Motion%2CMotionPack
+- [Skateboard Animated (Cartoonic)](https://assetstore.unity.com/packages/3d/vehicles/skateboard-animated-cartoonic-225277) by [SR Studios Kerala](https://assetstore.unity.com/publishers/43141)
+- [Lostar](https://www.dafont.com/lostar.font) by [Riyadh Rahman](https://www.dafont.com/riyadh-rahman.d7688)
+- [Realistic Skateboard](https://www.cgtrader.com/free-3d-models/sports/equipment/realistic-skateboard-high-poly-3d-model-with-4k-textures?utm_source=credit_item_page) by [MatiDe](https://www.cgtrader.com/designers/matide?utm_source=credit&utm_source=credit_item_page)
+- [Bryce Character Mesh](https://www.mixamo.com/#/?page=1&query=Bryce&type=Character) by [Mixamo](https://www.mixamo.com)
+- [Skateboarding Kick Push Animation](https://www.mixamo.com/#/?page=1&query=Skateboard+Kick+Push&type=Motion%2CMotionPack) by [Mixamo](https://www.mixamo.com)
+- [Skateboarding Idle Animation](https://www.mixamo.com/#/?page=1&query=Skateboarding+Idle&type=Motion%2CMotionPack) by [Mixamo](https://www.mixamo.com)
+- [Jumping Animation](https://www.mixamo.com/#/?page=1&query=%22Jumping+from+Action+Idle%22&type=Motion%2CMotionPack) by [Mixamo](https://www.mixamo.com)
 - [Spotlight and structure](https://assetstore.unity.com/packages/3d/props/interior/spotlight-and-structure-141453) by [SpaceZeta](https://assetstore.unity.com/publishers/41600)
 - [Aston martin car in a show room](https://www.cgtrader.com/free-3d-models/car/luxury-car/aston-martin-car-in-a-show-room?utm_source=credit_item_page) by [tasnimfth72](https://www.cgtrader.com/designers/tasnimfth72?utm_source=credit&utm_source=credit_item_page)
 - [Naughty Attributes](https://github.com/dbrizov/NaughtyAttributes) by [dbrizov](https://github.com/dbrizov)
+- [Remy Character Mesh](https://www.mixamo.com/#/?page=1&query=Remy&type=Character) by [Mixamo](https://www.mixamo.com)
+- [Megan Character Mesh](https://www.mixamo.com/#/?page=1&query=Megan&type=Character) by [Mixamo](https://www.mixamo.com)
 - [James Character Mesh](https://www.mixamo.com/#/?page=1&query=James&type=Character) by [Mixamo](https://www.mixamo.com)
 - [Adam Character Mesh](https://www.mixamo.com/#/?page=1&query=Adam&type=Character) by [Mixamo](https://www.mixamo.com)
