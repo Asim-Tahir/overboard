@@ -14,6 +14,7 @@ public class SkateboardSelectionManager : MonoBehaviour
     [SerializeField] private float _rotationSpeed = 25f;
 
     [SerializeField] private TextMeshProUGUI _nameText;
+    [SerializeField] private TextMeshProUGUI _characterNameText;
 
     [SerializeField] private Slider _speedSlider;
     [SerializeField] private Slider _handlingSlider;
@@ -21,6 +22,11 @@ public class SkateboardSelectionManager : MonoBehaviour
     [SerializeField] private Button _prevButton;
     [SerializeField] private Button _nextButton;
     [SerializeField] private Button _startButton;
+    [SerializeField] private Button _backButton;
+
+    [Header("UI")]
+    [SerializeField] private SelectionUIManager _uiManager;
+
     [SerializeField] private string _gameSceneName = "GameScene";
     [SerializeField] private InputActionReference _navigateAction;
     [SerializeField] private InputActionReference _submitAction;
@@ -35,19 +41,24 @@ public class SkateboardSelectionManager : MonoBehaviour
 
     private void OnEnable()
     {
-        if (_nextButton != null)
-        {
-            _nextButton.onClick.AddListener(NextSkateboard);
-        }
-
         if (_prevButton != null)
         {
             _prevButton.onClick.AddListener(PrevSkateboard);
         }
 
+        if (_nextButton != null)
+        {
+            _nextButton.onClick.AddListener(NextSkateboard);
+        }
+
         if (_startButton != null)
         {
             _startButton.onClick.AddListener(StartGame);
+        }
+
+        if (_backButton != null)
+        {
+            _backButton.onClick.AddListener(BackToCharacterSelection);
         }
 
         if (_navigateAction != null)
@@ -61,24 +72,33 @@ public class SkateboardSelectionManager : MonoBehaviour
             _submitAction.action.Enable();
             _submitAction.action.performed += OnSubmitPerformed;
         }
-    }
 
+        if (_uiManager != null)
+        {
+            _uiManager.OnSkateboardPanelChanged += OnSkateboardPanelChanged;
+        }
+    }
 
     private void OnDisable()
     {
-        if (_nextButton != null)
-        {
-            _nextButton.onClick.RemoveListener(NextSkateboard);
-        }
-
         if (_prevButton != null)
         {
             _prevButton.onClick.RemoveListener(PrevSkateboard);
         }
 
+        if (_nextButton != null)
+        {
+            _nextButton.onClick.RemoveListener(NextSkateboard);
+        }
+
         if (_startButton != null)
         {
             _startButton.onClick.RemoveListener(StartGame);
+        }
+
+        if (_backButton != null)
+        {
+            _backButton.onClick.RemoveListener(BackToCharacterSelection);
         }
 
         if (_navigateAction != null)
@@ -92,14 +112,18 @@ public class SkateboardSelectionManager : MonoBehaviour
             _submitAction.action.performed -= OnSubmitPerformed;
             _submitAction.action.Disable();
         }
-    }
 
+        if (_uiManager != null)
+        {
+            _uiManager.OnSkateboardPanelChanged -= OnSkateboardPanelChanged;
+        }
+    }
 
     private void Start()
     {
         if (_skateboards == null || _skateboards.Count == 0)
         {
-            Debug.LogError("Kaykay listesi boş.");
+            Debug.LogError("Skateboard list is empty.");
             return;
         }
 
@@ -109,8 +133,6 @@ public class SkateboardSelectionManager : MonoBehaviour
         {
             _currentIndex = 0;
         }
-
-        UpdateSkateboardDisplay();
     }
 
     private void FixedUpdate()
@@ -150,6 +172,14 @@ public class SkateboardSelectionManager : MonoBehaviour
         StartGame();
     }
 
+    private void OnSkateboardPanelChanged(bool isOpen)
+    {
+        if (isOpen)
+        {
+            UpdateSkateboardDisplay();
+        }
+    }
+
     public void NextSkateboard()
     {
         _currentIndex = (_currentIndex + 1) % _skateboards.Count;
@@ -169,7 +199,7 @@ public class SkateboardSelectionManager : MonoBehaviour
         UpdateSkateboardDisplay();
     }
 
-    private void UpdateSkateboardDisplay()
+    public void UpdateSkateboardDisplay()
     {
         var currentSkateboard = _skateboards[_currentIndex];
         SelectedSkateboard = currentSkateboard;
@@ -191,6 +221,28 @@ public class SkateboardSelectionManager : MonoBehaviour
         }
 
         InitializePreview();
+        UpdateCharacterNameDisplay();
+    }
+
+    private void UpdateCharacterNameDisplay()
+    {
+        if (_characterNameText != null)
+        {
+            var selectedCharacter = CharacterSelectionManager.SelectedCharacter;
+            _characterNameText.text = selectedCharacter != null ? selectedCharacter.Name : "No Character";
+        }
+    }
+
+    public void BackToCharacterSelection()
+    {
+        if (_uiManager != null)
+        {
+            _uiManager.ShowCharacterPanelOnly();
+        }
+        else
+        {
+            Debug.LogError("SelectionUIManager is not assigned on SkateboardSelectionManager.", this);
+        }
     }
 
     private void InitializePreview()
