@@ -12,6 +12,9 @@ public class SkateboardSelectionManager : MonoBehaviour
     [SerializeField] private List<LightingTrussDriver> _lightingTrussDrivers;
     [SerializeField] private Transform _previewSpawnPoint;
     [SerializeField] private float _rotationSpeed = 25f;
+    [SerializeField] private float _rotationResetSmoothing = 2f;
+
+    private Quaternion _verticalRotation;
 
     [SerializeField] private TextMeshProUGUI _nameText;
     [SerializeField] private TextMeshProUGUI _characterNameText;
@@ -36,6 +39,8 @@ public class SkateboardSelectionManager : MonoBehaviour
     private int _currentIndex = 0;
 
     private GameObject _currentPreviewInstance;
+
+    private bool _skateboardPanelVisible = false;
 
     public static RealisticSkateboardSO SelectedSkateboard { get; private set; }
 
@@ -133,6 +138,8 @@ public class SkateboardSelectionManager : MonoBehaviour
         {
             _currentIndex = 0;
         }
+
+        _verticalRotation = _previewSpawnPoint.rotation * Quaternion.Euler(270f, 0f, 360f - 45f);
     }
 
     private void FixedUpdate()
@@ -143,6 +150,18 @@ public class SkateboardSelectionManager : MonoBehaviour
     private void RotateSkateboard()
     {
         if (_deckRigidbody == null) return;
+
+        if (!_skateboardPanelVisible)
+        {
+            _deckRigidbody.MoveRotation(
+                Quaternion.Slerp(
+                    _deckRigidbody.rotation,
+                    _verticalRotation,
+                    _rotationResetSmoothing * Time.fixedDeltaTime
+                )
+            );
+            return;
+        }
 
         var deltaRotation = Quaternion.Euler(_rotationSpeed * Time.fixedDeltaTime * Vector3.forward);
         _deckRigidbody.MoveRotation(_deckRigidbody.rotation * deltaRotation);
@@ -174,6 +193,8 @@ public class SkateboardSelectionManager : MonoBehaviour
 
     private void OnSkateboardPanelChanged(bool isOpen)
     {
+        _skateboardPanelVisible = isOpen;
+
         if (isOpen)
         {
             UpdateSkateboardDisplay();
@@ -235,6 +256,8 @@ public class SkateboardSelectionManager : MonoBehaviour
 
     public void BackToCharacterSelection()
     {
+        _skateboardPanelVisible = false;
+
         if (_uiManager != null)
         {
             _uiManager.ShowCharacterPanelOnly();
@@ -254,12 +277,10 @@ public class SkateboardSelectionManager : MonoBehaviour
             Destroy(_currentPreviewInstance);
         }
 
-        var verticalRotation = _previewSpawnPoint.rotation * Quaternion.Euler(270f, 0f, 360f - 45f);
-
         _currentPreviewInstance = Instantiate(
             SelectedSkateboard.PreviewPrefab,
             _previewSpawnPoint.position,
-            verticalRotation
+            _verticalRotation
         );
         _currentPreviewInstance.name = "Preview Skateboard";
 
