@@ -462,8 +462,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameSceneInitializer
   _cinemachineCamera: {fileID: 1925514050}
   _playerSpawnPoint: {fileID: 1514353260}
+  _fallbackPlayer: {fileID: 11400000, guid: 0aedf870cc2a049afa3adbfb3ce79d57, type: 2}
   _fallbackPlayerSkateboard: {fileID: 11400000, guid: 7f91a7abc27fd4f87b6fe78e37a4de14, type: 2}
-  _playerPrefab: {fileID: 6414617336692312762, guid: 99e52330d5bd14fb0907ea4b1f354bf0, type: 3}
 --- !u!1 &1313192318
 GameObject:
   m_ObjectHideFlags: 0

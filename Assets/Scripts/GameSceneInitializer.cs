@@ -7,11 +7,11 @@ public class GameSceneInitializer : MonoBehaviour
     [SerializeField] private CinemachineCamera _cinemachineCamera;
     [SerializeField] private Transform _playerSpawnPoint;
 
+    [SerializeField] private CharacterSO _fallbackPlayer;
     [SerializeField] private RealisticSkateboardSO _fallbackPlayerSkateboard;
-    [SerializeField] private GameObject _playerPrefab;
 
     private GameObject _playerInstance;
-    private GameObject _skateboardInstance;
+    private GameObject _playerSkateboardInstance;
     private Rigidbody _deckRigidbody;
 
     private void Awake()
@@ -19,14 +19,14 @@ public class GameSceneInitializer : MonoBehaviour
         SpawnPlayer();
         SpawnPlayerSkateboard();
 
-        if (_playerInstance != null)
-            _deckRigidbody = FindRigidbodyChild(_skateboardInstance.transform, "Deck");
+        if (_playerInstance != null && _playerSkateboardInstance != null)
+            _deckRigidbody = FindRigidbodyChild(_playerSkateboardInstance.transform, "Deck");
 
         if (
             _playerInstance != null &&
-            _skateboardInstance != null &&
+            _playerSkateboardInstance != null &&
             _playerInstance.TryGetComponent<PlayerController>(out var playerControl) &&
-            _skateboardInstance.TryGetComponent<RealisticSkateboardController>(out var skateboardController)
+            _playerSkateboardInstance.TryGetComponent<RealisticSkateboardController>(out var skateboardController)
         )
             playerControl.SetSkateboardControl(skateboardController);
 
@@ -45,21 +45,49 @@ public class GameSceneInitializer : MonoBehaviour
         if (_fallbackPlayerSkateboard == null)
             Debug.LogWarning("Assign a fallback skateboard.", this);
 
-        if (_playerPrefab == null)
-            Debug.LogWarning("Assign a player prefab.", this);
+        if (_fallbackPlayer == null)
+            Debug.LogWarning("Assign a fallback character.", this);
     }
 
     private void SpawnPlayer()
     {
-        if (_playerPrefab == null || _playerSpawnPoint == null)
+        if (_playerSpawnPoint == null)
             return;
 
+        GameObject characterPrefab = null;
+
+        var selectedCharacter = CharacterSelectionManager.SelectedCharacter;
+        if (selectedCharacter != null && selectedCharacter.PlayablePrefab != null)
+        {
+            characterPrefab = selectedCharacter.PlayablePrefab;
+        }
+        else if (_fallbackPlayer != null && _fallbackPlayer.PlayablePrefab != null)
+        {
+            characterPrefab = _fallbackPlayer.PlayablePrefab;
+        }
+
+        if (characterPrefab == null)
+        {
+            Debug.LogError("No character prefab to spawn. Assign a character or fallback character.");
+            return;
+        }
+
         _playerInstance = Instantiate(
-            _playerPrefab,
+            characterPrefab,
             _playerSpawnPoint.position,
             _playerSpawnPoint.rotation
         );
         _playerInstance.name = "Player";
+
+        if (!_playerInstance.TryGetComponent<Animator>(out _))
+        {
+            _playerInstance.AddComponent<Animator>();
+        }
+
+        if (!_playerInstance.TryGetComponent<PlayerController>(out _))
+        {
+            _playerInstance.AddComponent<PlayerController>();
+        }
     }
 
     private void SpawnPlayerSkateboard()
@@ -74,14 +102,14 @@ public class GameSceneInitializer : MonoBehaviour
 
         if (skateboardToSpawn != null && skateboardToSpawn.PlayablePrefab != null)
         {
-            _skateboardInstance = Instantiate(
+            _playerSkateboardInstance = Instantiate(
                 skateboardToSpawn.PlayablePrefab,
                 _playerSpawnPoint.position,
                 _playerSpawnPoint.rotation
             );
-            _skateboardInstance.name = "Player Skateboard";
+            _playerSkateboardInstance.name = "Player Skateboard";
 
-            if (_skateboardInstance.TryGetComponent<RealisticSkateboardMaterialController>(out var skateboardMaterialControl))
+            if (_playerSkateboardInstance.TryGetComponent<RealisticSkateboardMaterialController>(out var skateboardMaterialControl))
             {
                 skateboardMaterialControl.AssignMaterials(skateboardToSpawn);
             }
@@ -116,7 +144,7 @@ public class GameSceneInitializer : MonoBehaviour
 
     private void ConnectPlayerToSkateboard()
     {
-        if (_playerInstance == null || _skateboardInstance == null || _deckRigidbody == null)
+        if (_playerInstance == null || _playerSkateboardInstance == null || _deckRigidbody == null)
         {
             Debug.LogError("Player or skateboard is missing; can't connect player to skateboard via constraints");
             return;
