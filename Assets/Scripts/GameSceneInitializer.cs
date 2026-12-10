@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Animations;
@@ -5,10 +6,13 @@ using UnityEngine.Animations;
 public class GameSceneInitializer : MonoBehaviour
 {
     [SerializeField] private CinemachineCamera _cinemachineCamera;
-    [SerializeField] private Transform _playerSpawnPoint;
+    [SerializeField] private List<Transform> _spawnPoints;
 
     [SerializeField] private CharacterSO _fallbackPlayer;
     [SerializeField] private RealisticSkateboardSO _fallbackPlayerSkateboard;
+
+    private int _playerSpawnpointIndex = 0;
+    private Transform _playerSpawnPoint;
 
     private GameObject _playerInstance;
     private GameObject _playerSkateboardInstance;
@@ -16,6 +20,8 @@ public class GameSceneInitializer : MonoBehaviour
 
     private void Awake()
     {
+        SelectPlayerSpawnpoint();
+
         SpawnPlayer();
         SpawnPlayerSkateboard();
 
@@ -39,8 +45,8 @@ public class GameSceneInitializer : MonoBehaviour
         if (_cinemachineCamera == null)
             Debug.LogWarning("Assign a cinemachine camera.", this);
 
-        if (_playerSpawnPoint == null)
-            Debug.LogWarning("Assign a player spawn point.", this);
+        if (_spawnPoints == null || _spawnPoints.Count == 0)
+            Debug.LogWarning("Assign spawn points.", this);
 
         if (_fallbackPlayerSkateboard == null)
             Debug.LogWarning("Assign a fallback skateboard.", this);
@@ -118,6 +124,14 @@ public class GameSceneInitializer : MonoBehaviour
         {
             Debug.LogError("The skateboard to create were not found! Assign the fallback player.");
         }
+    }
+
+    private void SelectPlayerSpawnpoint()
+    {
+        if (_spawnPoints == null || _spawnPoints.Count == 0) return;
+
+        _playerSpawnpointIndex = Random.Range(0, _spawnPoints.Count);
+        _playerSpawnPoint = _spawnPoints[_playerSpawnpointIndex];
     }
 
     private Rigidbody FindRigidbodyChild(Transform parent, string childName)
