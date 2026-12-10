@@ -98,3 +98,4 @@ The build scenes are configured in `ProjectSettings/EditorBuildSettings.asset`:
 - [James Character Mesh](https://www.mixamo.com/#/?page=1&query=James&type=Character) by [Mixamo](https://www.mixamo.com)
 - [Adam Character Mesh](https://www.mixamo.com/#/?page=1&query=Adam&type=Character) by [Mixamo](https://www.mixamo.com)
 - [Sophie Character Mesh](https://www.mixamo.com/#/?page=1&query=Sophie&type=Character) by [Mixamo](https://www.mixamo.com)
+- [LT Glockenspiel Font](https://www.dafont.com/lt-glockenspiel.font) by [Daniel Lyons](https://www.dafont.com/profile.php?user=785516)
