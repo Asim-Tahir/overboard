@@ -97,4 +97,4 @@ The build scenes are configured in `ProjectSettings/EditorBuildSettings.asset`:
 - [Megan Character Mesh](https://www.mixamo.com/#/?page=1&query=Megan&type=Character) by [Mixamo](https://www.mixamo.com)
 - [James Character Mesh](https://www.mixamo.com/#/?page=1&query=James&type=Character) by [Mixamo](https://www.mixamo.com)
 - [Adam Character Mesh](https://www.mixamo.com/#/?page=1&query=Adam&type=Character) by [Mixamo](https://www.mixamo.com)
-- [Sophie Character Mesh](https://www.mixamo.com/#/?page=1&query=Adam&type=Character) by [Mixamo](https://www.mixamo.com)
+- [Sophie Character Mesh](https://www.mixamo.com/#/?page=1&query=Sophie&type=Character) by [Mixamo](https://www.mixamo.com)
