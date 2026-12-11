@@ -1315,8 +1315,8 @@ MonoBehaviour:
   - {fileID: 1804967512679840804}
   - {fileID: 5703839318432465970}
   _pushDelta: 5
-  _maxSpeed: 10
-  _maxLeanAngle: 10
+  _maxSpeed: 14
+  _maxLeanAngle: 8
   _leanTorqueStrength: 25
   _leanDamping: 8
   _leanSmoothing: 8

@@ -53,8 +53,8 @@ public class RealisticSkateboardController : MonoBehaviour, InputSystem_Actions.
     private float _leanInput = 0f;
 
     [Header("Push")]
-    [SerializeField] private float _pushDelta = 5f;     // m/s, gained per push with each hold of W or Up arrow key
-    [SerializeField] private float _maxSpeed = 7f;         // m/s, about 25 km/h
+    [SerializeField] private float _pushDelta = 5f;     // m/s, about 18km/h gained per push with each hold of W or Up arrow key
+    [SerializeField] private float _maxSpeed = 14f;     // m/s, about 50 km/h
     private bool _pushPending;
     private float _pendingPushDirection;
 
