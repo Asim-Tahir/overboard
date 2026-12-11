@@ -186,7 +186,7 @@ PrefabInstance:
     - target: {fileID: 3532984306084364280, guid: 96412b3f37e36db428c1a5ebe790fbe1, type: 3}
       propertyPath: _sequencePreset
       value: 
-      objectReference: {fileID: 11400000, guid: 499886a294087416aab554f0bd914c6e, type: 2}
+      objectReference: {fileID: 11400000, guid: 6fbb7787bc6734c529285537fd6272fd, type: 2}
     - target: {fileID: 3532984306084364280, guid: 96412b3f37e36db428c1a5ebe790fbe1, type: 3}
       propertyPath: _yellowDuration
       value: 4
@@ -1874,7 +1874,7 @@ PrefabInstance:
     - target: {fileID: 2348939431556067699, guid: 146a70e72cd9b154ab821e36a14b0bfc, type: 3}
       propertyPath: _sequencePreset
       value: 
-      objectReference: {fileID: 11400000, guid: 32b105a6127704b8c8a983faa51ca07b, type: 2}
+      objectReference: {fileID: 11400000, guid: cd14df2ae10d24f01a6ea450aba5f40b, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
