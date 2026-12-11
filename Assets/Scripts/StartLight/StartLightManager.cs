@@ -14,7 +14,7 @@ public class StartLightManager : MonoBehaviour
     [SerializeField] private Renderer[] _lightRenderers;
 
     [Header("Sequence")]
-    [SerializeField, Required()] private StartLightSequencePreset _sequencePreset;
+    [SerializeField, Required()] private StartLightSequencePresetSO _sequencePreset;
 
     private Material _material;
     private int _sequenceIndex;

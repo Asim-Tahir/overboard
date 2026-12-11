@@ -10,7 +10,7 @@ public struct StartLightSequenceItem
 }
 
 [CreateAssetMenu(fileName = "StartLightSequencePreset", menuName = "Start Light/Sequence Preset")]
-public class StartLightSequencePreset : ScriptableObject
+public class StartLightSequencePresetSO : ScriptableObject
 {
     [SerializeField] private bool _loopSequence = true;
     [SerializeField] private StartLightSequenceItem[] _sequence = Array.Empty<StartLightSequenceItem>();
@@ -22,7 +22,7 @@ public class StartLightSequencePreset : ScriptableObject
     {
         if (_sequence == null || _sequence.Length == 0)
         {
-            Debug.LogWarning($"[{nameof(StartLightSequencePreset)}] sequence is empty on {name}.", this);
+            Debug.LogWarning($"[{nameof(StartLightSequencePresetSO)}] sequence is empty on {name}.", this);
             return;
         }
 
@@ -30,12 +30,12 @@ public class StartLightSequencePreset : ScriptableObject
         {
             if (_sequence[i].Material == null)
             {
-                Debug.LogWarning($"[{nameof(StartLightSequencePreset)}] sequence item {i} has no material assigned on {name}.", this);
+                Debug.LogWarning($"[{nameof(StartLightSequencePresetSO)}] sequence item {i} has no material assigned on {name}.", this);
             }
 
             if (_sequence[i].Duration <= 0)
             {
-                Debug.LogWarning($"[{nameof(StartLightSequencePreset)}] sequence item {i} duration should be greater than 0 on {name}.", this);
+                Debug.LogWarning($"[{nameof(StartLightSequencePresetSO)}] sequence item {i} duration should be greater than 0 on {name}.", this);
             }
         }
     }
