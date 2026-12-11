@@ -40,9 +40,16 @@ public class SkateboardSelectionManager : MonoBehaviour
 
     private GameObject _currentPreviewInstance;
 
+    private GamePrefManager _gamePrefManager = GamePrefManager.GetInstance();
+
     private bool _skateboardPanelVisible = false;
 
     public static RealisticSkateboardSO SelectedSkateboard { get; private set; }
+
+    private void Awake()
+    {
+        _gamePrefManager.Load();
+    }
 
     private void OnEnable()
     {
@@ -132,7 +139,7 @@ public class SkateboardSelectionManager : MonoBehaviour
             return;
         }
 
-        _currentIndex = PlayerPrefs.GetInt("SelectedSkateboardIndex", 0);
+        _currentIndex = _gamePrefManager.SelectedSkateboardIndex;
 
         if (_currentIndex >= _skateboards.Count)
         {
@@ -295,8 +302,7 @@ public class SkateboardSelectionManager : MonoBehaviour
 
     public void StartGame()
     {
-        PlayerPrefs.SetInt("SelectedSkateboardIndex", _currentIndex);
-        PlayerPrefs.Save();
+        _gamePrefManager.SetSelectedSkateboardIndex(_currentIndex);
 
         SceneManager.LoadScene(_gameSceneName);
     }

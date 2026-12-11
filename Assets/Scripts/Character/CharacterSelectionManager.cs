@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -35,9 +34,16 @@ public class CharacterSelectionManager : MonoBehaviour
 
     private GameObject _currentPreviewInstance;
 
+    private GamePrefManager _gamePrefManager = GamePrefManager.GetInstance();
+
     private bool _characterPanelVisible = true;
 
     public static CharacterSO SelectedCharacter { get; private set; }
+
+    private void Awake()
+    {
+        _gamePrefManager.Load();
+    }
 
     private void OnEnable()
     {
@@ -117,7 +123,7 @@ public class CharacterSelectionManager : MonoBehaviour
             return;
         }
 
-        _currentIndex = PlayerPrefs.GetInt("SelectedCharacterIndex", 0);
+        _currentIndex = _gamePrefManager.SelectedCharacterIndex;
 
         if (_currentIndex >= _characters.Count)
         {
@@ -225,8 +231,7 @@ public class CharacterSelectionManager : MonoBehaviour
 
     public void ConfirmCharacter()
     {
-        PlayerPrefs.SetInt("SelectedCharacterIndex", _currentIndex);
-        PlayerPrefs.Save();
+        _gamePrefManager.SetSelectedCharacterIndex(_currentIndex);
 
         _characterPanelVisible = false;
 
