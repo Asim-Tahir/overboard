@@ -4,8 +4,6 @@ using UnityEngine;
 
 public class StartLightManager : MonoBehaviour
 {
-    public static StartLightManager Instance { get; private set; }
-
     public event Action OnSequenceStarted;
     public event Action<StartLightSequenceItem> OnSequenceItemChanged;
     public event Action OnSequenceStopped;
@@ -31,20 +29,6 @@ public class StartLightManager : MonoBehaviour
         if (_sequencePreset == null)
         {
             Debug.LogWarning($"[{nameof(StartLightManager)}] sequence preset is missing on {gameObject.name}.", this);
-            return;
-        }
-    }
-
-    private void Awake()
-    {
-        if (Instance == null)
-        {
-            Instance = this;
-            DontDestroyOnLoad(gameObject);
-        }
-        else
-        {
-            Destroy(gameObject);
             return;
         }
     }
