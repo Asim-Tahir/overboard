@@ -1,3 +1,4 @@
+using System;
 using NaughtyAttributes;
 using UnityEngine;
 
@@ -5,60 +6,32 @@ public class StartLightManager : MonoBehaviour
 {
     public static StartLightManager Instance { get; private set; }
 
-    [SerializeField] private Renderer[] _lightRenderers = new Renderer[3];
+    public event Action OnSequenceStarted;
+    public event Action<StartLightSequenceItem> OnSequenceItemChanged;
+    public event Action OnSequenceStopped;
+    public event Action OnSequenceEnded;
 
-    [Header("Durations")]
-    [SerializeField] private int _neutralDuration = 7;
-    [SerializeField] private int _redDuration = 5;
-    [SerializeField] private int _yellowDuration = 4;
-    [SerializeField] private int _greenDuration = 7;
+    [SerializeField] private Renderer[] _lightRenderers;
 
-    [Header("Materials")]
-    [SerializeField, Required()] private Material _neutralMaterial;
-    [SerializeField, Required()] private Material _redMaterial;
-    [SerializeField, Required()] private Material _yellowMaterial;
-    [SerializeField, Required()] private Material _greenMaterial;
-    private Material _currentColorMaterial;
+    [Header("Sequence")]
+    [SerializeField, Required()] private StartLightSequencePreset _sequencePreset;
 
-    private readonly StartLightStateMachine _stateMachine = new();
-    private float _timer;
+    private Material _material;
+    private int _sequenceIndex;
+    private float _time;
     private bool _isRunning;
 
     private void OnValidate()
     {
-        if (_redMaterial == null)
-        {
-            Debug.LogWarning($"[{nameof(StartLightManager)}] red material is missing on {gameObject.name}.", this);
-        }
-
-        if (_yellowMaterial == null)
-        {
-            Debug.LogWarning($"[{nameof(StartLightManager)}] yellow material is missing on {gameObject.name}.", this);
-        }
-
-        if (_greenMaterial == null)
-        {
-            Debug.LogWarning($"[{nameof(StartLightManager)}] green material is missing on {gameObject.name}.", this);
-        }
-
         if (_lightRenderers == null || _lightRenderers.Length == 0)
         {
             Debug.LogWarning($"[{nameof(StartLightManager)}] light renderers is empty on {gameObject.name}.", this);
         }
 
-        if (_redDuration <= 0f)
+        if (_sequencePreset == null)
         {
-            Debug.LogWarning($"[{nameof(StartLightManager)}] red duration should be greater than 0 on {gameObject.name}.", this);
-        }
-
-        if (_yellowDuration <= 0f)
-        {
-            Debug.LogWarning($"[{nameof(StartLightManager)}] yellow duration should be greater than 0 on {gameObject.name}.", this);
-        }
-
-        if (_greenDuration <= 0f)
-        {
-            Debug.LogWarning($"[{nameof(StartLightManager)}] green duration should be greater than 0 on {gameObject.name}.", this);
+            Debug.LogWarning($"[{nameof(StartLightManager)}] sequence preset is missing on {gameObject.name}.", this);
+            return;
         }
     }
 
@@ -74,28 +47,10 @@ public class StartLightManager : MonoBehaviour
             Destroy(gameObject);
             return;
         }
-
-        if (_stateMachine != null)
-        {
-            _stateMachine.OnColorChanged += OnColorChanged;
-        }
-    }
-
-    void OnDestroy()
-    {
-        if (_stateMachine != null)
-        {
-            _stateMachine.OnColorChanged -= OnColorChanged;
-        }
     }
 
     private void Start()
     {
-        _neutralDuration = Random.Range(5, 7);
-        _redDuration = Random.Range(4, 6);
-        _yellowDuration = Random.Range(3, 5);
-        _greenDuration = Random.Range(7, 10);
-
         StartSequence();
     }
 
@@ -103,91 +58,121 @@ public class StartLightManager : MonoBehaviour
     {
         if (!_isRunning) return;
 
-        _timer -= Time.fixedDeltaTime;
+        _time -= Time.fixedDeltaTime;
 
-        if (_timer <= 0f)
+        if (_time <= 0f)
         {
             AdvanceColor();
         }
     }
 
-    private void OnColorChanged(StartLightColor color)
-    {
-        switch (color)
-        {
-            case StartLightColor.Red:
-                _timer = _redDuration;
-                _currentColorMaterial = _redMaterial;
-                break;
-
-            case StartLightColor.Yellow:
-                _timer = _yellowDuration;
-                _currentColorMaterial = _yellowMaterial;
-                break;
-
-            case StartLightColor.Green:
-                _timer = _greenDuration;
-                _currentColorMaterial = _greenMaterial;
-                break;
-
-            case StartLightColor.Neutral:
-                _timer = _neutralDuration;
-                _currentColorMaterial = _neutralMaterial;
-                break;
-        }
-
-        ApplyMaterial();
-    }
-
     public void StartSequence()
     {
-        _isRunning = true;
-        _stateMachine.SetColor(StartLightColor.Neutral);
+        if (_sequencePreset == null)
+        {
+            Debug.LogWarning($"[{nameof(StartLightManager)}] sequence preset is missing on {gameObject.name}. Cannot start.", this);
+            return;
+        }
 
-        ApplyMaterial();
+        if (_sequencePreset.Sequence == null || _sequencePreset.Sequence.Length == 0)
+        {
+            Debug.LogWarning($"[{nameof(StartLightManager)}] sequence is empty on {gameObject.name}. Cannot start.", this);
+            return;
+        }
+
+        ResetSequence();
+
+        OnSequenceStarted?.Invoke();
+
+        _isRunning = true;
     }
 
     public void StopSequence()
     {
         _isRunning = false;
+
+        OnSequenceStopped?.Invoke();
+    }
+
+    public void ResetSequence()
+    {
+        if (_sequencePreset == null || _sequencePreset.Sequence == null || _sequencePreset.Sequence.Length == 0)
+        {
+            Debug.LogWarning($"[{nameof(StartLightManager)}] sequence is empty on {gameObject.name}. Cannot reset.", this);
+            return;
+        }
+
+        _sequenceIndex = 0;
+
+        ApplyCurrentSequenceItem();
     }
 
     private void AdvanceColor()
     {
-        switch (_stateMachine.Color)
-        {
-            case StartLightColor.Neutral:
-                _stateMachine.SetColor(StartLightColor.Red);
-                break;
-
-            case StartLightColor.Red:
-                _stateMachine.SetColor(StartLightColor.Yellow);
-                break;
-
-            case StartLightColor.Yellow:
-                _stateMachine.SetColor(StartLightColor.Green);
-                break;
-
-            case StartLightColor.Green:
-                _stateMachine.SetColor(StartLightColor.Neutral);
-
-                StopSequence();
-                break;
-        }
-    }
-
-    private void ApplyMaterial()
-    {
-        if (_currentColorMaterial == null)
+        if (_sequencePreset == null || _sequencePreset.Sequence == null || _sequencePreset.Sequence.Length == 0)
         {
             return;
         }
 
-        foreach (Renderer lightRenderer in _lightRenderers)
+        _sequenceIndex++;
+
+        if (_sequenceIndex >= _sequencePreset.Sequence.Length)
+        {
+            OnSequenceEnded?.Invoke();
+
+            if (_sequencePreset.LoopSequence)
+            {
+                ResetSequence();
+            }
+            else
+            {
+                _isRunning = false;
+                OnSequenceStopped?.Invoke();
+            }
+
+            return;
+        }
+
+        ApplyCurrentSequenceItem();
+    }
+
+    private void ApplyCurrentSequenceItem()
+    {
+        var sequence = _sequencePreset.Sequence;
+
+        if (_sequenceIndex < 0 || _sequenceIndex >= sequence.Length)
+        {
+            Debug.LogWarning($"[{nameof(StartLightManager)}] sequence index {_sequenceIndex} out of range on {gameObject.name}.", this);
+            return;
+        }
+
+        var sequenceItem = sequence[_sequenceIndex];
+
+        if (sequenceItem.Material == null)
+        {
+            Debug.LogWarning($"[{nameof(StartLightManager)}] sequence item {_sequenceIndex} has no material on {gameObject.name}.", this);
+            _time = sequenceItem.Duration;
+            return;
+        }
+
+        _time = sequenceItem.Duration;
+        _material = sequenceItem.Material;
+
+        OnSequenceItemChanged?.Invoke(sequenceItem);
+
+        ApplyMaterialToAllRenderers();
+    }
+
+    private void ApplyMaterialToAllRenderers()
+    {
+        if (_material == null || _lightRenderers == null || _lightRenderers.Length == 0)
+            return;
+
+        foreach (var lightRenderer in _lightRenderers)
         {
             if (lightRenderer != null)
             {
-                lightRenderer.material = _currentColorMaterial;
+                lightRenderer.material = _material;
             }
         }
     }
