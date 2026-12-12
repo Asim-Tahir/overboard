@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class RealisticSkateboardMaterialController : MonoBehaviour
+public class SkateboardMaterialController : MonoBehaviour
 {
   [SerializeField]
   private Renderer _frontLeftWheelRenderer,
@@ -10,7 +10,7 @@ public class RealisticSkateboardMaterialController : MonoBehaviour
                   _backRightWheelRenderer,
                   _deckRenderer;
 
-  public void AssignMaterials(RealisticSkateboardSO skateboard)
+  public void AssignMaterials(SkateboardSO skateboard)
   {
     if (skateboard != null)
     {

@@ -1,18 +1,18 @@
 using UnityEditor;
 using UnityEngine;
 
-public class RealisticSkateboardSORandomizer
+public class SkateboardSORandomizer
 {
-    [MenuItem("Tools/Realistic Skateboard/Randomize All Skateboard Stats")]
+    [MenuItem("Tools/Skateboard/Randomize All Skateboard Stats")]
     private static void RandomizeAll()
     {
-        var guids = AssetDatabase.FindAssets("t:RealisticSkateboardSO");
+        var guids = AssetDatabase.FindAssets("t:SkateboardSO");
         int randomized = 0;
 
         foreach (var guid in guids)
         {
             var path = AssetDatabase.GUIDToAssetPath(guid);
-            var character = AssetDatabase.LoadAssetAtPath<RealisticSkateboardSO>(path);
+            var character = AssetDatabase.LoadAssetAtPath<SkateboardSO>(path);
             if (character == null) continue;
 
             character.Speed = Random.Range(1f, 100f);
@@ -23,12 +23,12 @@ public class RealisticSkateboardSORandomizer
         }
 
         AssetDatabase.SaveAssets();
-        Debug.Log($"Randomized stats for {randomized} RealisticSkateboardSO assets.");
+        Debug.Log($"Randomized stats for {randomized} SkateboardSO assets.");
     }
 
-    [MenuItem("Tools/Realistic Skateboard/Randomize All Skateboard Stats", validate = true)]
+    [MenuItem("Tools/Skateboard/Randomize All Skateboard Stats", validate = true)]
     private static bool ValidateRandomizeAll()
     {
-        return AssetDatabase.FindAssets("t:RealisticSkateboardSO").Length > 0;
+        return AssetDatabase.FindAssets("t:SkateboardSO").Length > 0;
     }
 }

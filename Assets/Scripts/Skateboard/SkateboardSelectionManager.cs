@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 public class SkateboardSelectionManager : MonoBehaviour
 {
-    [SerializeField] private List<RealisticSkateboardSO> _skateboards;
+    [SerializeField] private List<SkateboardSO> _skateboards;
     [SerializeField] private List<LightingTrussDriver> _lightingTrussDrivers;
     [SerializeField] private Transform _previewSpawnPoint;
     [SerializeField] private float _rotationSpeed = 25f;
@@ -44,7 +44,7 @@ public class SkateboardSelectionManager : MonoBehaviour
 
     private bool _skateboardPanelVisible = false;
 
-    public static RealisticSkateboardSO SelectedSkateboard { get; private set; }
+    public static SkateboardSO SelectedSkateboard { get; private set; }
 
     private void Awake()
     {
@@ -294,7 +294,7 @@ public class SkateboardSelectionManager : MonoBehaviour
         _deckRigidbody = FindRigidbodyChild(_currentPreviewInstance.transform, "Deck");
         _deckRigidbody.isKinematic = true;
 
-        if (_currentPreviewInstance.TryGetComponent<RealisticSkateboardMaterialController>(out var previewSkateboardMaterialControl))
+        if (_currentPreviewInstance.TryGetComponent<SkateboardMaterialController>(out var previewSkateboardMaterialControl))
         {
             previewSkateboardMaterialControl.AssignMaterials(SelectedSkateboard);
         }

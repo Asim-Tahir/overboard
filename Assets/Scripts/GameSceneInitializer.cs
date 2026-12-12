@@ -9,7 +9,7 @@ public class GameSceneInitializer : MonoBehaviour
     [SerializeField] private List<Transform> _spawnPoints;
 
     [SerializeField] private CharacterSO _fallbackPlayer;
-    [SerializeField] private RealisticSkateboardSO _fallbackPlayerSkateboard;
+    [SerializeField] private SkateboardSO _fallbackPlayerSkateboard;
 
     private int _playerSpawnpointIndex = 0;
     private Transform _playerSpawnPoint;
@@ -32,7 +32,7 @@ public class GameSceneInitializer : MonoBehaviour
             _playerInstance != null &&
             _playerSkateboardInstance != null &&
             _playerInstance.TryGetComponent<PlayerController>(out var playerControl) &&
-            _playerSkateboardInstance.TryGetComponent<RealisticSkateboardController>(out var skateboardController)
+            _playerSkateboardInstance.TryGetComponent<SkateboardController>(out var skateboardController)
         )
             playerControl.SetSkateboardControl(skateboardController);
 
@@ -115,7 +115,7 @@ public class GameSceneInitializer : MonoBehaviour
             );
             _playerSkateboardInstance.name = "Player Skateboard";
 
-            if (_playerSkateboardInstance.TryGetComponent<RealisticSkateboardMaterialController>(out var skateboardMaterialControl))
+            if (_playerSkateboardInstance.TryGetComponent<SkateboardMaterialController>(out var skateboardMaterialControl))
             {
                 skateboardMaterialControl.AssignMaterials(skateboardToSpawn);
             }

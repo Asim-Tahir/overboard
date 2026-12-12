@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(Animator))]
 public class PlayerController : MonoBehaviour, InputSystem_Actions.IPlayerActions
 {
-    private RealisticSkateboardController _skateboardControl;
+    private SkateboardController _skateboardControl;
 
     #region Animations
     Animator _animator;
@@ -64,7 +64,7 @@ public class PlayerController : MonoBehaviour, InputSystem_Actions.IPlayerAction
         _playerActions.AddCallbacks(this);
     }
 
-    public void SetSkateboardControl(RealisticSkateboardController skateboardControl)
+    public void SetSkateboardControl(SkateboardController skateboardControl)
     {
         _skateboardControl = skateboardControl;
     }

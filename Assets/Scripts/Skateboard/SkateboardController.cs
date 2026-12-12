@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Animator))]
-public class RealisticSkateboardController : MonoBehaviour, InputSystem_Actions.ISkateboardActions
+public class SkateboardController : MonoBehaviour, InputSystem_Actions.ISkateboardActions
 {
     #region Animation
     private Animator _animator;

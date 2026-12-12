@@ -1,7 +1,7 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "RealisticSkateboardSO", menuName = "Skateboard/Realistic")]
-public class RealisticSkateboardSO : ScriptableObject
+[CreateAssetMenu(fileName = "Skateboard", menuName = "Skateboard/Base")]
+public class SkateboardSO : ScriptableObject
 {
     [Header("Basic Info")]
     public string Name;
