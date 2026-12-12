@@ -1363,7 +1363,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 36760cdb821f047ddb1802bfbcab3915, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RealisticSkateboardMaterialController
+  m_EditorClassIdentifier: Assembly-CSharp::SkateboardMaterialController
   _frontLeftWheelRenderer: {fileID: 7362619752007622289}
   _frontRightWheelRenderer: {fileID: 2869197675557070969}
   _backLeftWheelRenderer: {fileID: 7225601798088201196}
