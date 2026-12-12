@@ -1,77 +1,75 @@
 using System;
 using System.Collections;
+using NaughtyAttributes;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Animator))]
-public class SkateboardController : MonoBehaviour, InputSystem_Actions.ISkateboardActions
+public abstract class BaseSkateboardController : MonoBehaviour, ISkateboardController
 {
     #region Animation
-    private Animator _animator;
-    private const string ANIMATOR_LEAN_PARAM_KEY = "Lean";
-    private const string ANIMATOR_PUMP_PARAM_KEY = "Pump";
-    public const string ANIMATOR_PUSH_PARAM_KEY = "Push";
-    public const string ANIMATOR_BRAKE_PARAM_KEY = "Brake";
-    private const string ANIMATOR_OLLIE_PARAM_KEY = "Ollie";
+    protected Animator _animator;
+    protected const string ANIMATOR_LEAN_PARAM_KEY = "Lean";
+    protected const string ANIMATOR_PUMP_PARAM_KEY = "Pump";
+    protected const string ANIMATOR_PUSH_PARAM_KEY = "Push";
+    protected const string ANIMATOR_BRAKE_PARAM_KEY = "Brake";
+    protected const string ANIMATOR_OLLIE_PARAM_KEY = "Ollie";
 
-    private readonly int _animatorLeanParamHash = Animator.StringToHash(ANIMATOR_LEAN_PARAM_KEY);
-    private readonly int _animatorPumpParamHash = Animator.StringToHash(ANIMATOR_PUMP_PARAM_KEY);
-    private readonly int _animatorPushParamHash = Animator.StringToHash(ANIMATOR_PUSH_PARAM_KEY);
-    private readonly int _animatorBrakeParamHash = Animator.StringToHash(ANIMATOR_BRAKE_PARAM_KEY);
-    private readonly int _animatorOllieParamHash = Animator.StringToHash(ANIMATOR_OLLIE_PARAM_KEY);
+    [AnimatorParam(ANIMATOR_LEAN_PARAM_KEY)] protected readonly int _animatorLeanParamHash;
+    [AnimatorParam(ANIMATOR_PUMP_PARAM_KEY)] protected readonly int _animatorPumpParamHash;
+    [AnimatorParam(ANIMATOR_PUSH_PARAM_KEY)] protected readonly int _animatorPushParamHash;
+    [AnimatorParam(ANIMATOR_BRAKE_PARAM_KEY)] protected readonly int _animatorBrakeParamHash;
+    [AnimatorParam(ANIMATOR_OLLIE_PARAM_KEY)] protected readonly int _animatorOllieParamHash;
     #endregion
 
     [Header("References")]
-    [SerializeField] private Rigidbody _deckRigidBody;
-    [SerializeField] private SkateboardTruckEntry[] _truckEntries = new SkateboardTruckEntry[2];
-    [SerializeField] private SkateboardWheelController[] _wheelControls;
+    [SerializeField] protected Rigidbody _deckRigidBody;
+    [SerializeField] protected SkateboardTruckEntry[] _truckEntries = new SkateboardTruckEntry[2];
+    [SerializeField] protected SkateboardWheelController[] _wheelControls;
 
     [Header("Inputs")]
-    private InputSystem_Actions _actions;
-    private InputSystem_Actions.SkateboardActions _skateboardActions;
-    private bool _isPushing = false;
-    private bool _isBraking = false;
-    private bool _isOllieing = false;
-    private float _pumpInput = 0f;
-    private float _leanInput = 0f;
+    protected bool _isPushing = false;
+    protected bool _isBraking = false;
+    protected bool _isOllieing = false;
+    protected float _pumpInput = 0f;
+    protected float _leanInput = 0f;
 
     [Header("Push")]
-    [SerializeField] private float _pushDelta = 5f;     // m/s, about 18km/h gained per push with each hold of W or Up arrow key
-    [SerializeField] private float _maxSpeed = 14f;     // m/s, about 50 km/h
-    private bool _pushPending;
-    private float _pendingPushDirection;
+    [SerializeField] protected float _pushDelta = 5f;     // m/s, about 18km/h gained per push with each hold of W or Up arrow key
+    [SerializeField] protected float _maxSpeed = 14f;     // m/s, about 50 km/h
+    protected bool _pushPending;
+    protected float _pendingPushDirection;
 
     [Header("Lean")]
     [Range(3f, 10f)]
-    [SerializeField] private float _maxLeanAngle = 8f;      // degree
-    [SerializeField] private float _leanTorqueStrength = 30f; // rad/s²
-    [SerializeField] private float _leanDamping = 7f;      // resists roll spin so the deck doesn't wobble
-    [SerializeField] private float _leanSmoothing = 4f;      // higher = snappier input response
-    private float _smoothedLean;
+    [SerializeField] protected float _maxLeanAngle = 8f;      // degree
+    [SerializeField] protected float _leanTorqueStrength = 30f; // rad/s²
+    [SerializeField] protected float _leanDamping = 7f;      // resists roll spin so the deck doesn't wobble
+    [SerializeField] protected float _leanSmoothing = 4f;      // higher = snappier input response
+    protected float _smoothedLean;
 
     [Space(16)]
 
     [Tooltip("Maximum yaw in degrees at full lean")]
     [Range(8, 15)]
-    [SerializeField] private float _truckMaxAngle = 15f;     // degree
-    [SerializeField] private float _truckTorqueStrength = 30f; // rad/s²
-    [SerializeField] private float _truckTorqueDamping = 20f;
+    [SerializeField] protected float _truckMaxAngle = 15f;     // degree
+    [SerializeField] protected float _truckTorqueStrength = 30f; // rad/s²
+    [SerializeField] protected float _truckTorqueDamping = 20f;
 
     [Header("Ollie")]
-    [SerializeField] private float _ollieTailPopImpulse = 50f; // Kg·m²/s
-    [SerializeField] private float _ollieNoseStabilizeImpulse = 5f; // Kg·m²/s
-    [SerializeField] private float _ollieNoseStabilizeDelay = 0.2f;
-    [SerializeField] private Vector3 _ollieTailOffset = new(0f, 0.21f, -3.2f); // Almost edge of the deck's tail
-    [SerializeField] private Vector3 _ollieNoseOffset = new(0f, 0f, 1.2f); // Near center of the mess of the deck
-    private bool _ollieActive;
-    private bool _ollieNoseStabilizeDone;
-    private float _ollieTimer;
+    [SerializeField] protected float _ollieTailPopImpulse = 50f; // Kg·m²/s
+    [SerializeField] protected float _ollieNoseStabilizeImpulse = 5f; // Kg·m²/s
+    [SerializeField] protected float _ollieNoseStabilizeDelay = 0.2f;
+    [SerializeField] protected Vector3 _ollieTailOffset = new(0f, 0.3f, -0.5f); // Almost edge of the deck's tail
+    [SerializeField] protected Vector3 _ollieNoseOffset = new(0f, 0f, 0.35f); // Near center of the mess of the deck
+    protected bool _ollieActive;
+    protected bool _ollieNoseStabilizeDone;
+    protected float _ollieTimer;
 
     [Header("Respawn")]
-    [SerializeField] private float _respawnSmoothDuration = 0.7f;
-    [SerializeField] private float _respawnHeightOffset = 2f; // Unity distance unit, each unit about meter
+    [SerializeField] protected float _respawnSmoothDuration = 0.7f;
+    [SerializeField] protected float _respawnHeightOffset = 2f; // Unity distance unit, each unit about meter
 
-    private bool _isGrounded
+    protected bool _isGrounded
     {
         get
         {
@@ -85,10 +83,8 @@ public class SkateboardController : MonoBehaviour, InputSystem_Actions.ISkateboa
         }
     }
 
-    private void Awake()
+    protected virtual void Awake()
     {
-        InitializeInputActions();
-
         _animator = GetComponent<Animator>();
 
         for (int i = 0; _truckEntries != null && i < _truckEntries.Length; i++)
@@ -102,32 +98,14 @@ public class SkateboardController : MonoBehaviour, InputSystem_Actions.ISkateboa
         }
     }
 
-    private void OnDestroy()
+    protected virtual void OnEnable()
     {
-        if (_actions == null)
-            return;
-
-        _skateboardActions.RemoveCallbacks(this);
-        _actions.Dispose();
-        _actions = null;
-    }
-
-    private void OnEnable()
-    {
-        InitializeInputActions();
-
         if (_animator == null)
             _animator = GetComponent<Animator>();
-
-        if (_actions != null)
-            _skateboardActions.Enable();
     }
 
-    private void OnDisable()
+    protected virtual void OnDisable()
     {
-        if (_actions != null)
-            _skateboardActions.Disable();
-
         _pumpInput = 0;
         _leanInput = 0;
         _isOllieing = false;
@@ -135,7 +113,7 @@ public class SkateboardController : MonoBehaviour, InputSystem_Actions.ISkateboa
         _isPushing = false;
     }
 
-    private void FixedUpdate()
+    protected virtual void FixedUpdate()
     {
         DoPump();
         DoLean();
@@ -143,12 +121,12 @@ public class SkateboardController : MonoBehaviour, InputSystem_Actions.ISkateboa
         DoOllie();
     }
 
-    private void OnDrawGizmosSelected()
+    protected virtual void OnDrawGizmosSelected()
     {
         DrawOllieGizmos();
     }
 
-    private void DrawOllieGizmos()
+    protected virtual void DrawOllieGizmos()
     {
         if (_deckRigidBody == null) return;
 
@@ -165,79 +143,12 @@ public class SkateboardController : MonoBehaviour, InputSystem_Actions.ISkateboa
         Gizmos.DrawLine(center, nosePosition);
     }
 
-    private void InitializeInputActions()
-    {
-        if (_actions != null)
-            return;
-
-        _actions = new InputSystem_Actions();
-        _skateboardActions = _actions.Skateboard;
-        _skateboardActions.AddCallbacks(this);
-    }
-
-    private Vector3 GetDeckCenterOfMassOffsetPosition(Vector3 offset)
+    protected Vector3 GetDeckCenterOfMassOffsetPosition(Vector3 offset)
     {
         if (_deckRigidBody == null)
             return Vector3.zero;
 
         return _deckRigidBody.worldCenterOfMass + _deckRigidBody.transform.TransformDirection(offset);
-    }
-
-    public void OnPump(InputAction.CallbackContext context)
-    {
-        _pumpInput = context.ReadValue<float>();
-
-        _animator.SetFloat(_animatorPumpParamHash, _pumpInput);
-
-        if (context.performed && Mathf.Abs(_pumpInput) > 0f)
-        {
-            _pushPending = true;
-            _pendingPushDirection = Mathf.Sign(_pumpInput);
-
-            if (_pendingPushDirection > 0f)
-            {
-                _isPushing = true;
-                _isBraking = false;
-
-                _animator.SetTrigger(_animatorPushParamHash);
-            }
-            else
-            {
-                _isBraking = true;
-                _isPushing = false;
-
-                _animator.SetTrigger(_animatorBrakeParamHash);
-            }
-        }
-        else if (context.canceled)
-        {
-            _isBraking = false;
-            _isPushing = false;
-
-            _animator.ResetTrigger(_animatorPushParamHash);
-            _animator.ResetTrigger(_animatorBrakeParamHash);
-        }
-    }
-
-    public void OnLean(InputAction.CallbackContext context)
-    {
-        _leanInput = context.ReadValue<float>();
-
-        _animator.SetFloat(_animatorLeanParamHash, _leanInput);
-    }
-
-    public void OnOllie(InputAction.CallbackContext context)
-    {
-        if (context.started)
-        {
-            _isOllieing = true;
-            _animator.SetTrigger(_animatorOllieParamHash);
-        }
-        else if (context.canceled)
-        {
-            _isOllieing = false;
-            _animator.ResetTrigger(_animatorOllieParamHash);
-        }
     }
 
     public void DoPump()
@@ -330,7 +241,7 @@ public class SkateboardController : MonoBehaviour, InputSystem_Actions.ISkateboa
             _ollieActive = false;
     }
 
-    private void SteerTrucks()
+    protected void SteerTrucks()
     {
         if (_deckRigidBody == null || !_isGrounded)
             return;
@@ -385,8 +296,7 @@ public class SkateboardController : MonoBehaviour, InputSystem_Actions.ISkateboa
         StartCoroutine(MoveTo(targetPosition, targetRotation));
     }
 
-
-    private IEnumerator MoveTo(Vector3 targetPosition, Quaternion targetRotation)
+    protected IEnumerator MoveTo(Vector3 targetPosition, Quaternion targetRotation)
     {
         _deckRigidBody.isKinematic = true;
 

@@ -32,7 +32,7 @@ public class GameSceneInitializer : MonoBehaviour
             _playerInstance != null &&
             _playerSkateboardInstance != null &&
             _playerInstance.TryGetComponent<PlayerController>(out var playerControl) &&
-            _playerSkateboardInstance.TryGetComponent<SkateboardController>(out var skateboardController)
+            _playerSkateboardInstance.TryGetComponent<PlayerSkateboardController>(out var skateboardControl)
         )
             playerControl.SetSkateboardControl(skateboardController);
 
