@@ -83,7 +83,6 @@ The build scenes are configured in `ProjectSettings/EditorBuildSettings.asset`:
 
 ## Credit
 
-- [Skateboard Animated (Cartoonic)](https://assetstore.unity.com/packages/3d/vehicles/skateboard-animated-cartoonic-225277) by [SR Studios Kerala](https://assetstore.unity.com/publishers/43141)
 - [Lostar](https://www.dafont.com/lostar.font) by [Riyadh Rahman](https://www.dafont.com/riyadh-rahman.d7688)
 - [Realistic Skateboard](https://www.cgtrader.com/free-3d-models/sports/equipment/realistic-skateboard-high-poly-3d-model-with-4k-textures?utm_source=credit_item_page) by [MatiDe](https://www.cgtrader.com/designers/matide?utm_source=credit&utm_source=credit_item_page)
 - [Bryce Character Mesh](https://www.mixamo.com/#/?page=1&query=Bryce&type=Character) by [Mixamo](https://www.mixamo.com)
