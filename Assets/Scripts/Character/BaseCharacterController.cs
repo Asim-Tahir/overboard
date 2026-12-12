@@ -1,0 +1,34 @@
+using NaughtyAttributes;
+using UnityEngine;
+
+[RequireComponent(typeof(Animator))]
+public abstract class BaseCharacterController : MonoBehaviour
+{
+  public ISkateboardController SkateboardControl;
+
+  #region Animations
+  protected Animator _animator;
+  protected const string ANIMATOR_IS_PUSH_PARAM_KEY = "IsPush";
+  protected const string ANIMATOR_IS_JUMP_PARAM_KEY = "IsJump";
+
+  [AnimatorParam(ANIMATOR_IS_PUSH_PARAM_KEY)] protected readonly int _animatorIsPushParamHash;
+  [AnimatorParam(ANIMATOR_IS_JUMP_PARAM_KEY)] protected readonly int _animatorIsJumpParamHash;
+  #endregion
+
+  [Header("Inputs")]
+  protected float _pumpInput = 0f;
+  protected float _leanInput = 0f;
+  protected bool _isJumping = false;
+
+  protected virtual void Awake()
+  {
+    _animator = GetComponent<Animator>();
+  }
+
+  protected virtual void OnDisable()
+  {
+    _pumpInput = 0f;
+    _leanInput = 0f;
+    _isJumping = false;
+  }
+}

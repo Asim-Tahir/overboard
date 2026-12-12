@@ -1,31 +1,17 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[RequireComponent(typeof(Animator))]
-public class PlayerController : MonoBehaviour, InputSystem_Actions.IPlayerActions
+public class PlayerCharacterController : BaseCharacterController, InputSystem_Actions.IPlayerActions
 {
-    private SkateboardController _skateboardControl;
-
-    #region Animations
-    Animator _animator;
-    private const string ANIMATOR_IS_PUSH_PARAM_KEY = "IsPush";
-    private const string ANIMATOR_IS_JUMP_PARAM_KEY = "IsJump";
-    private readonly int _animatorIsPushParamHash = Animator.StringToHash(ANIMATOR_IS_PUSH_PARAM_KEY);
-    private readonly int _animatorIsJumpParamHash = Animator.StringToHash(ANIMATOR_IS_JUMP_PARAM_KEY);
-    #endregion
-
     [Header("Inputs")]
     private InputSystem_Actions _actions;
     private InputSystem_Actions.PlayerActions _playerActions;
-    private float _pumpInput = 0f;
-    private float _leanInput = 0f;
-    private bool _isJumping = false;
 
-    private void Awake()
+    protected override void Awake()
     {
-        InitializeInputActions();
+        base.Awake();
 
-        _animator = GetComponent<Animator>();
+        InitializeInputActions();
     }
 
     private void OnDestroy()
@@ -44,14 +30,12 @@ public class PlayerController : MonoBehaviour, InputSystem_Actions.IPlayerAction
         _playerActions.Enable();
     }
 
-    private void OnDisable()
+    protected override void OnDisable()
     {
         if (_actions != null)
             _playerActions.Disable();
 
-        _pumpInput = 0f;
-        _leanInput = 0f;
-        _isJumping = false;
+        base.OnDisable();
     }
 
     private void InitializeInputActions()
@@ -62,11 +46,6 @@ public class PlayerController : MonoBehaviour, InputSystem_Actions.IPlayerAction
         _actions = new InputSystem_Actions();
         _playerActions = _actions.Player;
         _playerActions.AddCallbacks(this);
-    }
-
-    public void SetSkateboardControl(SkateboardController skateboardControl)
-    {
-        _skateboardControl = skateboardControl;
     }
 
     public void OnJump(InputAction.CallbackContext context)
@@ -112,9 +91,9 @@ public class PlayerController : MonoBehaviour, InputSystem_Actions.IPlayerAction
         if (!context.performed)
             return;
 
-        if (_skateboardControl != null)
+        if (SkateboardControl != null)
         {
-            _skateboardControl.Respawn();
+            SkateboardControl.Respawn();
         }
     }
 }

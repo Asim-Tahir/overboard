@@ -31,10 +31,10 @@ public class GameSceneInitializer : MonoBehaviour
         if (
             _playerInstance != null &&
             _playerSkateboardInstance != null &&
-            _playerInstance.TryGetComponent<PlayerController>(out var playerControl) &&
+            _playerInstance.TryGetComponent<PlayerCharacterController>(out var playerControl) &&
             _playerSkateboardInstance.TryGetComponent<PlayerSkateboardController>(out var skateboardControl)
         )
-            playerControl.SetSkateboardControl(skateboardController);
+            playerControl.SkateboardControl = skateboardControl;
 
         SetupCameraTracking();
         ConnectPlayerToSkateboard();
@@ -90,9 +90,9 @@ public class GameSceneInitializer : MonoBehaviour
             _playerInstance.AddComponent<Animator>();
         }
 
-        if (!_playerInstance.TryGetComponent<PlayerController>(out _))
+        if (!_playerInstance.TryGetComponent<PlayerCharacterController>(out _))
         {
-            _playerInstance.AddComponent<PlayerController>();
+            _playerInstance.AddComponent<PlayerCharacterController>();
         }
     }
 
