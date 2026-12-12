@@ -106,7 +106,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StartLightManager
   _lightRenderers:
   - {fileID: 6905226003750653058}
-  _sequencePreset: {fileID: 0}
+  _sequencePreset: {fileID: 11400000, guid: cd14df2ae10d24f01a6ea450aba5f40b, type: 2}
 --- !u!1 &9086571703646322384
 GameObject:
   m_ObjectHideFlags: 0

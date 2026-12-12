@@ -109,7 +109,7 @@ MonoBehaviour:
   - {fileID: 1769518826879451636}
   - {fileID: 8476553160596616854}
   - {fileID: 1175680598327649643}
-  _sequencePreset: {fileID: 0}
+  _sequencePreset: {fileID: 11400000, guid: 6fbb7787bc6734c529285537fd6272fd, type: 2}
 --- !u!1 &6081603150401015926
 GameObject:
   m_ObjectHideFlags: 0
