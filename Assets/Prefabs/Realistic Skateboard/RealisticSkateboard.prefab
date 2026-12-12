@@ -467,8 +467,8 @@ GameObject:
   - component: {fileID: 7225601798088201196}
   - component: {fileID: 5323511121857094246}
   - component: {fileID: 1717740466127115427}
-  - component: {fileID: 3771583602623879856}
-  - component: {fileID: 1804967512679840804}
+  - component: {fileID: 4609910210443566565}
+  - component: {fileID: 9038868644241344300}
   m_Layer: 6
   m_Name: Wheel_RearLeft
   m_TagString: Untagged
@@ -586,7 +586,7 @@ HingeJoint:
   serializedVersion: 3
   m_ConnectedBody: {fileID: 18972518377555646}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_Anchor: {x: -0.9, y: -0.375, z: -2.234}
+  m_Anchor: {x: -0.1345, y: -0.0523, z: -0.3129}
   m_Axis: {x: -1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
   m_ConnectedAnchor: {x: 0, y: 0, z: 0}
@@ -615,14 +615,14 @@ HingeJoint:
   m_EnablePreprocessing: 1
   m_MassScale: 1
   m_ConnectedMassScale: 1
---- !u!135 &3771583602623879856
+--- !u!135 &4609910210443566565
 SphereCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3420883760670642242}
-  m_Material: {fileID: 13400000, guid: c97e299b083c84dabae85e2d3de8c8cd, type: 2}
+  m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -634,9 +634,9 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.26974052
-  m_Center: {x: -0.8615216, y: -0.37483487, z: -2.2336779}
---- !u!114 &1804967512679840804
+  m_Radius: 0.03776367
+  m_Center: {x: -0.12061302, y: -0.05247688, z: -0.31271493}
+--- !u!114 &9038868644241344300
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -647,7 +647,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 94c34cb9b00b84e56a3622e08de50b87, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SkateboardWheel
+  m_EditorClassIdentifier: Assembly-CSharp::SkateboardWheelController
   _groundLayer:
     serializedVersion: 2
     m_Bits: 8
@@ -665,8 +665,8 @@ GameObject:
   - component: {fileID: 2869197675557070969}
   - component: {fileID: 2942267936137303448}
   - component: {fileID: 7755114782759293752}
-  - component: {fileID: 1130061211061129690}
-  - component: {fileID: 4643288029546834973}
+  - component: {fileID: 4353629894963075262}
+  - component: {fileID: 8644193656673161180}
   m_Layer: 6
   m_Name: Wheel_FrontRight
   m_TagString: Untagged
@@ -784,7 +784,7 @@ HingeJoint:
   serializedVersion: 3
   m_ConnectedBody: {fileID: 7812676427545334355}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_Anchor: {x: 0.9, y: -0.375, z: 2.234}
+  m_Anchor: {x: 0.1345, y: -0.0523, z: 0.3129}
   m_Axis: {x: 1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
   m_ConnectedAnchor: {x: 0, y: 0, z: 0}
@@ -813,14 +813,14 @@ HingeJoint:
   m_EnablePreprocessing: 1
   m_MassScale: 1
   m_ConnectedMassScale: 1
---- !u!135 &1130061211061129690
+--- !u!135 &4353629894963075262
 SphereCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3421961914226758306}
-  m_Material: {fileID: 13400000, guid: c97e299b083c84dabae85e2d3de8c8cd, type: 2}
+  m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -832,9 +832,9 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.26974052
-  m_Center: {x: 0.8618463, y: -0.37483445, z: 2.2336779}
---- !u!114 &4643288029546834973
+  m_Radius: 0.03776367
+  m_Center: {x: 0.12065848, y: -0.052476823, z: 0.31271493}
+--- !u!114 &8644193656673161180
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -845,7 +845,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 94c34cb9b00b84e56a3622e08de50b87, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SkateboardWheel
+  m_EditorClassIdentifier: Assembly-CSharp::SkateboardWheelController
   _groundLayer:
     serializedVersion: 2
     m_Bits: 8
@@ -863,8 +863,8 @@ GameObject:
   - component: {fileID: 7362619752007622289}
   - component: {fileID: 3725156272899308711}
   - component: {fileID: 4002301726091288102}
-  - component: {fileID: 4482552026708644365}
-  - component: {fileID: 5703839318432465970}
+  - component: {fileID: 6462743558892082179}
+  - component: {fileID: 6262514231519972756}
   m_Layer: 6
   m_Name: Wheel_FrontLeft
   m_TagString: Untagged
@@ -982,7 +982,7 @@ HingeJoint:
   serializedVersion: 3
   m_ConnectedBody: {fileID: 7812676427545334355}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_Anchor: {x: -0.9, y: -0.375, z: 2.234}
+  m_Anchor: {x: -0.1345, y: -0.0523, z: 0.3129}
   m_Axis: {x: -1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
   m_ConnectedAnchor: {x: 0, y: 0, z: 0}
@@ -1011,14 +1011,14 @@ HingeJoint:
   m_EnablePreprocessing: 1
   m_MassScale: 1
   m_ConnectedMassScale: 1
---- !u!135 &4482552026708644365
+--- !u!135 &6462743558892082179
 SphereCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3943080137973887091}
-  m_Material: {fileID: 13400000, guid: c97e299b083c84dabae85e2d3de8c8cd, type: 2}
+  m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -1030,16 +1030,16 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.26974052
-  m_Center: {x: -0.86152166, y: -0.37483445, z: 2.2336779}
---- !u!114 &5703839318432465970
+  m_Radius: 0.03776367
+  m_Center: {x: -0.12061304, y: -0.052476823, z: 0.31271493}
+--- !u!114 &6262514231519972756
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3943080137973887091}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 94c34cb9b00b84e56a3622e08de50b87, type: 3}
   m_Name: 
@@ -1061,8 +1061,8 @@ GameObject:
   - component: {fileID: 6241083951753107191}
   - component: {fileID: 7753418059749934530}
   - component: {fileID: 4863548870011967039}
-  - component: {fileID: 3641117200500997766}
-  - component: {fileID: 214518365665430935}
+  - component: {fileID: 2196349698246534512}
+  - component: {fileID: 1305412142574510685}
   m_Layer: 6
   m_Name: Wheel_RearRight
   m_TagString: Untagged
@@ -1180,7 +1180,7 @@ HingeJoint:
   serializedVersion: 3
   m_ConnectedBody: {fileID: 18972518377555646}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_Anchor: {x: 0.9, y: -0.375, z: -2.234}
+  m_Anchor: {x: 0.1345, y: -0.0523, z: -0.3129}
   m_Axis: {x: 1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
   m_ConnectedAnchor: {x: 0, y: 0, z: 0}
@@ -1209,14 +1209,14 @@ HingeJoint:
   m_EnablePreprocessing: 1
   m_MassScale: 1
   m_ConnectedMassScale: 1
---- !u!135 &3641117200500997766
+--- !u!135 &2196349698246534512
 SphereCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4011092414670152415}
-  m_Material: {fileID: 13400000, guid: c97e299b083c84dabae85e2d3de8c8cd, type: 2}
+  m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -1228,9 +1228,9 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.26974052
-  m_Center: {x: 0.8618463, y: -0.37483487, z: -2.2336779}
---- !u!114 &214518365665430935
+  m_Radius: 0.03776367
+  m_Center: {x: 0.12065848, y: -0.05247688, z: -0.31271493}
+--- !u!114 &1305412142574510685
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1241,7 +1241,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 94c34cb9b00b84e56a3622e08de50b87, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SkateboardWheel
+  m_EditorClassIdentifier: Assembly-CSharp::SkateboardWheelController
   _groundLayer:
     serializedVersion: 2
     m_Bits: 8
@@ -1310,10 +1310,10 @@ MonoBehaviour:
     RotationDirection: -1
     BaseLocalRotation: {x: 0, y: 0, z: 0, w: 0}
   _wheelControls:
-  - {fileID: 4643288029546834973}
-  - {fileID: 214518365665430935}
-  - {fileID: 1804967512679840804}
-  - {fileID: 5703839318432465970}
+  - {fileID: 8644193656673161180}
+  - {fileID: 1305412142574510685}
+  - {fileID: 9038868644241344300}
+  - {fileID: 6262514231519972756}
   _pushDelta: 5
   _maxSpeed: 14
   _maxLeanAngle: 8
@@ -1326,8 +1326,8 @@ MonoBehaviour:
   _ollieTailPopImpulse: 50
   _ollieNoseStabilizeImpulse: 5
   _ollieNoseStabilizeDelay: 0.2
-  _ollieTailOffset: {x: 0, y: 0.21, z: -3.2}
-  _ollieNoseOffset: {x: 0, y: 0, z: 1.2}
+  _ollieTailOffset: {x: 0, y: 0.03, z: -0.47}
+  _ollieNoseOffset: {x: 0, y: 0, z: 0.35}
   _respawnSmoothDuration: 0.7
   _respawnHeightOffset: 2
 --- !u!95 &3578713609513538616
@@ -1745,7 +1745,7 @@ GameObject:
   - component: {fileID: 2848143365221853488}
   - component: {fileID: 5489446840609737805}
   - component: {fileID: 914808439398308306}
-  - component: {fileID: 3452543507673981064}
+  - component: {fileID: 3071363409213782224}
   m_Layer: 6
   m_Name: Baseplate_Front
   m_TagString: Untagged
@@ -1870,7 +1870,7 @@ FixedJoint:
   m_EnablePreprocessing: 1
   m_MassScale: 1
   m_ConnectedMassScale: 1
---- !u!65 &3452543507673981064
+--- !u!65 &3071363409213782224
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1889,8 +1889,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.5506543, y: 0.23622954, z: 0.8015728}
-  m_Center: {x: -0.00048731267, y: 0.010250967, z: 2.131431}
+  m_Size: {x: 0.0770916, y: 0.033072136, z: 0.1122202}
+  m_Center: {x: -0.00006822497, y: 0.001435136, z: 0.29840034}
 --- !u!1 &5651218231897900536
 GameObject:
   m_ObjectHideFlags: 0
@@ -2085,7 +2085,7 @@ GameObject:
   - component: {fileID: 1774781263639033717}
   - component: {fileID: 18972518377555646}
   - component: {fileID: 2672581899844261573}
-  - component: {fileID: 2588769774805680017}
+  - component: {fileID: 1880470174881359572}
   m_Layer: 6
   m_Name: Truck_Hanger_Rear
   m_TagString: Untagged
@@ -2204,7 +2204,7 @@ ConfigurableJoint:
   serializedVersion: 4
   m_ConnectedBody: {fileID: 8032000123795049693}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_Anchor: {x: 0, y: -0.25, z: -1.97}
+  m_Anchor: {x: 0, y: -0.035, z: -0.275}
   m_Axis: {x: 1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
   m_ConnectedAnchor: {x: 0, y: 0, z: 0}
@@ -2296,7 +2296,7 @@ ConfigurableJoint:
   m_EnablePreprocessing: 1
   m_MassScale: 1
   m_ConnectedMassScale: 1
---- !u!65 &2588769774805680017
+--- !u!65 &1880470174881359572
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2315,8 +2315,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 2.1096947, y: 0.49188137, z: 0.5415542}
-  m_Center: {x: 0.003988266, y: -0.2376984, z: -2.106843}
+  m_Size: {x: 0.29535726, y: 0.06886339, z: 0.075817585}
+  m_Center: {x: 0.0005583614, y: -0.03327778, z: -0.294958}
 --- !u!1 &7190284606658194601
 GameObject:
   m_ObjectHideFlags: 0
@@ -2330,7 +2330,7 @@ GameObject:
   - component: {fileID: 7177363325261673142}
   - component: {fileID: 7812676427545334355}
   - component: {fileID: 620789148933077454}
-  - component: {fileID: 4782491121240759076}
+  - component: {fileID: 8481481020808658340}
   m_Layer: 6
   m_Name: Truck_Hanger_Front
   m_TagString: Untagged
@@ -2449,7 +2449,7 @@ ConfigurableJoint:
   serializedVersion: 4
   m_ConnectedBody: {fileID: 5489446840609737805}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_Anchor: {x: 0, y: -0.25, z: 1.97}
+  m_Anchor: {x: 0, y: -0.035, z: 0.275}
   m_Axis: {x: 1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
   m_ConnectedAnchor: {x: 0, y: 0, z: 0}
@@ -2541,7 +2541,7 @@ ConfigurableJoint:
   m_EnablePreprocessing: 1
   m_MassScale: 1
   m_ConnectedMassScale: 1
---- !u!65 &4782491121240759076
+--- !u!65 &8481481020808658340
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2560,8 +2560,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 2.1096945, y: 0.4918814, z: 0.54155374}
-  m_Center: {x: 0.003988266, y: -0.23769842, z: 2.106843}
+  m_Size: {x: 0.29535723, y: 0.06886339, z: 0.075817525}
+  m_Center: {x: 0.0005583614, y: -0.03327778, z: 0.294958}
 --- !u!1 &7420986514527708513
 GameObject:
   m_ObjectHideFlags: 0
@@ -2666,7 +2666,7 @@ GameObject:
   - component: {fileID: 8781307610942579723}
   - component: {fileID: 8032000123795049693}
   - component: {fileID: 7996391697343179611}
-  - component: {fileID: 3756297034345566145}
+  - component: {fileID: 4817714731720490479}
   m_Layer: 6
   m_Name: Baseplate_Rear
   m_TagString: Untagged
@@ -2791,7 +2791,7 @@ FixedJoint:
   m_EnablePreprocessing: 1
   m_MassScale: 1
   m_ConnectedMassScale: 1
---- !u!65 &3756297034345566145
+--- !u!65 &4817714731720490479
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2810,8 +2810,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.5506543, y: 0.23622955, z: 0.8015727}
-  m_Center: {x: -0.00048731267, y: 0.010250963, z: -2.131431}
+  m_Size: {x: 0.0770916, y: 0.033072136, z: 0.11222018}
+  m_Center: {x: -0.00006822497, y: 0.0014351355, z: -0.29840037}
 --- !u!1 &8333000406851843743
 GameObject:
   m_ObjectHideFlags: 0
@@ -2915,7 +2915,7 @@ GameObject:
   - component: {fileID: 85042083409347955}
   - component: {fileID: 5907104144489960834}
   - component: {fileID: 6820222455235836973}
-  - component: {fileID: 2311796635351542312}
+  - component: {fileID: 5614890966360816352}
   m_Layer: 6
   m_Name: Deck
   m_TagString: Untagged
@@ -3024,14 +3024,14 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 1
---- !u!65 &2311796635351542312
+--- !u!65 &5614890966360816352
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8423972969685303778}
-  m_Material: {fileID: 13400000, guid: 4069720eed14340b5b5b650758b0cb8e, type: 2}
+  m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -3043,8 +3043,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 2.078246, y: 0.5265058, z: 8.1110935}
-  m_Center: {x: -0.00048714876, y: 0.3786754, z: -0.013197184}
+  m_Size: {x: 0.29095444, y: 0.07371081, z: 1.1355531}
+  m_Center: {x: -0.000068202615, y: 0.053014558, z: -0.001847595}
 --- !u!1 &8875307912102361950
 GameObject:
   m_ObjectHideFlags: 0
