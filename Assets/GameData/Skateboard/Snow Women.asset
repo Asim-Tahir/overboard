@@ -11,8 +11,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3c22624822cc849cf8d8a3ad4629b0fa, type: 3}
   m_Name: Snow Women
-  m_EditorClassIdentifier: Assembly-CSharp::RealisticSkateboardSO
-  Name: Snow Women Realistic Skateboard
+  m_EditorClassIdentifier: Assembly-CSharp::SkateboardSO
+  Name: Snow Women Skateboard
   PreviewPrefab: {fileID: 8346779853304190936, guid: 1dbe0d806bad543ef944e74782a44418, type: 3}
   PlayablePrefab: {fileID: 4088756057795746044, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
   ColorPalette: {fileID: 11400000, guid: 3579a710fa384e2181ea9caa9d8f032a, type: 2}
