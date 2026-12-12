@@ -23,25 +23,8 @@ public class RealisticSkateboardController : MonoBehaviour, InputSystem_Actions.
 
     [Header("References")]
     [SerializeField] private Rigidbody _deckRigidBody;
-    [SerializeField] private TruckEntry[] _truckEntries = new TruckEntry[2];
+    [SerializeField] private SkateboardTruckEntry[] _truckEntries = new SkateboardTruckEntry[2];
     [SerializeField] private SkateboardWheelController[] _wheelControls;
-
-    public enum TruckRotationDirection
-    {
-        Normal = 1,
-        Reversed = -1
-    }
-
-    [Serializable]
-    private class TruckEntry
-    {
-        public Rigidbody Hanger;
-
-        [Tooltip("Normal = turn opposite the lean, Reversed = flip the turn")]
-        public TruckRotationDirection RotationDirection;
-
-        [HideInInspector] public Quaternion BaseLocalRotation;
-    }
 
     [Header("Inputs")]
     private InputSystem_Actions _actions;
