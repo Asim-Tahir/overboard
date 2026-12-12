@@ -50,7 +50,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4088756057795746044, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
       propertyPath: m_Name
-      value: RealisticSkateboard Variant
+      value: Skateboard Variant
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 2388776791287488466, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
