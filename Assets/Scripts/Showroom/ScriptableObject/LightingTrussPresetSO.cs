@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "LightingTrussPreset", menuName = "Presets/Lighting Truss")]
+[CreateAssetMenu(fileName = "LightingTrussPreset", menuName = "Presets/Showroom/Lighting Truss")]
 public class LightingTrussPresetSO : ScriptableObject
 {
   [Header("Basic Info")]

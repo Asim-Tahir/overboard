@@ -1,7 +1,7 @@
 using NaughtyAttributes;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "SpotlightPresetSO", menuName = "Presets/Spotlight")]
+[CreateAssetMenu(fileName = "SpotlightPresetSO", menuName = "Presets/Showroom/Spotlight")]
 public class SpotlightPresetSO : ScriptableObject
 {
   public enum LightAppearanceEnum
