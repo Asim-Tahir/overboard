@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using NaughtyAttributes;
 using UnityEngine;
 
 [RequireComponent(typeof(Animator))]
@@ -14,11 +13,11 @@ public abstract class BaseSkateboardController : MonoBehaviour, ISkateboardContr
     protected const string ANIMATOR_BRAKE_PARAM_KEY = "Brake";
     protected const string ANIMATOR_OLLIE_PARAM_KEY = "Ollie";
 
-    [AnimatorParam(ANIMATOR_LEAN_PARAM_KEY)] protected readonly int _animatorLeanParamHash;
-    [AnimatorParam(ANIMATOR_PUMP_PARAM_KEY)] protected readonly int _animatorPumpParamHash;
-    [AnimatorParam(ANIMATOR_PUSH_PARAM_KEY)] protected readonly int _animatorPushParamHash;
-    [AnimatorParam(ANIMATOR_BRAKE_PARAM_KEY)] protected readonly int _animatorBrakeParamHash;
-    [AnimatorParam(ANIMATOR_OLLIE_PARAM_KEY)] protected readonly int _animatorOllieParamHash;
+    protected readonly int _animatorLeanParamHash = Animator.StringToHash(ANIMATOR_LEAN_PARAM_KEY);
+    protected readonly int _animatorPumpParamHash = Animator.StringToHash(ANIMATOR_PUMP_PARAM_KEY);
+    protected readonly int _animatorPushParamHash = Animator.StringToHash(ANIMATOR_PUSH_PARAM_KEY);
+    protected readonly int _animatorBrakeParamHash = Animator.StringToHash(ANIMATOR_BRAKE_PARAM_KEY);
+    protected readonly int _animatorOllieParamHash = Animator.StringToHash(ANIMATOR_OLLIE_PARAM_KEY);
     #endregion
 
     [Header("References")]
