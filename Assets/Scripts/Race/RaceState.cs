@@ -1,7 +1,10 @@
-public enum RaceState
+namespace Overboard.Race
 {
-  Waiting,
-  Countdown,
-  Racing,
-  Finished
+  public enum RaceState
+  {
+    Waiting,
+    Countdown,
+    Racing,
+    Finished
+  }
 }
