@@ -1,4 +1,3 @@
-using NaughtyAttributes;
 using UnityEngine;
 
 [RequireComponent(typeof(Animator))]
@@ -11,8 +10,8 @@ public abstract class BaseCharacterController : MonoBehaviour
   protected const string ANIMATOR_IS_PUSH_PARAM_KEY = "IsPush";
   protected const string ANIMATOR_IS_JUMP_PARAM_KEY = "IsJump";
 
-  [AnimatorParam(ANIMATOR_IS_PUSH_PARAM_KEY)] protected readonly int _animatorIsPushParamHash;
-  [AnimatorParam(ANIMATOR_IS_JUMP_PARAM_KEY)] protected readonly int _animatorIsJumpParamHash;
+  protected readonly int _animatorIsPushParamHash = Animator.StringToHash(ANIMATOR_IS_PUSH_PARAM_KEY);
+  protected readonly int _animatorIsJumpParamHash = Animator.StringToHash(ANIMATOR_IS_JUMP_PARAM_KEY);
   #endregion
 
   [Header("Inputs")]
