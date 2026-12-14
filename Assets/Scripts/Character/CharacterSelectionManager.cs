@@ -4,6 +4,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
+using Overboard.Showroom;
+
 public class CharacterSelectionManager : MonoBehaviour
 {
     [SerializeField] private List<CharacterSO> _characters;
