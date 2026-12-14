@@ -1,4 +1,7 @@
-public interface ISkateboardController
+namespace Overboard.Skateboard
 {
-  public void Respawn();
+  public interface ISkateboardController
+  {
+    public void Respawn();
+  }
 }

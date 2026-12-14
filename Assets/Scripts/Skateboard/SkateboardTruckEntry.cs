@@ -1,13 +1,18 @@
 using System;
 using UnityEngine;
 
-[Serializable]
-public class SkateboardTruckEntry
+using Overboard.Skateboard.Enums;
+
+namespace Overboard.Skateboard
 {
-  public Rigidbody Hanger;
+  [Serializable]
+  public class SkateboardTruckEntry
+  {
+    public Rigidbody Hanger;
 
-  [Tooltip("Normal = turn opposite the lean, Reversed = flip the turn")]
-  public SkateboardTruckRotationDirection RotationDirection;
+    [Tooltip("Normal = turn opposite the lean, Reversed = flip the turn")]
+    public SkateboardTruckRotationDirection RotationDirection;
 
-  [HideInInspector] public Quaternion BaseLocalRotation;
+    [HideInInspector] public Quaternion BaseLocalRotation;
+  }
 }

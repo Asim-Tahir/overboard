@@ -1,65 +1,68 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class SkateboardMaterialController : MonoBehaviour
+namespace Overboard.Skateboard
 {
-  [SerializeField]
-  private Renderer _frontLeftWheelRenderer,
-                  _frontRightWheelRenderer,
-                  _backLeftWheelRenderer,
-                  _backRightWheelRenderer,
-                  _deckRenderer;
-
-  public void AssignMaterials(SkateboardSO skateboard)
+  public class SkateboardMaterialController : MonoBehaviour
   {
-    if (skateboard != null)
+    [SerializeField]
+    private Renderer _frontLeftWheelRenderer,
+                    _frontRightWheelRenderer,
+                    _backLeftWheelRenderer,
+                    _backRightWheelRenderer,
+                    _deckRenderer;
+
+    public void AssignMaterials(SkateboardSO skateboard)
     {
-      if (skateboard.WheelMaterial != null)
+      if (skateboard != null)
       {
-        if (_frontLeftWheelRenderer != null)
+        if (skateboard.WheelMaterial != null)
         {
-          _frontLeftWheelRenderer.sharedMaterial = skateboard.WheelMaterial;
+          if (_frontLeftWheelRenderer != null)
+          {
+            _frontLeftWheelRenderer.sharedMaterial = skateboard.WheelMaterial;
+          }
+
+          if (_frontRightWheelRenderer != null)
+          {
+            _frontRightWheelRenderer.sharedMaterial = skateboard.WheelMaterial;
+          }
+
+          if (_backLeftWheelRenderer != null)
+          {
+            _backLeftWheelRenderer.sharedMaterial = skateboard.WheelMaterial;
+          }
+
+          if (_backRightWheelRenderer != null)
+          {
+            _backRightWheelRenderer.sharedMaterial = skateboard.WheelMaterial;
+          }
         }
 
-        if (_frontRightWheelRenderer != null)
+        if (_deckRenderer != null)
         {
-          _frontRightWheelRenderer.sharedMaterial = skateboard.WheelMaterial;
+          var deckSharedMaterials = new List<Material>(_deckRenderer.sharedMaterials);
+
+          while (deckSharedMaterials.Count < 3)
+            deckSharedMaterials.Add(null);
+
+          if (skateboard.DeckGripMaterial != null)
+          {
+            deckSharedMaterials[0] = skateboard.DeckGripMaterial;
+          }
+
+          if (skateboard.DeckBottomMaterial != null)
+          {
+            deckSharedMaterials[1] = skateboard.DeckBottomMaterial;
+          }
+
+          if (skateboard.DeckSideMaterial != null)
+          {
+            deckSharedMaterials[2] = skateboard.DeckSideMaterial;
+          }
+
+          _deckRenderer.SetSharedMaterials(deckSharedMaterials);
         }
-
-        if (_backLeftWheelRenderer != null)
-        {
-          _backLeftWheelRenderer.sharedMaterial = skateboard.WheelMaterial;
-        }
-
-        if (_backRightWheelRenderer != null)
-        {
-          _backRightWheelRenderer.sharedMaterial = skateboard.WheelMaterial;
-        }
-      }
-
-      if (_deckRenderer != null)
-      {
-        var deckSharedMaterials = new List<Material>(_deckRenderer.sharedMaterials);
-
-        while (deckSharedMaterials.Count < 3)
-          deckSharedMaterials.Add(null);
-
-        if (skateboard.DeckGripMaterial != null)
-        {
-          deckSharedMaterials[0] = skateboard.DeckGripMaterial;
-        }
-
-        if (skateboard.DeckBottomMaterial != null)
-        {
-          deckSharedMaterials[1] = skateboard.DeckBottomMaterial;
-        }
-
-        if (skateboard.DeckSideMaterial != null)
-        {
-          deckSharedMaterials[2] = skateboard.DeckSideMaterial;
-        }
-
-        _deckRenderer.SetSharedMaterials(deckSharedMaterials);
       }
     }
   }
