@@ -6,6 +6,8 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
+using Overboard.Showroom;
+
 namespace Overboard.Skateboard
 {
     public class SkateboardSelectionManager : MonoBehaviour
@@ -30,7 +32,7 @@ namespace Overboard.Skateboard
         [SerializeField] private Button _backButton;
 
         [Header("UI")]
-        [SerializeField] private SelectionUIManager _uiManager;
+        [SerializeField] private ShowroomSelectionUIManager _uiManager;
 
         [SerializeField] private string _gameSceneName = "GameScene";
         [SerializeField] private InputActionReference _navigateAction;
@@ -273,7 +275,7 @@ namespace Overboard.Skateboard
             }
             else
             {
-                Debug.LogError("SelectionUIManager is not assigned on SkateboardSelectionManager.", this);
+                Debug.LogError($"{nameof(ShowroomSelectionUIManager)} is not assigned on {nameof(SkateboardSelectionManager)}.", this);
             }
         }
 

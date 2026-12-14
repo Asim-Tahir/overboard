@@ -19,7 +19,7 @@ public class CharacterSelectionManager : MonoBehaviour
     [SerializeField] private Button _nextButton;
     [SerializeField] private Button _confirmButton;
 
-    [SerializeField] private SelectionUIManager _uiManager;
+    [SerializeField] private ShowroomSelectionUIManager _uiManager;
 
     [Header("Input Actions")]
     [SerializeField] private InputActionReference _navigateAction;
@@ -241,7 +241,7 @@ public class CharacterSelectionManager : MonoBehaviour
         }
         else
         {
-            Debug.LogError("SelectionUIManager is not assigned on CharacterSelectionManager.", this);
+            Debug.LogError($"{nameof(ShowroomSelectionUIManager)} is not assigned on {nameof(CharacterSelectionManager)}.", this);
         }
     }
 }
