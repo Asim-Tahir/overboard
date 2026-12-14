@@ -47,16 +47,13 @@ namespace Overboard.Race
 
     private void Awake()
     {
-      if (Instance == null)
-      {
-        Instance = this;
-        DontDestroyOnLoad(gameObject);
-      }
-      else
+      if (Instance != null && Instance != this)
       {
         Destroy(gameObject);
         return;
       }
+
+      Instance = this;
 
       _countdownManager = GetComponent<RaceCountdownManager>();
       _rivals = FindObjectsByType<RivalBrain>();
