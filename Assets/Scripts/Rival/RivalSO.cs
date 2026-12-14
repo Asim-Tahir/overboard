@@ -1,5 +1,7 @@
 using UnityEngine;
 
+using Overboard.Skateboard;
+
 namespace Overboard.Rival
 {
   [CreateAssetMenu(fileName = "Rival", menuName = "Rival/Base")]
