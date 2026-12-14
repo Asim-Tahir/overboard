@@ -1,5 +1,7 @@
 using UnityEngine;
 
+using Overboard.Skateboard;
+
 [RequireComponent(typeof(Animator))]
 public abstract class BaseCharacterController : MonoBehaviour
 {
