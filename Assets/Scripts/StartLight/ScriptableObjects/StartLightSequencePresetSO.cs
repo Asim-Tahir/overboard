@@ -2,27 +2,27 @@ using System;
 using UnityEngine;
 
 [Serializable]
-public struct StartLightSequenceItem
+public struct StartlightSequenceItem
 {
     public int Duration;
 
     public Material Material;
 }
 
-[CreateAssetMenu(fileName = "StartLightSequencePreset", menuName = "Start Light/Sequence Preset")]
-public class StartLightSequencePresetSO : ScriptableObject
+[CreateAssetMenu(fileName = "StartlightSequencePreset", menuName = "Start Light/Sequence Preset")]
+public class StartlightSequencePresetSO : ScriptableObject
 {
     [SerializeField] private bool _loopSequence = true;
-    [SerializeField] private StartLightSequenceItem[] _sequence = Array.Empty<StartLightSequenceItem>();
+    [SerializeField] private StartlightSequenceItem[] _sequence = Array.Empty<StartlightSequenceItem>();
 
     public bool LoopSequence => _loopSequence;
-    public StartLightSequenceItem[] Sequence => _sequence;
+    public StartlightSequenceItem[] Sequence => _sequence;
 
     public void OnValidate()
     {
         if (_sequence == null || _sequence.Length == 0)
         {
-            Debug.LogWarning($"[{nameof(StartLightSequencePresetSO)}] sequence is empty on {name}.", this);
+            Debug.LogWarning($"[{nameof(StartlightSequencePresetSO)}] sequence is empty on {name}.", this);
             return;
         }
 
@@ -30,12 +30,12 @@ public class StartLightSequencePresetSO : ScriptableObject
         {
             if (_sequence[i].Material == null)
             {
-                Debug.LogWarning($"[{nameof(StartLightSequencePresetSO)}] sequence item {i} has no material assigned on {name}.", this);
+                Debug.LogWarning($"[{nameof(StartlightSequencePresetSO)}] sequence item {i} has no material assigned on {name}.", this);
             }
 
             if (_sequence[i].Duration <= 0)
             {
-                Debug.LogWarning($"[{nameof(StartLightSequencePresetSO)}] sequence item {i} duration should be greater than 0 on {name}.", this);
+                Debug.LogWarning($"[{nameof(StartlightSequencePresetSO)}] sequence item {i} duration should be greater than 0 on {name}.", this);
             }
         }
     }

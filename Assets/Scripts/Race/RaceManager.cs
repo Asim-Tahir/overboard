@@ -3,10 +3,10 @@ using NaughtyAttributes;
 using UnityEngine;
 
 using Overboard.Rival;
+using Overboard.Startlight;
 
 namespace Overboard.Race
 {
-
   [RequireComponent(typeof(RaceCountdownManager))]
   public class RaceManager : MonoBehaviour
   {
@@ -29,15 +29,7 @@ namespace Overboard.Race
     private RaceCountdownManager _countdownManager;
 
     [Header("Start Lights")]
-    [SerializeField, Required] private StartLightManager _startLightManager;
-
-    [Header("Checkpoints")]
-    [SerializeField, Required] private Transform[] _checkpoints = new Transform[2];
-    private int _checkpointIndex = 0;
-    private Transform _currentCheckpoint => _checkpoints[_checkpointIndex];
-
-    [Header("Rivals")]
-    [SerializeField, Required] private RivalBrain[] _rivals;
+    [SerializeField, Required] private StartlightManager _startlightManager;
 
     #region Events
     public event Action OnRaceStarted;
@@ -49,10 +41,8 @@ namespace Overboard.Race
 
     private void OnValidate()
     {
-      if (_startLightManager == null)
-      {
-        Debug.LogWarning($"[{nameof(RaceManager)}] start light manager references is empty on {gameObject.name}.", this);
-      }
+      if (_startlightManager == null)
+        Debug.LogWarning($"[{nameof(RaceManager)}] {nameof(StartlightManager)} reference is empty on {gameObject.name}.", this);
     }
 
     private void Awake()
@@ -77,9 +67,9 @@ namespace Overboard.Race
       _countdownManager.OnRaceCountdownStart += HandleRaceCountdownStart;
       _countdownManager.OnRaceCountdownEnd += HandleRaceCountdownEnd;
 
-      if (_startLightManager != null)
+      if (_startlightManager != null)
       {
-        _startLightManager.OnSequenceEnded += HandleStartLightSequenceEnded;
+        _startlightManager.OnSequenceEnded += HandleStartlightSequenceEnded;
       }
     }
 
@@ -88,9 +78,9 @@ namespace Overboard.Race
       _countdownManager.OnRaceCountdownStart -= HandleRaceCountdownStart;
       _countdownManager.OnRaceCountdownEnd -= HandleRaceCountdownEnd;
 
-      if (_startLightManager != null)
+      if (_startlightManager != null)
       {
-        _startLightManager.OnSequenceEnded -= HandleStartLightSequenceEnded;
+        _startlightManager.OnSequenceEnded -= HandleStartlightSequenceEnded;
       }
     }
 

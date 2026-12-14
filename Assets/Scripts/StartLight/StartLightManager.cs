@@ -4,10 +4,10 @@ using UnityEngine;
 
 namespace Overboard.Startlight
 {
-    public class StartLightManager : MonoBehaviour
+    public class StartlightManager : MonoBehaviour
     {
         public event Action OnSequenceStarted;
-        public event Action<StartLightSequenceItem> OnSequenceItemChanged;
+        public event Action<StartlightSequenceItem> OnSequenceItemChanged;
         public event Action OnSequenceStopped;
         public event Action OnSequenceEnded;
 
@@ -17,7 +17,7 @@ namespace Overboard.Startlight
         [SerializeField] private bool _autoStartSequence = true;
 
         [Header("Sequence")]
-        [SerializeField, Required()] private StartLightSequencePresetSO _sequencePreset;
+        [SerializeField, Required()] private StartlightSequencePresetSO _sequencePreset;
 
         private Material _material;
         private int _sequenceIndex;
@@ -28,12 +28,12 @@ namespace Overboard.Startlight
         {
             if (_lightRenderers == null || _lightRenderers.Length == 0)
             {
-                Debug.LogWarning($"[{nameof(StartLightManager)}] light renderers is empty on {gameObject.name}.", this);
+                Debug.LogWarning($"[{nameof(StartlightManager)}] light renderers is empty on {gameObject.name}.", this);
             }
 
             if (_sequencePreset == null)
             {
-                Debug.LogWarning($"[{nameof(StartLightManager)}] sequence preset is missing on {gameObject.name}.", this);
+                Debug.LogWarning($"[{nameof(StartlightManager)}] sequence preset is missing on {gameObject.name}.", this);
                 return;
             }
         }
@@ -60,13 +60,13 @@ namespace Overboard.Startlight
         {
             if (_sequencePreset == null)
             {
-                Debug.LogWarning($"[{nameof(StartLightManager)}] sequence preset is missing on {gameObject.name}. Cannot start.", this);
+                Debug.LogWarning($"[{nameof(StartlightManager)}] sequence preset is missing on {gameObject.name}. Cannot start.", this);
                 return;
             }
 
             if (_sequencePreset.Sequence == null || _sequencePreset.Sequence.Length == 0)
             {
-                Debug.LogWarning($"[{nameof(StartLightManager)}] sequence is empty on {gameObject.name}. Cannot start.", this);
+                Debug.LogWarning($"[{nameof(StartlightManager)}] sequence is empty on {gameObject.name}. Cannot start.", this);
                 return;
             }
 
@@ -88,7 +88,7 @@ namespace Overboard.Startlight
         {
             if (_sequencePreset == null || _sequencePreset.Sequence == null || _sequencePreset.Sequence.Length == 0)
             {
-                Debug.LogWarning($"[{nameof(StartLightManager)}] sequence is empty on {gameObject.name}. Cannot reset.", this);
+                Debug.LogWarning($"[{nameof(StartlightManager)}] sequence is empty on {gameObject.name}. Cannot reset.", this);
                 return;
             }
 
@@ -132,7 +132,7 @@ namespace Overboard.Startlight
 
             if (_sequenceIndex < 0 || _sequenceIndex >= sequence.Length)
             {
-                Debug.LogWarning($"[{nameof(StartLightManager)}] sequence index {_sequenceIndex} out of range on {gameObject.name}.", this);
+                Debug.LogWarning($"[{nameof(StartlightManager)}] sequence index {_sequenceIndex} out of range on {gameObject.name}.", this);
                 return;
             }
 
@@ -140,7 +140,7 @@ namespace Overboard.Startlight
 
             if (sequenceItem.Material == null)
             {
-                Debug.LogWarning($"[{nameof(StartLightManager)}] sequence item {_sequenceIndex} has no material on {gameObject.name}.", this);
+                Debug.LogWarning($"[{nameof(StartlightManager)}] sequence item {_sequenceIndex} has no material on {gameObject.name}.", this);
                 _time = sequenceItem.Duration;
                 return;
             }
