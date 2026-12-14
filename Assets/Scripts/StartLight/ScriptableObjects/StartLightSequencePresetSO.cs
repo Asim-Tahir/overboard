@@ -1,41 +1,44 @@
 using System;
 using UnityEngine;
 
-[Serializable]
-public struct StartlightSequenceItem
+namespace Overboard.Startlight
 {
-    public int Duration;
-
-    public Material Material;
-}
-
-[CreateAssetMenu(fileName = "StartlightSequencePreset", menuName = "Start Light/Sequence Preset")]
-public class StartlightSequencePresetSO : ScriptableObject
-{
-    [SerializeField] private bool _loopSequence = true;
-    [SerializeField] private StartlightSequenceItem[] _sequence = Array.Empty<StartlightSequenceItem>();
-
-    public bool LoopSequence => _loopSequence;
-    public StartlightSequenceItem[] Sequence => _sequence;
-
-    public void OnValidate()
+    [Serializable]
+    public struct StartlightSequenceItem
     {
-        if (_sequence == null || _sequence.Length == 0)
-        {
-            Debug.LogWarning($"[{nameof(StartlightSequencePresetSO)}] sequence is empty on {name}.", this);
-            return;
-        }
+        public int Duration;
 
-        for (int i = 0; i < _sequence.Length; i++)
+        public Material Material;
+    }
+
+    [CreateAssetMenu(fileName = "StartlightSequencePreset", menuName = "Startlight/Sequence Preset")]
+    public class StartlightSequencePresetSO : ScriptableObject
+    {
+        [SerializeField] private bool _loopSequence = true;
+        [SerializeField] private StartlightSequenceItem[] _sequence = Array.Empty<StartlightSequenceItem>();
+
+        public bool LoopSequence => _loopSequence;
+        public StartlightSequenceItem[] Sequence => _sequence;
+
+        public void OnValidate()
         {
-            if (_sequence[i].Material == null)
+            if (_sequence == null || _sequence.Length == 0)
             {
-                Debug.LogWarning($"[{nameof(StartlightSequencePresetSO)}] sequence item {i} has no material assigned on {name}.", this);
+                Debug.LogWarning($"[{nameof(StartlightSequencePresetSO)}] sequence is empty on {name}.", this);
+                return;
             }
 
-            if (_sequence[i].Duration <= 0)
+            for (int i = 0; i < _sequence.Length; i++)
             {
-                Debug.LogWarning($"[{nameof(StartlightSequencePresetSO)}] sequence item {i} duration should be greater than 0 on {name}.", this);
+                if (_sequence[i].Material == null)
+                {
+                    Debug.LogWarning($"[{nameof(StartlightSequencePresetSO)}] sequence item {i} has no material assigned on {name}.", this);
+                }
+
+                if (_sequence[i].Duration <= 0)
+                {
+                    Debug.LogWarning($"[{nameof(StartlightSequencePresetSO)}] sequence item {i} duration should be greater than 0 on {name}.", this);
+                }
             }
         }
     }
