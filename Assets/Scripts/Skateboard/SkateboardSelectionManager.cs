@@ -7,6 +7,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 using Overboard.Showroom;
+using Overboard.Showroom.Spotlight;
 
 namespace Overboard.Skateboard
 {
