@@ -1,78 +1,81 @@
 using NaughtyAttributes;
 using UnityEngine;
 
-public class SpotlightDriver : MonoBehaviour
+namespace Overboard.Showroom.Spotlight
 {
-  [SerializeField, ReadOnly] private SpotlightPresetSO _preset;
-
-  private Light _light;
-  private LightAnchor _lightAnchor;
-
-  public SpotlightPresetSO Preset => _preset;
-
-  private void Awake()
+  public class SpotlightDriver : MonoBehaviour
   {
-    _light = GetComponentInChildren<Light>();
-    _lightAnchor = GetComponentInChildren<LightAnchor>();
-  }
+    [SerializeField, ReadOnly] private SpotlightPresetSO _preset;
 
-  public void ApplyPreset(SpotlightPresetSO preset)
-  {
-    _preset = preset;
+    private Light _light;
+    private LightAnchor _lightAnchor;
 
-    ApplyPresetToLight();
-    ApplyPresetToLightAnchor();
-  }
+    public SpotlightPresetSO Preset => _preset;
 
-  private void ApplyPresetToLight()
-  {
-    if (_light == null) return;
-
-    _light.colorTemperature = _preset.ColorTemperature;
-    _light.intensity = _preset.Intensity;
-    _light.range = _preset.Range;
-    _light.spotAngle = _preset.SpotAngle.y;
-    _light.innerSpotAngle = _preset.SpotAngle.x;
-    _light.transform.localEulerAngles = new Vector3(_preset.Elevation, _preset.Orbit, _preset.Roll);
-
-    SetLightColor(_preset.Color, _preset.Filter);
-    SetLightUseColorTemperature();
-  }
-
-  private void ApplyPresetToLightAnchor()
-  {
-    if (_lightAnchor == null) return;
-
-    _lightAnchor.yaw = _preset.Orbit;
-    _lightAnchor.pitch = _preset.Elevation;
-    _lightAnchor.roll = _preset.Roll;
-  }
-
-  public void SetLightColor(Color color, Color? filter = null)
-  {
-    if (_light == null) return;
-
-    var lightColor = color;
-    if (filter?.a > 0f)
+    private void Awake()
     {
-      lightColor *= (Color)filter;
+      _light = GetComponentInChildren<Light>();
+      _lightAnchor = GetComponentInChildren<LightAnchor>();
     }
 
-    _light.color = lightColor;
-  }
-
-  private void SetLightUseColorTemperature()
-  {
-    if (_light == null) return;
-
-    bool useColorTemperature = _preset.LightAppearance switch
+    public void ApplyPreset(SpotlightPresetSO preset)
     {
-      SpotlightPresetSO.LightAppearanceEnum.FilterAndTemperature => true,
-      SpotlightPresetSO.LightAppearanceEnum.Color => false,
-      SpotlightPresetSO.LightAppearanceEnum.ColorPalette => false,
-      _ => false
-    };
+      _preset = preset;
 
-    _light.useColorTemperature = useColorTemperature;
+      ApplyPresetToLight();
+      ApplyPresetToLightAnchor();
+    }
+
+    private void ApplyPresetToLight()
+    {
+      if (_light == null) return;
+
+      _light.colorTemperature = _preset.ColorTemperature;
+      _light.intensity = _preset.Intensity;
+      _light.range = _preset.Range;
+      _light.spotAngle = _preset.SpotAngle.y;
+      _light.innerSpotAngle = _preset.SpotAngle.x;
+      _light.transform.localEulerAngles = new Vector3(_preset.Elevation, _preset.Orbit, _preset.Roll);
+
+      SetLightColor(_preset.Color, _preset.Filter);
+      SetLightUseColorTemperature();
+    }
+
+    private void ApplyPresetToLightAnchor()
+    {
+      if (_lightAnchor == null) return;
+
+      _lightAnchor.yaw = _preset.Orbit;
+      _lightAnchor.pitch = _preset.Elevation;
+      _lightAnchor.roll = _preset.Roll;
+    }
+
+    public void SetLightColor(Color color, Color? filter = null)
+    {
+      if (_light == null) return;
+
+      var lightColor = color;
+      if (filter?.a > 0f)
+      {
+        lightColor *= (Color)filter;
+      }
+
+      _light.color = lightColor;
+    }
+
+    private void SetLightUseColorTemperature()
+    {
+      if (_light == null) return;
+
+      bool useColorTemperature = _preset.LightAppearance switch
+      {
+        SpotlightPresetSO.LightAppearanceEnum.FilterAndTemperature => true,
+        SpotlightPresetSO.LightAppearanceEnum.Color => false,
+        SpotlightPresetSO.LightAppearanceEnum.ColorPalette => false,
+        _ => false
+      };
+
+      _light.useColorTemperature = useColorTemperature;
+    }
   }
 }
