@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+using Overboard.Skateboard;
+
 namespace Overboard.Player
 {
   public class PlayerSkateboardController : BaseSkateboardController, ISkateboardController, InputSystem_Actions.ISkateboardActions
