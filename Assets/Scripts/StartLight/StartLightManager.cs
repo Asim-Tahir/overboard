@@ -11,6 +11,9 @@ public class StartLightManager : MonoBehaviour
 
     [SerializeField] private Renderer[] _lightRenderers;
 
+    [Tooltip("When true the sequence starts automatically in Start(). Race scenes driven by RaceManager should turn this off and start the sequence explicitly.")]
+    [SerializeField] private bool _autoStartSequence = true;
+
     [Header("Sequence")]
     [SerializeField, Required()] private StartLightSequencePresetSO _sequencePreset;
 
@@ -35,7 +38,8 @@ public class StartLightManager : MonoBehaviour
 
     private void Start()
     {
-        StartSequence();
+        if (_autoStartSequence)
+            StartSequence();
     }
 
     private void FixedUpdate()
