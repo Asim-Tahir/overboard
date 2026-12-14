@@ -10,7 +10,7 @@ using Unity.Cinemachine;
 /// </summary>
 public class PlayerSpawner : MonoBehaviour
 {
-    [SerializeField] private SpawnPointPool _pool;
+    [SerializeField] private SpawnPointPool _spawnpointPool;
     [SerializeField] private CinemachineCamera _cinemachineCamera;
 
     [SerializeField] private CharacterSO _fallbackPlayer;
@@ -53,13 +53,13 @@ public class PlayerSpawner : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (_pool != null)
-            _pool.ReleaseSpawnPoint(_playerSpawnPoint);
+        if (_spawnpointPool != null)
+            _spawnpointPool.ReleaseSpawnPoint(_playerSpawnPoint);
     }
 
     private void OnValidate()
     {
-        if (_pool == null)
+        if (_spawnpointPool == null)
             Debug.LogWarning("Assign a spawnpoint pool.", this);
 
         if (_cinemachineCamera == null)
@@ -145,12 +145,12 @@ public class PlayerSpawner : MonoBehaviour
 
     private void SelectPlayerSpawnpoint()
     {
-        _playerSpawnPoint = _pool != null ? _pool.ClaimSpawnPoint(random: true) : null;
+        _playerSpawnPoint = _spawnpointPool != null ? _spawnpointPool.ClaimSpawnPoint(random: true) : null;
 
-        if (_playerSpawnPoint == null && _pool != null && _pool.SpawnPoints.Count > 0)
+        if (_playerSpawnPoint == null && _spawnpointPool != null && _spawnpointPool.SpawnPoints.Count > 0)
         {
             Debug.LogWarning("No free spawnpoint in the shared pool; reusing a claimed spawnpoint for the player.", this);
-            var points = _pool.SpawnPoints;
+            var points = _spawnpointPool.SpawnPoints;
             _playerSpawnPoint = points[Random.Range(0, points.Count)];
         }
     }
