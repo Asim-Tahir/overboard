@@ -2,6 +2,8 @@ using UnityEngine;
 using UnityEngine.Animations;
 using Unity.Cinemachine;
 
+using Overboard.Skateboard;
+
 namespace Overboard.Player
 {
     /// <summary>
