@@ -1,34 +1,39 @@
 using UnityEditor;
 using UnityEngine;
 
-public class SkateboardSORandomizer
+using Overboard.Skateboard;
+
+namespace Overboard.Editor.Randomizer
 {
-    [MenuItem("Tools/Skateboard/Randomize All Skateboard Stats")]
-    private static void RandomizeAll()
+    public class SkateboardSORandomizer
     {
-        var guids = AssetDatabase.FindAssets("t:SkateboardSO");
-        int randomized = 0;
-
-        foreach (var guid in guids)
+        [MenuItem("Tools/Skateboard/Randomize All Skateboard Stats")]
+        private static void RandomizeAll()
         {
-            var path = AssetDatabase.GUIDToAssetPath(guid);
-            var character = AssetDatabase.LoadAssetAtPath<SkateboardSO>(path);
-            if (character == null) continue;
+            var guids = AssetDatabase.FindAssets("t:SkateboardSO");
+            int randomized = 0;
 
-            character.Speed = Random.Range(1f, 100f);
-            character.Handling = Random.Range(1f, 100f);
+            foreach (var guid in guids)
+            {
+                var path = AssetDatabase.GUIDToAssetPath(guid);
+                var character = AssetDatabase.LoadAssetAtPath<SkateboardSO>(path);
+                if (character == null) continue;
 
-            EditorUtility.SetDirty(character);
-            randomized++;
+                character.Speed = Random.Range(1f, 100f);
+                character.Handling = Random.Range(1f, 100f);
+
+                EditorUtility.SetDirty(character);
+                randomized++;
+            }
+
+            AssetDatabase.SaveAssets();
+            Debug.Log($"Randomized stats for {randomized} SkateboardSO assets.");
         }
 
-        AssetDatabase.SaveAssets();
-        Debug.Log($"Randomized stats for {randomized} SkateboardSO assets.");
-    }
-
-    [MenuItem("Tools/Skateboard/Randomize All Skateboard Stats", validate = true)]
-    private static bool ValidateRandomizeAll()
-    {
-        return AssetDatabase.FindAssets("t:SkateboardSO").Length > 0;
+        [MenuItem("Tools/Skateboard/Randomize All Skateboard Stats", validate = true)]
+        private static bool ValidateRandomizeAll()
+        {
+            return AssetDatabase.FindAssets("t:SkateboardSO").Length > 0;
+        }
     }
 }
