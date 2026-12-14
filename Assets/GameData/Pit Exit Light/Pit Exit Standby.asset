@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 098709cf3b1a9403896b9b1058afddd5, type: 3}
   m_Name: Pit Exit Standby
-  m_EditorClassIdentifier: Assembly-CSharp::StartLightSequencePreset
+  m_EditorClassIdentifier: Assembly-CSharp::StartlightSequencePresetSO
   _loopSequence: 1
   _sequence:
   - Duration: 1
