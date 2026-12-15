@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37369c02a42764675a76ccc664b9c554, type: 3}
+  m_Name: West Infield Top West Diagonal Hump
+  m_EditorClassIdentifier: Assembly-CSharp::Overboard.Race.RaceRouteSO
+  Name: West Infield Top West Diagonal Hump
+  Checkpoints:
+  - {fileID: 11400000, guid: 6c95caecff6074a579528648817bae46, type: 2}
+  - {fileID: 11400000, guid: 9a7c0bc4f4c5240d88ec6b55b240669c, type: 2}
+  - {fileID: 11400000, guid: d3ad537a541be430f9d2e73e70a02468, type: 2}
+  - {fileID: 11400000, guid: ab2fc4aca3b9044a9aa4097da9f0a0ff, type: 2}
+  - {fileID: 11400000, guid: 4e81d74ef0f6b4781ab70b581b921924, type: 2}

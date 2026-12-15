@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37369c02a42764675a76ccc664b9c554, type: 3}
+  m_Name: Middle East Diagonal East
+  m_EditorClassIdentifier: Assembly-CSharp::Overboard.Race.RaceRouteSO
+  Name: Middle East Diagonal East
+  Checkpoints:
+  - {fileID: 11400000, guid: 6c95caecff6074a579528648817bae46, type: 2}
+  - {fileID: 11400000, guid: 1da03c4d1c7434e1b8b5d293b789e5d2, type: 2}
+  - {fileID: 11400000, guid: 4240d636a6ec6493ab4d0bc8f1a1a52d, type: 2}
+  - {fileID: 11400000, guid: ec6fd9e2e9a324ec49b546c68528ce6d, type: 2}
