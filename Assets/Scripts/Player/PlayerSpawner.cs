@@ -1,6 +1,6 @@
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Animations;
-using Unity.Cinemachine;
 
 using Overboard.Race;
 using Overboard.Skateboard;
