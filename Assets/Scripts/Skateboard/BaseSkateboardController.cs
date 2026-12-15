@@ -152,19 +152,35 @@ namespace Overboard.Skateboard
             return _deckRigidBody.worldCenterOfMass + _deckRigidBody.transform.TransformDirection(offset);
         }
 
+        public void OnPushAnimationFinished()
+        {
+            if (_deckRigidBody == null || !_isGrounded || _pendingPushDirection <= 0f || (!_pushPending && _pumpInput <= 0f))
+                return;
+
+            _pushPending = false;
+            ApplyPushForce(_pendingPushDirection);
+        }
+
         public void DoPump()
         {
             if (!_pushPending || _deckRigidBody == null || !_isGrounded)
                 return;
 
-            _pushPending = false;
+            if (_pendingPushDirection > 0f)
+                return;
 
+            _pushPending = false;
+            ApplyPushForce(_pendingPushDirection);
+        }
+
+        private void ApplyPushForce(float direction)
+        {
             var forward = Vector3.ProjectOnPlane(
                 _deckRigidBody.transform.forward,
                 Vector3.up
             ).normalized;
 
-            float speedInPushDirection = Vector3.Dot(_deckRigidBody.linearVelocity, forward) * _pendingPushDirection;
+            float speedInPushDirection = Vector3.Dot(_deckRigidBody.linearVelocity, forward) * direction;
 
             if (speedInPushDirection >= _maxSpeed)
                 return;
@@ -172,7 +188,7 @@ namespace Overboard.Skateboard
             float dv = Mathf.Min(_pushDelta, _maxSpeed - speedInPushDirection);
 
             _deckRigidBody.AddForce(
-                _pendingPushDirection * dv * forward,
+                direction * dv * forward,
                 ForceMode.VelocityChange
             );
         }

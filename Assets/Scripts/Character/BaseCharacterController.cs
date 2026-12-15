@@ -32,4 +32,9 @@ public abstract class BaseCharacterController : MonoBehaviour
     _leanInput = 0f;
     _isJumping = false;
   }
+
+  public void OnPushAnimationFinished()
+  {
+    SkateboardControl?.OnPushAnimationFinished();
+  }
 }
