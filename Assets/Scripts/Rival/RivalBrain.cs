@@ -36,26 +36,21 @@ namespace Overboard.Rival
     private readonly RaceCheckpointProgressTracker _tracker = new();
     public float Progress => _tracker.GetProgress(_legFraction);
     public int CompletedLaps => _tracker.Laps;
-    public int NextCheckpointIndex => _tracker.NextIndex;
     private Vector3 _previousPosition;
     private bool _isRacing;
-    public bool IsRacing => _isRacing;
 
     private NavMeshPath _path;
     private readonly List<Vector3> _pathCorners = new();
     private readonly List<float> _pathArcLengths = new();
     private NavMeshPathStatus _pathStatus;
-    public NavMeshPathStatus PathStatus => _pathStatus;
     private float _pathLength;
     private float _closestArc;
     private float _pathDeviation;
     private float _legFraction;
-    public float LegFraction => _legFraction;
     private float _legTravelledBase;
     private int _pathCheckpointIndex = -1;
     private float _replanTimer;
     private bool _hasPath;
-    public bool HasPath => _hasPath;
 
     private float _lastPumpInput;
     private float _pumpTimer;
@@ -99,6 +94,9 @@ namespace Overboard.Rival
 
     public void Initialize(RaceRouteManager route, float pace)
     {
+      if (route == null)
+        Debug.LogWarning($"[{nameof(RivalBrain)}] initialized with null route on {gameObject.name}.", this);
+
       _routeManager = route;
       _basePace = pace;
       EnsureSkateboardControl();
@@ -196,7 +194,9 @@ namespace Overboard.Rival
 
       if (!_hasPath)
       {
-        ReplanPath();
+        if (_replanTimer >= _replanInterval)
+          ReplanPath();
+
         return;
       }
 
@@ -241,9 +241,6 @@ namespace Overboard.Rival
       Vector3 destination = SnapToNavMesh(checkpoint.Position, 3f);
       Vector3 start = SnapToNavMesh(fromPosition, 4f);
 
-      if (_path == null)
-        _path = new NavMeshPath();
-
       NavMesh.CalculatePath(start, destination, NavMesh.AllAreas, _path);
 
       if (_path.status == NavMeshPathStatus.PathInvalid)
@@ -282,8 +279,6 @@ namespace Overboard.Rival
       _closestArc = 0f;
       _legFraction = 0f;
 
-      SyncAgent(start, destination);
-
       if (_hasPath)
         UpdateClosestPointOnPath();
     }
@@ -299,15 +294,6 @@ namespace Overboard.Rival
       _legTravelledBase = 0f;
       _pathCheckpointIndex = -1;
       _pathDeviation = 0f;
-    }
-
-    private void SyncAgent(Vector3 start, Vector3 destination)
-    {
-      if (_agent == null || !_agent.isOnNavMesh)
-        return;
-
-      _agent.Warp(start);
-      _agent.SetDestination(destination);
     }
 
     private static Vector3 SnapToNavMesh(Vector3 position, float radius)
@@ -409,7 +395,16 @@ namespace Overboard.Rival
       if (!_hasPath || _pathCorners.Count == 0)
       {
         var checkpoint = _routeManager != null ? _routeManager.GetCheckpoint(_tracker.NextIndex) : null;
-        return checkpoint != null ? checkpoint.Position : transform.position;
+
+        if (checkpoint == null)
+          return transform.position;
+
+        var toCheckpoint = checkpoint.Position - transform.position;
+        toCheckpoint.y = 0f;
+
+        return toCheckpoint.sqrMagnitude > 0.0001f
+          ? SnapToNavMesh(transform.position + toCheckpoint.normalized * (_lookaheadDistance * 2f), 5f)
+          : transform.position;
       }
 
       if (_pathCorners.Count == 1)
