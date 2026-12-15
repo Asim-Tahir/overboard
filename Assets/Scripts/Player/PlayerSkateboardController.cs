@@ -11,11 +11,32 @@ namespace Overboard.Player
     protected InputSystem_Actions _actions;
     protected InputSystem_Actions.SkateboardActions _skateboardActions;
 
+    [Header("Steering Assist")]
+    [SerializeField] private float _yawAssistStrength = 5f;
+    [SerializeField] private float _yawAssistDamping = 10f;
+
     protected override void Awake()
     {
       base.Awake();
 
       InitializeInputActions();
+    }
+
+    protected override void FixedUpdate()
+    {
+      base.FixedUpdate();
+
+      ApplySteeringAssist();
+    }
+
+    private void ApplySteeringAssist()
+    {
+      if (_deckRigidBody == null || Mathf.Abs(_leanInput) < 0.01f)
+        return;
+
+      var yawVelocity = Vector3.Project(_deckRigidBody.angularVelocity, Vector3.up);
+      var torque = Vector3.up * (_leanInput * _yawAssistStrength) - yawVelocity * _yawAssistDamping;
+      _deckRigidBody.AddTorque(torque, ForceMode.Acceleration);
     }
 
     private void OnDestroy()
