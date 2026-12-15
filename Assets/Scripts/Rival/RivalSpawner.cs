@@ -1,0 +1,338 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.AI;
+using UnityEngine.Animations;
+using Unity.AI.Navigation;
+using NaughtyAttributes;
+
+using Overboard.Race;
+using Overboard.Skateboard.Enums;
+using Overboard.Player;
+using Overboard.Skateboard;
+
+namespace Overboard.Rival
+{
+    /// <summary>Spawns rivals at free spawnpoints.</summary>
+    public class RivalSpawner : MonoBehaviour
+    {
+        private const string RIVALS_RESOURCES_FOLDER = "Rivals";
+        private const string RIVAL_SKATEBOARD_LAYER_NAME = "Rival Skateboard";
+
+        [SerializeField] private SpawnpointPool _spawnpointPool;
+
+        [SerializeField] private NavMeshSurface _navMeshSurface;
+
+        [SerializeField] private RaceRouteManager _routeManager;
+        [SerializeField, Min(1)] private int _rivalCount = 1;
+
+        [
+            SerializeField,
+            Layer,
+            Tooltip("Rival skateboards live on this layer and ignore collisions with each other so rivals cannot pile up and block the racing line.")
+        ]
+        private int _rivalSkateboardLayer;
+
+        private readonly List<RivalSO> _rivalsPool = new();
+
+        private static int _ignoredRivalSkateboardLayer = -1;
+
+        private readonly List<RivalBrain> _spawnedRivals = new();
+        private readonly List<Transform> _claimedSpawnpoints = new();
+
+        private void Awake()
+        {
+            if (_rivalSkateboardLayer < 0)
+                _rivalSkateboardLayer = LayerMask.NameToLayer(RIVAL_SKATEBOARD_LAYER_NAME);
+        }
+
+        private void Start()
+        {
+            if (_ignoredRivalSkateboardLayer != _rivalSkateboardLayer)
+            {
+                Physics.IgnoreLayerCollision(_rivalSkateboardLayer, _rivalSkateboardLayer, true);
+                _ignoredRivalSkateboardLayer = _rivalSkateboardLayer;
+            }
+
+            _rivalsPool.AddRange(Resources.LoadAll<RivalSO>(RIVALS_RESOURCES_FOLDER));
+
+            if (_rivalsPool.Count == 0)
+                Debug.LogError($"[{nameof(RivalSpawner)}] no RivalSOs found in \"Resources/{RIVALS_RESOURCES_FOLDER}\"; rivals need character and skateboard pairs to spawn.", this);
+
+            SpawnRivals();
+
+            if (RaceManager.Instance == null)
+                return;
+
+            foreach (var rival in _spawnedRivals)
+                RaceManager.Instance.RegisterRival(rival);
+        }
+
+        private void OnDestroy()
+        {
+            if (_spawnpointPool == null)
+                return;
+
+            foreach (var spawnpoint in _claimedSpawnpoints)
+                _spawnpointPool.ReleaseSpawnPoint(spawnpoint);
+        }
+
+        private void SpawnRivals()
+        {
+            for (int i = 0; i < _rivalCount; i++)
+            {
+                var rival = SpawnRival();
+                if (rival != null)
+                    _spawnedRivals.Add(rival);
+            }
+        }
+
+        private Transform ResolveRivalStartpoint()
+        {
+            var claimedSpawnpoint = _spawnpointPool != null ? _spawnpointPool.ClaimSpawnPoint() : null;
+
+            if (claimedSpawnpoint != null)
+                _claimedSpawnpoints.Add(claimedSpawnpoint);
+
+            return claimedSpawnpoint;
+        }
+
+        private RivalBrain SpawnRival()
+        {
+            var rival = PickRandomRival();
+            var rivalIndex = _spawnedRivals.Count;
+
+            if (
+                rival == null ||
+                rival.Character == null ||
+                rival.Character.PlayablePrefab == null ||
+                rival.Skateboard == null ||
+                rival.Skateboard.PlayablePrefab == null
+            )
+            {
+                Debug.LogError($"[{nameof(RivalSpawner)}] rival pair pool is empty or has no usable pair; assign RivalSOs pairing a character and a skateboard, both with playable prefabs.", this);
+                return null;
+            }
+
+            var character = rival.Character;
+            var skateboard = rival.Skateboard;
+
+            var startpoint = ResolveRivalStartpoint();
+
+            if (startpoint == null)
+            {
+                Debug.LogError($"[{nameof(RivalSpawner)}] no free spawnpoint left in the pool for a rival; add more spawnpoints or reduce Rival Count.", this);
+                return null;
+            }
+
+            var root = Instantiate(character.PlayablePrefab, startpoint.position, startpoint.rotation);
+            root.name = $"Rival {rivalIndex + 1}";
+
+            Debug.Log($"[{nameof(RivalSpawner)}] rival '{(!string.IsNullOrEmpty(rival.Name) ? rival.Name : character.Name)}' spawned with character '{character.Name}' and skateboard '{(skateboard != null ? skateboard.Name : "none")}' at pace {rival.Pace:F1}.", this);
+
+            if (!root.TryGetComponent<Animator>(out var animator))
+                animator = root.AddComponent<Animator>();
+
+            animator.applyRootMotion = false;
+
+            var characterControl = root.TryGetComponent<RivalCharacterController>(out var existingCharacterControl)
+                ? existingCharacterControl
+                : root.AddComponent<RivalCharacterController>();
+
+            var agent = root.TryGetComponent<NavMeshAgent>(out var existingAgent) ? existingAgent : root.AddComponent<NavMeshAgent>();
+            ConfigureRivalAgent(agent);
+
+            var brain = root.TryGetComponent<RivalBrain>(out var existingBrain) ? existingBrain : root.AddComponent<RivalBrain>();
+
+            var skateboardControl = SpawnRivalSkateboard(skateboard, root);
+            brain.SkateboardControl = skateboardControl;
+            characterControl.SkateboardControl = skateboardControl;
+
+            brain.Initialize(_routeManager, rival.Pace);
+
+            return brain;
+        }
+
+        private void ConfigureRivalAgent(NavMeshAgent agent)
+        {
+            if (_navMeshSurface != null && NavMesh.CalculateTriangulation().vertices.Length > 0)
+                agent.agentTypeID = _navMeshSurface.agentTypeID;
+            agent.speed = 9f;
+            agent.acceleration = 8f;
+            agent.angularSpeed = 300f;
+            agent.stoppingDistance = 0.5f;
+            agent.autoBraking = false;
+            agent.obstacleAvoidanceType = ObstacleAvoidanceType.HighQualityObstacleAvoidance;
+            agent.updatePosition = false;
+            agent.updateRotation = false;
+
+            if (agent.isOnNavMesh)
+                agent.isStopped = true;
+        }
+
+        private RivalSO PickRandomRival()
+        {
+            var pool = _rivalsPool.FindAll(r => r != null && r.Character != null && r.Character.PlayablePrefab != null
+                && r.Skateboard != null && r.Skateboard.PlayablePrefab != null);
+            return pool.Count > 0 ? pool[Random.Range(0, pool.Count)] : null;
+        }
+
+        private RivalSkateboardController SpawnRivalSkateboard(SkateboardSO skateboard, GameObject rivalRoot)
+        {
+            if (skateboard == null || skateboard.PlayablePrefab == null)
+            {
+                Debug.LogWarning($"[{nameof(RivalSpawner)}] rival skateboard pool is empty; rival will have no board.", this);
+                return null;
+            }
+
+            var board = Instantiate(skateboard.PlayablePrefab, rivalRoot.transform.position, rivalRoot.transform.rotation);
+            board.name = $"{rivalRoot.name} Skateboard";
+
+            foreach (var boardTransform in board.GetComponentsInChildren<Transform>(true))
+                boardTransform.gameObject.layer = _rivalSkateboardLayer;
+
+            var skateboardControl = board.TryGetComponent<RivalSkateboardController>(out var existingControl)
+                ? existingControl
+                : board.AddComponent<RivalSkateboardController>();
+
+            if (board.TryGetComponent<PlayerSkateboardController>(out var playerControl))
+                DestroyImmediate(playerControl);
+
+            AssignBoardWiring(board, skateboardControl);
+
+            if (board.TryGetComponent<SkateboardMaterialController>(out var materialControl))
+                materialControl.AssignMaterials(skateboard);
+
+            AttachCharacterToBoard(rivalRoot, skateboardControl.DeckTransform);
+
+            return skateboardControl;
+        }
+
+        private void AssignBoardWiring(GameObject board, RivalSkateboardController skateboardControl)
+        {
+            var deckRigidBody = FindDeckRigidbody(board);
+            var truckEntries = BuildTruckEntries(board, deckRigidBody);
+            var wheelControls = BuildWheelControls(board);
+
+            skateboardControl.AssignWiring(deckRigidBody, truckEntries, wheelControls);
+
+            if (deckRigidBody == null)
+                Debug.LogWarning($"[{nameof(RivalSpawner)}] no Deck Rigidbody found on rival board '{board.name}'.", this);
+        }
+
+        private static Rigidbody FindDeckRigidbody(GameObject board)
+        {
+            Rigidbody fallback = null;
+
+            foreach (var rigidbody in board.GetComponentsInChildren<Rigidbody>(true))
+            {
+                if (fallback == null)
+                    fallback = rigidbody;
+
+                if (rigidbody.gameObject.name == "Deck")
+                    return rigidbody;
+            }
+
+            return fallback;
+        }
+
+        private static SkateboardTruckEntry[] BuildTruckEntries(GameObject board, Rigidbody deckRigidBody)
+        {
+            var entries = new List<SkateboardTruckEntry>();
+
+            foreach (var hangerName in new[] { "Truck_Hanger_Front", "Truck_Hanger_Rear" })
+            {
+                var hangerTransform = FindTransformByName(board, hangerName);
+                if (hangerTransform == null)
+                    continue;
+
+                var rigidbody = hangerTransform.GetComponent<Rigidbody>();
+                if (rigidbody == null)
+                    continue;
+
+                bool isFront = hangerName.Contains("Front");
+
+                entries.Add(new SkateboardTruckEntry
+                {
+                    Hanger = rigidbody,
+                    RotationDirection = isFront
+                        ? SkateboardTruckRotationDirection.Normal
+                        : SkateboardTruckRotationDirection.Reversed,
+                    BaseLocalRotation = deckRigidBody != null
+                        ? Quaternion.Inverse(deckRigidBody.rotation) * rigidbody.rotation
+                        : rigidbody.rotation
+                });
+            }
+
+            return entries.ToArray();
+        }
+
+        private static SkateboardWheelController[] BuildWheelControls(GameObject board)
+        {
+            var orderedNames = new[]
+            {
+                "Wheel_FrontRight",
+                "Wheel_RearRight",
+                "Wheel_RearLeft",
+                "Wheel_FrontLeft"
+            };
+
+            var controls = new List<SkateboardWheelController>();
+
+            foreach (var wheelName in orderedNames)
+            {
+                var wheelTransform = FindTransformByName(board, wheelName);
+                if (wheelTransform != null && wheelTransform.TryGetComponent<SkateboardWheelController>(out var wheelControl))
+                    controls.Add(wheelControl);
+            }
+
+            foreach (var wheelControl in board.GetComponentsInChildren<SkateboardWheelController>(true))
+            {
+                if (!controls.Contains(wheelControl))
+                    controls.Add(wheelControl);
+            }
+
+            return controls.ToArray();
+        }
+
+        private static Transform FindTransformByName(GameObject root, string targetName)
+        {
+            foreach (var transform in root.GetComponentsInChildren<Transform>(true))
+            {
+                if (transform.name == targetName)
+                    return transform;
+            }
+
+            return null;
+        }
+
+        private void AttachCharacterToBoard(GameObject rivalRoot, Transform deck)
+        {
+            if (deck == null)
+                return;
+
+            var positionConstraint = rivalRoot.TryGetComponent<PositionConstraint>(out var existingPosition)
+                ? existingPosition
+                : rivalRoot.AddComponent<PositionConstraint>();
+            positionConstraint.AddSource(new ConstraintSource
+            {
+                sourceTransform = deck,
+                weight = 1f
+            });
+            positionConstraint.weight = 1f;
+            positionConstraint.constraintActive = true;
+            positionConstraint.locked = true;
+
+            var rotationConstraint = rivalRoot.TryGetComponent<RotationConstraint>(out var existingRotation)
+                ? existingRotation
+                : rivalRoot.AddComponent<RotationConstraint>();
+            rotationConstraint.AddSource(new ConstraintSource
+            {
+                sourceTransform = deck,
+                weight = 1f
+            });
+            rotationConstraint.weight = 0.972f;
+            rotationConstraint.constraintActive = true;
+            rotationConstraint.locked = true;
+        }
+    }
+}
