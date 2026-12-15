@@ -146,8 +146,10 @@ namespace Overboard.Rival
             var skateboardControl = SpawnRivalSkateboard(skateboard, root);
             brain.SkateboardControl = skateboardControl;
             characterControl.SkateboardControl = skateboardControl;
+            skateboardControl?.ApplyStats(skateboard, rival.Character);
 
-            brain.Initialize(_routeManager, rival.Pace);
+            float paceMultiplier = 0.85f + (rival.Character.Speed - 10f) * 0.0375f;
+            brain.Initialize(_routeManager, rival.Pace * paceMultiplier);
 
             return brain;
         }

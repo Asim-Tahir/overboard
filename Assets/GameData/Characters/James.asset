@@ -15,5 +15,5 @@ MonoBehaviour:
   Name: James
   PreviewPrefab: {fileID: 8129533247383746607, guid: ac5a3ed21e23d4c228538c2ae15d5349, type: 3}
   PlayablePrefab: {fileID: 7247332319755748843, guid: c52cfab7606ce4d4d9400867d9faaed0, type: 3}
-  Speed: 80
-  Handling: 40
+  Speed: 16.5
+  Handling: 19.2

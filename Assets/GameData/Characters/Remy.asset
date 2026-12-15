@@ -15,5 +15,5 @@ MonoBehaviour:
   Name: Remy
   PreviewPrefab: {fileID: 823482634240047704, guid: 2af76eabc7db9444d9a4905d4477eadb, type: 3}
   PlayablePrefab: {fileID: 8091579581042270786, guid: bc68878093ddf42a28d72ae9e002a3a5, type: 3}
-  Speed: 40
-  Handling: 80
+  Speed: 15.5
+  Handling: 20.8

@@ -22,6 +22,8 @@ namespace Overboard.Player
         [SerializeField] private SkateboardSO _fallbackPlayerSkateboard;
 
         private Transform _playerSpawnPoint;
+        private CharacterSO _selectedCharacter;
+        private SkateboardSO _selectedSkateboard;
 
         private GameObject _playerInstance;
         private GameObject _playerSkateboardInstance;
@@ -57,6 +59,9 @@ namespace Overboard.Player
                 _playerSkateboardInstance.TryGetComponent<PlayerSkateboardController>(out var skateboardControl)
             )
                 playerControl.SkateboardControl = skateboardControl;
+
+            if (_playerSkateboardInstance != null && _playerSkateboardInstance.TryGetComponent<PlayerSkateboardController>(out var statsControl))
+                statsControl.ApplyStats(_selectedSkateboard, _selectedCharacter);
 
             SetupCameraTracking();
             ConnectPlayerToSkateboard();
@@ -94,10 +99,12 @@ namespace Overboard.Player
             if (selectedCharacter != null && selectedCharacter.PlayablePrefab != null)
             {
                 characterPrefab = selectedCharacter.PlayablePrefab;
+                _selectedCharacter = selectedCharacter;
             }
             else if (_fallbackPlayer != null && _fallbackPlayer.PlayablePrefab != null)
             {
                 characterPrefab = _fallbackPlayer.PlayablePrefab;
+                _selectedCharacter = _fallbackPlayer;
             }
 
             if (characterPrefab == null)
@@ -133,6 +140,7 @@ namespace Overboard.Player
             }
 
             var skateboardToSpawn = SkateboardSelectionManager.SelectedSkateboard != null ? SkateboardSelectionManager.SelectedSkateboard : _fallbackPlayerSkateboard;
+            _selectedSkateboard = skateboardToSpawn;
 
             if (skateboardToSpawn != null && skateboardToSpawn.PlayablePrefab != null)
             {

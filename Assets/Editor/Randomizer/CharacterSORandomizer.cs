@@ -15,8 +15,8 @@ public class CharacterSORandomizer
             var character = AssetDatabase.LoadAssetAtPath<CharacterSO>(path);
             if (character == null) continue;
 
-            character.Speed = Random.Range(1f, 100f);
-            character.Handling = Random.Range(1f, 100f);
+            character.Speed = Mathf.Round(Random.Range(12f, 18f) * 10f) / 10f;
+            character.Handling = Mathf.Round(Random.Range(16f, 24f) * 10f) / 10f;
 
             EditorUtility.SetDirty(character);
             randomized++;

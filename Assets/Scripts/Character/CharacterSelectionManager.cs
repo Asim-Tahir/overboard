@@ -208,8 +208,8 @@ public class CharacterSelectionManager : MonoBehaviour
         SelectedCharacter = currentCharacter;
 
         _nameText.text = currentCharacter.Name;
-        _speedSlider.value = currentCharacter.Speed / 100f;
-        _handlingSlider.value = currentCharacter.Handling / 100f;
+        _speedSlider.value = Mathf.Clamp01((currentCharacter.Speed - 10f) / 8f);
+        _handlingSlider.value = Mathf.Clamp01((currentCharacter.Handling - 10f) / 15f);
 
         InitializePreview();
     }

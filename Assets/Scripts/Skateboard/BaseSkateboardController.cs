@@ -193,6 +193,18 @@ namespace Overboard.Skateboard
             );
         }
 
+        public void ApplyStats(SkateboardSO skateboard, CharacterSO character)
+        {
+            if (skateboard == null)
+                return;
+
+            float speedMultiplier = character != null ? 0.85f + (character.Speed - 10f) * 0.0375f : 1f;
+            float handlingMultiplier = character != null ? 0.85f + (character.Handling - 10f) * 0.02f : 1f;
+
+            _maxSpeed = skateboard.Speed * speedMultiplier;
+            _truckMaxAngle = skateboard.Handling * handlingMultiplier;
+        }
+
         public void DoLean()
         {
             if (_deckRigidBody == null || !_isGrounded)

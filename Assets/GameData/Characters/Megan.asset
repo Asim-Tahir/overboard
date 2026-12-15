@@ -15,5 +15,5 @@ MonoBehaviour:
   Name: Megan
   PreviewPrefab: {fileID: 764062638463354243, guid: 972b416f677c24c409bd3b728e0c3580, type: 3}
   PlayablePrefab: {fileID: 88826120372488847, guid: 8d6b96f726b284b2e94e1b244d930009, type: 3}
-  Speed: 45
-  Handling: 75
+  Speed: 17.4
+  Handling: 21.1

@@ -20,5 +20,5 @@ MonoBehaviour:
   DeckGripMaterial: {fileID: 2100000, guid: bf49e67e88e15486ea3cc93dd7e12020, type: 2}
   DeckBottomMaterial: {fileID: 2100000, guid: cd09e88a774ea4cb7891e621fa77206d, type: 2}
   DeckSideMaterial: {fileID: 2100000, guid: 276e48f366e1646a2b7194def8a4efc3, type: 2}
-  Speed: 80
-  Handling: 70
+  Speed: 15.8
+  Handling: 18.4

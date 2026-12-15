@@ -238,8 +238,8 @@ namespace Overboard.Skateboard
             SelectedSkateboard = currentSkateboard;
 
             _nameText.text = currentSkateboard.Name;
-            _speedSlider.value = currentSkateboard.Speed / 100f;
-            _handlingSlider.value = currentSkateboard.Handling / 100f;
+            _speedSlider.value = Mathf.Clamp01((currentSkateboard.Speed - 10f) / 8f);
+            _handlingSlider.value = Mathf.Clamp01((currentSkateboard.Handling - 10f) / 15f);
 
             if (_lightingTrussDrivers != null)
             {
