@@ -4,6 +4,6 @@ namespace Overboard.Skateboard
   {
     public void Respawn();
 
-    public void OnPushAnimationFinished();
+    public void OnPushFootLeaveGround();
   }
 }

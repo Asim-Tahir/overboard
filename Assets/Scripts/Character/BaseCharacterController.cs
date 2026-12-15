@@ -33,8 +33,8 @@ public abstract class BaseCharacterController : MonoBehaviour
     _isJumping = false;
   }
 
-  public void OnPushAnimationFinished()
+  public void OnPushFootLeaveGround()
   {
-    SkateboardControl?.OnPushAnimationFinished();
+    SkateboardControl?.OnPushFootLeaveGround();
   }
 }

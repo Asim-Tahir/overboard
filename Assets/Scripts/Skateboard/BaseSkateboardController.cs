@@ -152,7 +152,7 @@ namespace Overboard.Skateboard
             return _deckRigidBody.worldCenterOfMass + _deckRigidBody.transform.TransformDirection(offset);
         }
 
-        public void OnPushAnimationFinished()
+        public void OnPushFootLeaveGround()
         {
             if (_deckRigidBody == null || !_isGrounded || _pendingPushDirection <= 0f || (!_pushPending && _pumpInput <= 0f))
                 return;
