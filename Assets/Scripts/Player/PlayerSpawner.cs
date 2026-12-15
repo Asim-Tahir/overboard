@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.Animations;
 using Unity.Cinemachine;
 
+using Overboard.Race;
 using Overboard.Skateboard;
 
 namespace Overboard.Player
@@ -31,6 +32,12 @@ namespace Overboard.Player
         private void Awake()
         {
             Spawn();
+        }
+
+        private void Start()
+        {
+            if (RaceManager.Instance != null && _playerInstance != null)
+                RaceManager.Instance.RegisterPlayer(_playerInstance.transform);
         }
 
         private void Spawn()
