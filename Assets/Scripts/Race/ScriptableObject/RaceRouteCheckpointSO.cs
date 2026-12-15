@@ -11,15 +11,13 @@ namespace Overboard.Race
     [Header("Basic Info")]
     public string Name;
 
-    [Header("Gate")]
+    [Header("Checkpoint")]
     public Vector3 Position;
     public Quaternion Rotation;
     public float HalfWidth = 12f;
 
-    public Vector3 GatePosition => Position;
-
-    /// <summary>Travel direction through the gate (flattened rotation forward).</summary>
-    public Vector3 GateForward
+    /// <summary>Travel direction through the checkpoint (flattened rotation forward).</summary>
+    public Vector3 Forward
     {
       get
       {
@@ -28,21 +26,21 @@ namespace Overboard.Race
       }
     }
 
-    public Vector3 GateRight => Vector3.Cross(Vector3.up, GateForward).normalized;
+    public Vector3 Right => Vector3.Cross(Vector3.up, Forward).normalized;
 
-    /// <summary>True when moving previous→current crosses the gate (within its width, or into its centre area).</summary>
+    /// <summary>True when moving previous→current crosses the checkpoint (within its width, or into its centre area).</summary>
     public bool HasCrossed(Vector3 previousPosition, Vector3 currentPosition)
     {
-      var forward = GateForward;
-      var previousOffset = new Vector3(previousPosition.x - GatePosition.x, 0f, previousPosition.z - GatePosition.z);
-      var currentOffset = new Vector3(currentPosition.x - GatePosition.x, 0f, currentPosition.z - GatePosition.z);
+      var forward = Forward;
+      var previousOffset = new Vector3(previousPosition.x - Position.x, 0f, previousPosition.z - Position.z);
+      var currentOffset = new Vector3(currentPosition.x - Position.x, 0f, currentPosition.z - Position.z);
 
       float previousSigned = Vector3.Dot(previousOffset, forward);
       float currentSigned = Vector3.Dot(currentOffset, forward);
 
       if (previousSigned < 0f && currentSigned >= 0f)
       {
-        float lateral = Mathf.Abs(Vector3.Dot(currentOffset, GateRight));
+        float lateral = Mathf.Abs(Vector3.Dot(currentOffset, Right));
         if (lateral <= HalfWidth + _crossingLateralMargin)
           return true;
       }
