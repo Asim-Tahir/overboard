@@ -51,7 +51,7 @@ namespace Overboard.Skateboard
         [Space(16)]
 
         [Tooltip("Maximum yaw in degrees at full lean")]
-        [Range(8, 15)]
+        [Range(8f, 15f)]
         [SerializeField] protected float _truckMaxAngle = 15f;     // degree
         [SerializeField] protected float _truckTorqueStrength = 30f; // rad/s²
         [SerializeField] protected float _truckTorqueDamping = 20f;
