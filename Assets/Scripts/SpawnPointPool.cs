@@ -7,7 +7,7 @@ using UnityEngine;
 /// distinct spawnpoint. Claim state lives on this component instance, so it
 /// resets naturally with the scene.
 /// </summary>
-public class SpawnPointPool : MonoBehaviour
+public class SpawnpointPool : MonoBehaviour
 {
   [Tooltip("Spawnpoints racers are placed at. If empty, direct children are used.")]
   [SerializeField] private List<Transform> _spawnPoints = new();
@@ -19,7 +19,7 @@ public class SpawnPointPool : MonoBehaviour
   private void OnValidate()
   {
     if (_spawnPoints == null || _spawnPoints.Count == 0)
-      Debug.LogWarning($"[{nameof(SpawnPointPool)}] no spawnpoints assigned on {gameObject.name}.", this);
+      Debug.LogWarning($"[{nameof(SpawnpointPool)}] no spawnpoints assigned on {gameObject.name}.", this);
   }
 
   private void Awake()

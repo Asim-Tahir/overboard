@@ -8,13 +8,13 @@ namespace Overboard.Player
 {
     /// <summary>
     /// Spawns the player (character + physics skateboard) at a random free
-    /// spawnpoint claimed from the shared <see cref="SpawnPointPool"/>, then
+    /// spawnpoint claimed from the shared <see cref="SpawnpointPool"/>, then
     /// wires camera tracking and character-to-deck constraints. Claims in
     /// Awake so rivals spawning later distribute around the player's pick.
     /// </summary>
     public class PlayerSpawner : MonoBehaviour
     {
-        [SerializeField] private SpawnPointPool _spawnpointPool;
+        [SerializeField] private SpawnpointPool _spawnpointPool;
         [SerializeField] private CinemachineCamera _cinemachineCamera;
 
         [SerializeField] private CharacterSO _fallbackPlayer;
