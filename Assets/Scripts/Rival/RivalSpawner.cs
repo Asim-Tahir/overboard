@@ -1,14 +1,14 @@
 using System.Collections.Generic;
+using NaughtyAttributes;
+using Unity.AI.Navigation;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Animations;
-using Unity.AI.Navigation;
-using NaughtyAttributes;
 
-using Overboard.Race;
-using Overboard.Skateboard.Enums;
 using Overboard.Player;
+using Overboard.Race;
 using Overboard.Skateboard;
+using Overboard.Skateboard.Enums;
 
 namespace Overboard.Rival
 {
