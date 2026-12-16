@@ -44,6 +44,7 @@ namespace Overboard.Race
     [Header("Route")]
     private RaceRouteManager _raceRouteManager;
     [SerializeField, Min(1)] private int _lapsToFinish = 3;
+    public int LapsToFinish => _lapsToFinish;
 
     [Header("Pace")]
     [SerializeField, Range(0f, 0.9f)] private float _cornerSlowdown = 0.3f;
@@ -64,6 +65,7 @@ namespace Overboard.Race
     #region Player
     private Transform _playerTransform;
     private float _playerProgress;
+    public float PlayerProgress => _playerProgress;
     private int _playerLaps;
     public int PlayerLaps => _playerLaps;
     private readonly RaceCheckpointProgressTracker _playerTracker = new();
@@ -141,6 +143,9 @@ namespace Overboard.Race
         return;
 
       UpdatePlayerProgress();
+
+      if (_state != RaceState.Racing)
+        return;
 
       foreach (var rival in _rivals)
       {
@@ -319,7 +324,12 @@ namespace Overboard.Race
       _playerPreviousPosition = _playerTransform.position;
 
       if (_playerTracker.Laps > lapsBefore)
+      {
         OnPlayerLapCompleted?.Invoke(_playerTracker.Laps);
+
+        if (_lapsToFinish > 0 && _playerTracker.Laps >= _lapsToFinish)
+          FinishRace();
+      }
     }
 
     #region Race Countdown Event Handlers
