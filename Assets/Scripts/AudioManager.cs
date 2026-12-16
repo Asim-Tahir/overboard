@@ -59,8 +59,8 @@ namespace Overboard.Audio
 
     private void Start()
     {
-      SetMixerVolume(MIXER_MUSIC_PARAM_KEY, _settingsPrefManager.MusicVolume);
-      SetMixerVolume(MIXER_SFX_PARAM_KEY, _settingsPrefManager.SFXVolume);
+      ApplyMusicVolume();
+      ApplySFXVolume();
 
       PlayMusicForScene(SceneManager.GetActiveScene().name);
     }
@@ -71,8 +71,8 @@ namespace Overboard.Audio
     /// <param name="sliderValue">A normalized volume value from 0 to 1.</param>
     public void SetMusicVolume(float sliderValue)
     {
-      SetMixerVolume(MIXER_MUSIC_PARAM_KEY, sliderValue);
       _settingsPrefManager.SetMusicVolume(sliderValue);
+      ApplyMusicVolume();
     }
 
     /// <summary>
@@ -81,8 +81,20 @@ namespace Overboard.Audio
     /// <param name="sliderValue">A normalized volume value from 0 to 1.</param>
     public void SetSFXVolume(float sliderValue)
     {
-      SetMixerVolume(MIXER_SFX_PARAM_KEY, sliderValue);
       _settingsPrefManager.SetSFXVolume(sliderValue);
+      ApplySFXVolume();
+    }
+
+    public void SetMusicMuted(bool muted)
+    {
+      _settingsPrefManager.SetMusicMuted(muted);
+      ApplyMusicVolume();
+    }
+
+    public void SetSFXMuted(bool muted)
+    {
+      _settingsPrefManager.SetSFXMuted(muted);
+      ApplySFXVolume();
     }
 
     public void PlayMenuMusic()
@@ -182,6 +194,18 @@ namespace Overboard.Audio
       if (_mainMixer == null) return;
 
       _mainMixer.SetFloat(parameterName, ToDecibels(sliderValue));
+    }
+
+    private void ApplyMusicVolume()
+    {
+      float volume = _settingsPrefManager.MusicMuted ? 0f : _settingsPrefManager.MusicVolume;
+      SetMixerVolume(MIXER_MUSIC_PARAM_KEY, volume);
+    }
+
+    private void ApplySFXVolume()
+    {
+      float volume = _settingsPrefManager.SFXMuted ? 0f : _settingsPrefManager.SFXVolume;
+      SetMixerVolume(MIXER_SFX_PARAM_KEY, volume);
     }
 
     private static float ToDecibels(float sliderValue)
