@@ -1,0 +1,29 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="../Common/Variables.uss" />
+  <ui:Style src="MainMenu.uss" />
+  <ui:VisualElement name="root" class="menu-root">
+    <ui:VisualElement name="mainPanel" class="main-panel">
+      <ui:Label name="logoLabel" text="OVERBOARD" class="logo" />
+      <ui:Label name="taglineLabel" text="Pick a board. Ride the park." class="tagline" />
+      <ui:VisualElement name="buttonColumn" class="button-column">
+        <ui:Button name="playButton" text="PLAY" class="menu-button primary" />
+        <ui:Button name="howToPlayButton" text="HOW TO PLAY" class="menu-button" />
+        <ui:Button name="quitButton" text="QUIT" class="menu-button" />
+      </ui:VisualElement>
+      <ui:Label name="footerLabel" text="OVERBOARD" class="footer-label" />
+    </ui:VisualElement>
+    <ui:VisualElement name="howToPlayPanel" class="overlay hidden">
+      <ui:VisualElement name="howToPlayDialog" class="dialog">
+        <ui:Label name="howToPlayTitle" text="HOW TO PLAY" class="dialog-title" />
+        <ui:Label text="W / UP - Push and accelerate" class="control-row" />
+        <ui:Label text="S / DOWN - Brake" class="control-row" />
+        <ui:Label text="A D / LEFT RIGHT - Lean and steer" class="control-row" />
+        <ui:Label text="SPACE - Ollie" class="control-row" />
+        <ui:Label text="R - Respawn" class="control-row" />
+        <ui:Label text="MOUSE - Look around" class="control-row" />
+        <ui:Label text="Pick your rider and board first, then drop into the park." class="control-row" />
+        <ui:Button name="closeHowToPlayButton" text="BACK" class="menu-button dialog-button" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,50 @@
+:root {
+  /* Spacing */
+  --spacing-1: 2px;
+  --spacing-2: 4px;
+  --spacing-4: 8px;
+  --spacing-5: 10px;
+  --spacing-8: 16px;
+  --spacing-12: 24px;
+  --spacing-16: 32px;
+  --spacing-24: 48px;
+  --spacing-28: 56px;
+  --spacing-44: 88px;
+  --spacing-216: 432px;
+  --spacing-360: 720px;
+
+  /* Fonts */
+  --font-glock: url("project://database/Assets/Fonts/LT Glockenspiel/LT Glockenspiel Black.ttf");
+  --font-lostar: url("project://database/Assets/Fonts/Lostar/Lostar.ttf");
+
+  /* Font sizes */
+  --text-2xl: 28px;
+  --text-3xl: 30px;
+  --text-4xl: 34px;
+  --text-6xl: 58px;
+  --text-9xl: 118px;
+
+  /* Cursors */
+  --cursor-arrow: url("project://database/Assets/UI/Common/Textures/arrow-cursor.png");
+  --cursor-pointer: url("project://database/Assets/UI/Common/Textures/pointer-cursor.png");
+
+  /* Colors */
+  --color-accent: #ffb340;
+  --color-accent-pale: #ffc977;
+  --color-accent-pressed: #b45309;
+  --color-text: #f5f2ea;
+  --color-text-dim: #b9bdc7;
+  --color-on-accent: #17191d;
+  --color-highlight: #ffffff;
+  --color-scrim: rgba(8, 10, 14, 0.45);
+  --color-scrim-strong: rgba(5, 6, 8, 0.82);
+  --color-panel-bg: rgba(16, 18, 22, 0.78);
+  --color-panel-bg-solid: #101216;
+  --color-panel-border: rgba(255, 255, 255, 0.14);
+  --color-button-bg: rgba(255, 255, 255, 0.08);
+  --color-button-border: rgba(255, 255, 255, 0.22);
+  --color-button-hover-bg: rgba(255, 179, 64, 0.22);
+  --color-dim: rgba(0, 0, 0, 0.627);
+  --color-track: rgba(255, 255, 255, 0.16);
+  cursor: var(--cursor-arrow) 7 2;
+}
