@@ -1,0 +1,10 @@
+.pop-in {
+  transform-origin: 50% 50%;
+  transition-property: scale;
+  transition-duration: 0.18s;
+  transition-timing-function: ease-out;
+}
+
+.pop-in.pop-in-start {
+  scale: 0.85;
+}
