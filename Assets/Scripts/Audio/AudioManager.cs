@@ -18,6 +18,7 @@ namespace Overboard.Audio
     [SerializeField] private AudioSource _sfxSource;
     [SerializeField] private AudioClip _menuMusic;
     [SerializeField] private AudioClip _gameMusic;
+    [SerializeField] private AudioClip _raceStartBeepSFX;
     [SerializeField, Range(0f, 5f)] private float _crossfadeDuration = 1f;
     [SerializeField, Scene, Label("Game Scene")] private string _gameSceneName = "GameScene";
 
@@ -112,6 +113,11 @@ namespace Overboard.Audio
       if (!clip || _sfxSource == null) return;
 
       _sfxSource.PlayOneShot(clip);
+    }
+
+    public void PlayRaceStartBeepSFX()
+    {
+      PlaySFX(_raceStartBeepSFX);
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
