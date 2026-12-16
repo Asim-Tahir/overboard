@@ -58,11 +58,13 @@
         <ui:VisualElement class="settings-row">
           <ui:Label text="MUSIC" class="settings-label" />
           <ui:Slider name="musicSlider" low-value="0" high-value="100" value="75" class="settings-slider" />
+          <ui:Button name="musicMuteButton" class="mute-button" />
           <ui:Label name="musicValueLabel" text="75%" class="settings-value" />
         </ui:VisualElement>
         <ui:VisualElement class="settings-row">
           <ui:Label text="SOUND EFFECTS" class="settings-label" />
           <ui:Slider name="sfxSlider" low-value="0" high-value="100" value="75" class="settings-slider" />
+          <ui:Button name="sfxMuteButton" class="mute-button" />
           <ui:Label name="sfxValueLabel" text="75%" class="settings-value" />
         </ui:VisualElement>
         <ui:Button name="closeSettingsButton" text="BACK" class="menu-button dialog-button" />

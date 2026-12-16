@@ -29,6 +29,8 @@ namespace Overboard.UI.MainMenu
         private Slider _sfxSlider;
         private Label _musicValueLabel;
         private Label _sfxValueLabel;
+        private Button _musicMuteButton;
+        private Button _sfxMuteButton;
         private Label _footerLabel;
         private int _lastUIVersion = -1;
 
@@ -97,6 +99,8 @@ namespace Overboard.UI.MainMenu
             _sfxSlider = root.Q<Slider>("sfxSlider");
             _musicValueLabel = root.Q<Label>("musicValueLabel");
             _sfxValueLabel = root.Q<Label>("sfxValueLabel");
+            _musicMuteButton = root.Q<Button>("musicMuteButton");
+            _sfxMuteButton = root.Q<Button>("sfxMuteButton");
 
             if (_playButton != null)
             {
@@ -140,7 +144,17 @@ namespace Overboard.UI.MainMenu
                 _sfxSlider.SetValueWithoutNotify(_settingsPrefManager.SFXVolume * 100f);
             }
 
-            UpdateVolumeLabels();
+            if (_musicMuteButton != null)
+            {
+                _musicMuteButton.clicked += ToggleMusicMute;
+            }
+
+            if (_sfxMuteButton != null)
+            {
+                _sfxMuteButton.clicked += ToggleSFXMute;
+            }
+
+            UpdateVolumeControls();
 
             root.RegisterCallback<KeyDownEvent>(OnKeyDown);
 
@@ -192,6 +206,16 @@ namespace Overboard.UI.MainMenu
                 _sfxSlider.UnregisterValueChangedCallback(OnSFXVolumeChanged);
             }
 
+            if (_musicMuteButton != null)
+            {
+                _musicMuteButton.clicked -= ToggleMusicMute;
+            }
+
+            if (_sfxMuteButton != null)
+            {
+                _sfxMuteButton.clicked -= ToggleSFXMute;
+            }
+
             if (_root != null)
             {
                 _root.UnregisterCallback<KeyDownEvent>(OnKeyDown);
@@ -212,6 +236,8 @@ namespace Overboard.UI.MainMenu
             _sfxSlider = null;
             _musicValueLabel = null;
             _sfxValueLabel = null;
+            _musicMuteButton = null;
+            _sfxMuteButton = null;
             _footerLabel = null;
         }
 
@@ -308,7 +334,7 @@ namespace Overboard.UI.MainMenu
                 _sfxSlider.SetValueWithoutNotify(_settingsPrefManager.SFXVolume * 100f);
             }
 
-            UpdateVolumeLabels();
+            UpdateVolumeControls();
         }
 
         private void OnMusicVolumeChanged(ChangeEvent<float> evt)
@@ -324,7 +350,7 @@ namespace Overboard.UI.MainMenu
                 _settingsPrefManager.SetMusicVolume(volume);
             }
 
-            UpdateVolumeLabels();
+            UpdateVolumeControls();
         }
 
         private void OnSFXVolumeChanged(ChangeEvent<float> evt)
@@ -340,7 +366,7 @@ namespace Overboard.UI.MainMenu
                 _settingsPrefManager.SetSFXVolume(volume);
             }
 
-            UpdateVolumeLabels();
+            UpdateVolumeControls();
         }
 
         private void UpdateVolumeLabels()
@@ -354,6 +380,75 @@ namespace Overboard.UI.MainMenu
             {
                 _sfxValueLabel.text = $"{Mathf.RoundToInt(_sfxSlider.value)}%";
             }
+        }
+
+        private void ToggleMusicMute()
+        {
+            bool muted = !_settingsPrefManager.MusicMuted;
+
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.SetMusicMuted(muted);
+            }
+            else
+            {
+                _settingsPrefManager.SetMusicMuted(muted);
+            }
+
+            UpdateVolumeControls();
+        }
+
+        private void ToggleSFXMute()
+        {
+            bool muted = !_settingsPrefManager.SFXMuted;
+
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.SetSFXMuted(muted);
+            }
+            else
+            {
+                _settingsPrefManager.SetSFXMuted(muted);
+            }
+
+            UpdateVolumeControls();
+        }
+
+        private void UpdateVolumeControls()
+        {
+            UpdateVolumeLabels();
+            UpdateVolumeIcons();
+        }
+
+        private void UpdateVolumeIcons()
+        {
+            UpdateVolumeIcon(_musicMuteButton, _settingsPrefManager.MusicMuted, _musicSlider);
+            UpdateVolumeIcon(_sfxMuteButton, _settingsPrefManager.SFXMuted, _sfxSlider);
+        }
+
+        private static void UpdateVolumeIcon(Button button, bool muted, Slider slider)
+        {
+            if (button == null)
+            {
+                return;
+            }
+
+            float value = slider != null ? slider.value : 0f;
+            string stateClass = GetVolumeStateClass(muted, value);
+
+            button.EnableInClassList("muted", stateClass == "muted");
+            button.EnableInClassList("volume-low", stateClass == "volume-low");
+            button.EnableInClassList("volume-medium", stateClass == "volume-medium");
+            button.EnableInClassList("volume-high", stateClass == "volume-high");
+        }
+
+        private static string GetVolumeStateClass(bool muted, float value)
+        {
+            if (muted || value <= 0f) return "muted";
+            if (value < 34f) return "volume-low";
+            if (value < 67f) return "volume-medium";
+
+            return "volume-high";
         }
 
         public void Quit()

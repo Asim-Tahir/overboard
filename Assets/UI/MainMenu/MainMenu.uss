@@ -169,7 +169,7 @@
   width: 96px;
   font-size: var(--text-3xl);
   color: var(--color-accent);
-  -unity-text-align: middle-right;
+  -unity-text-align: middle-center;
 }
 
 .settings-slider {
@@ -205,4 +205,35 @@
 .settings-slider:focus .unity-base-slider__dragger {
   background-color: var(--color-accent);
   border-color: var(--color-highlight);
+}
+
+.mute-button {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  background-color: transparent;
+  border-width: 0;
+  -unity-background-scale-mode: scale-to-fit;
+  -unity-background-image-tint-color: var(--color-text);
+}
+
+.mute-button:hover {
+  -unity-background-image-tint-color: var(--color-accent);
+}
+
+.mute-button.volume-low {
+  background-image: url("project://database/Assets/UI/Common/Icons/speaker-low.svg");
+}
+
+.mute-button.volume-medium {
+  background-image: url("project://database/Assets/UI/Common/Icons/speaker-medium.svg");
+}
+
+.mute-button.volume-high {
+  background-image: url("project://database/Assets/UI/Common/Icons/speaker-high.svg");
+}
+
+.mute-button.muted {
+  background-image: url("project://database/Assets/UI/Common/Icons/speaker-muted.svg");
+  -unity-background-image-tint-color: var(--color-text-dim);
 }
