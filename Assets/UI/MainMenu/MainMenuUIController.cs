@@ -2,6 +2,8 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
+using Overboard.UI.Common.Animation;
+
 namespace Overboard.UI.MainMenu
 {
     [RequireComponent(typeof(PanelRenderer))]
@@ -12,6 +14,7 @@ namespace Overboard.UI.MainMenu
         private PanelRenderer _panelRenderer;
         private VisualElement _root;
         private VisualElement _howToPlayPanel;
+        private VisualElement _howToPlayDialog;
         private Button _playButton;
         private Button _howToPlayButton;
         private Button _quitButton;
@@ -66,6 +69,7 @@ namespace Overboard.UI.MainMenu
             _root = root;
 
             _howToPlayPanel = root.Q<VisualElement>("howToPlayPanel");
+            _howToPlayDialog = root.Q<VisualElement>("howToPlayDialog");
             _playButton = root.Q<Button>("playButton");
             _howToPlayButton = root.Q<Button>("howToPlayButton");
             _quitButton = root.Q<Button>("quitButton");
@@ -129,6 +133,7 @@ namespace Overboard.UI.MainMenu
 
             _root = null;
             _howToPlayPanel = null;
+            _howToPlayDialog = null;
             _playButton = null;
             _howToPlayButton = null;
             _quitButton = null;
@@ -162,6 +167,7 @@ namespace Overboard.UI.MainMenu
             }
 
             _howToPlayPanel.RemoveFromClassList("hidden");
+            UIShowAnimation.ShowWithPop(_howToPlayDialog);
             _closeHowToPlayButton?.Focus();
         }
 
