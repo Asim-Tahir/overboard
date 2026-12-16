@@ -14,9 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StartlightSequencePresetSO
   _loopSequence: 0
   _sequence:
-  - Duration: 6
+  - Duration: 1
+    Material: {fileID: 2100000, guid: 2557c43ac56714019b06de49ea02660b, type: 2}
+  - Duration: 1
     Material: {fileID: 2100000, guid: dfbadd2ddb1ee4c889c4551d97a91d56, type: 2}
-  - Duration: 2
+  - Duration: 1
     Material: {fileID: 2100000, guid: ac585d40cf39146a18dd3882a650fb07, type: 2}
   - Duration: 10
     Material: {fileID: 2100000, guid: b98110735361047728011ff466f0604a, type: 2}
