@@ -26,8 +26,6 @@ namespace Overboard.Skateboard
         [SerializeField] private InputActionReference _navigateAction;
         [SerializeField] private InputActionReference _submitAction;
 
-        private Rigidbody _deckRigidbody;
-
         private int _currentIndex = 0;
 
         private GameObject _currentPreviewInstance;
@@ -110,33 +108,21 @@ namespace Overboard.Skateboard
 
         private void RotateSkateboard()
         {
-            if (_deckRigidbody == null) return;
+            if (_currentPreviewInstance == null) return;
+
+            var previewTransform = _currentPreviewInstance.transform;
 
             if (!_skateboardPanelVisible)
             {
-                _deckRigidbody.MoveRotation(
-                    Quaternion.Slerp(
-                        _deckRigidbody.rotation,
-                        _verticalRotation,
-                        _rotationResetSmoothing * Time.fixedDeltaTime
-                    )
+                previewTransform.rotation = Quaternion.Slerp(
+                    previewTransform.rotation,
+                    _verticalRotation,
+                    _rotationResetSmoothing * Time.fixedDeltaTime
                 );
                 return;
             }
 
-            var deltaRotation = Quaternion.Euler(_rotationSpeed * Time.fixedDeltaTime * Vector3.forward);
-            _deckRigidbody.MoveRotation(_deckRigidbody.rotation * deltaRotation);
-        }
-
-        private Rigidbody FindRigidbodyChild(Transform parent, string childName)
-        {
-            foreach (var rb in parent.GetComponentsInChildren<Rigidbody>(false))
-            {
-                if (rb.gameObject.name == childName)
-                    return rb;
-            }
-
-            return null;
+            previewTransform.Rotate(Vector3.up, _rotationSpeed * Time.fixedDeltaTime, Space.World);
         }
 
         private void OnNavigatePerformed(InputAction.CallbackContext context)
@@ -231,10 +217,8 @@ namespace Overboard.Skateboard
                 _verticalRotation
             );
             _currentPreviewInstance.name = "Preview Skateboard";
-            _currentPreviewInstance.transform.localScale *= 1.5f;
 
-            _deckRigidbody = FindRigidbodyChild(_currentPreviewInstance.transform, "Deck");
-            _deckRigidbody.isKinematic = true;
+            _currentPreviewInstance.transform.localScale *= 1.5f;
 
             if (_currentPreviewInstance.TryGetComponent<SkateboardMaterialController>(out var previewSkateboardMaterialControl))
             {
