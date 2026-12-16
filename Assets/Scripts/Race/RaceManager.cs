@@ -59,6 +59,7 @@ namespace Overboard.Race
 
     [Header("Sound Effects")]
     [SerializeField] private AudioClip _raceStartBeepSFX;
+    [SerializeField] private AudioClip _race321GoSFX;
 
     #region Rival
     private readonly List<RivalBrain> _rivals = new();
@@ -341,6 +342,13 @@ namespace Overboard.Race
       if (AudioManager.Instance == null) return;
 
       AudioManager.Instance.PlaySFX(_raceStartBeepSFX);
+    }
+
+    private void PlayRace321GoSFX()
+    {
+      if (AudioManager.Instance == null) return;
+
+      AudioManager.Instance.PlaySFX(_race321GoSFX);
     }
 
     #region Race Countdown Event Handlers
