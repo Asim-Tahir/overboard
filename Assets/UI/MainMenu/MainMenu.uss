@@ -55,10 +55,6 @@
   background-color: var(--color-scrim-strong);
 }
 
-.hidden {
-  display: none;
-}
-
 .dialog {
   width: var(--spacing-360);
   padding: var(--spacing-24) var(--spacing-28);
