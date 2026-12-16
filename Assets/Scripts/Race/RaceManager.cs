@@ -354,6 +354,8 @@ namespace Overboard.Race
     #region Race Countdown Event Handlers
     private void HandleRaceCountdownStart()
     {
+      PlayRace321GoSFX();
+
       State = RaceState.Countdown;
       OnRaceCountdownStart?.Invoke();
     }
