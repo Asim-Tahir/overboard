@@ -14,16 +14,16 @@
         <ui:ProgressBar name="characterHandlingBar" class="stat-bar" />
       </ui:VisualElement>
       <ui:VisualElement class="selection-buttons">
-        <ui:Button name="characterPrevButton" text="ÖNCEKİ" class="menu-button" />
-        <ui:Button name="characterConfirmButton" text="SEÇ" class="menu-button primary" />
-        <ui:Button name="characterNextButton" text="SONRAKİ" class="menu-button" />
+        <ui:Button name="characterPrevButton" text="PREV" class="menu-button" />
+        <ui:Button name="characterConfirmButton" text="SELECT" class="menu-button primary" />
+        <ui:Button name="characterNextButton" text="NEXT" class="menu-button" />
       </ui:VisualElement>
     </ui:VisualElement>
     <ui:VisualElement name="skateboardPanel" class="selection-panel hidden">
       <ui:Label name="skateboardNameLabel" text="Skateboard Name" class="selection-title" />
       <ui:VisualElement class="selection-subtitle-row">
         <ui:Label name="skateboardCharacterLabel" text="Character Name" class="selection-subtitle" />
-        <ui:Button name="skateboardBackButton" text="GERİ DÖN" class="menu-button back-button" />
+        <ui:Button name="skateboardBackButton" text="BACK" class="menu-button back-button" />
       </ui:VisualElement>
       <ui:VisualElement class="stat-row">
         <ui:Label text="SPEED" class="stat-label" />
@@ -34,9 +34,9 @@
         <ui:ProgressBar name="skateboardHandlingBar" class="stat-bar" />
       </ui:VisualElement>
       <ui:VisualElement class="selection-buttons">
-        <ui:Button name="skateboardPrevButton" text="ÖNCEKİ" class="menu-button" />
-        <ui:Button name="skateboardStartButton" text="BAŞLAT" class="menu-button primary" />
-        <ui:Button name="skateboardNextButton" text="SONRAKİ" class="menu-button" />
+        <ui:Button name="skateboardPrevButton" text="PREV" class="menu-button" />
+        <ui:Button name="skateboardStartButton" text="START" class="menu-button primary" />
+        <ui:Button name="skateboardNextButton" text="NEXT" class="menu-button" />
       </ui:VisualElement>
     </ui:VisualElement>
   </ui:VisualElement>
