@@ -1,41 +1,32 @@
 using System;
 using System.Collections;
-using NaughtyAttributes;
-using TMPro;
 using UnityEngine;
+using Overboard.UI.Countdown;
 
 namespace Overboard.Race
 {
+  [RequireComponent(typeof(CountdownUIController))]
   public class RaceCountdownManager : MonoBehaviour
   {
     public int CountdownCount = 3;
 
-    [SerializeField, Required] private TextMeshProUGUI _countdownText;
-    [SerializeField, Required] private GameObject _countdownPanel;
     [SerializeField] private float _secondsPerCount = 1f;
 
     private bool _countdownStarted = false;
     private Coroutine _countdownCoroutine;
+    private CountdownUIController _controller;
 
     public event Action OnRaceCountdownStart;
     public event Action OnRaceCountdownEnd;
 
     private void Awake()
     {
-      SetPanelVisible(false);
+      _controller = GetComponent<CountdownUIController>();
     }
 
     private void OnValidate()
     {
-      if (_countdownText == null)
-      {
-        Debug.LogWarning($"[{nameof(RaceCountdownManager)}] countdown text is missing on {gameObject.name}.", this);
-      }
-
-      if (_countdownPanel == null)
-      {
-        Debug.LogWarning($"[{nameof(RaceCountdownManager)}] countdown panel is missing on {gameObject.name}.", this);
-      }
+      _secondsPerCount = Mathf.Max(0.01f, _secondsPerCount);
     }
 
     private void OnDisable()
@@ -48,12 +39,10 @@ namespace Overboard.Race
 
       _countdownStarted = false;
 
-      if (_countdownText != null)
+      if (_controller != null)
       {
-        _countdownText.enabled = false;
+        _controller.ClearCountdown();
       }
-
-      SetPanelVisible(false);
     }
 
     public void StartCountdown()
@@ -71,41 +60,48 @@ namespace Overboard.Race
       _countdownCoroutine = StartCoroutine(CountdownRoutine());
     }
 
-    private void SetPanelVisible(bool visible)
-    {
-      if (_countdownPanel != null && _countdownPanel.activeSelf != visible)
-      {
-        _countdownPanel.SetActive(visible);
-      }
-    }
-
     private IEnumerator CountdownRoutine()
     {
       _countdownStarted = true;
 
       OnRaceCountdownStart?.Invoke();
 
-      SetPanelVisible(true);
-      _countdownText.enabled = true;
+      if (_controller != null)
+      {
+        _controller.SetPanelVisible(true);
+      }
 
       for (int i = CountdownCount; i > 0; i--)
       {
-        _countdownText.SetText("{0}", i);
-        _countdownText.rectTransform.localScale = Vector3.one * 1.5f;
+        if (_controller != null)
+        {
+          _controller.SetCountdownValue(i);
+        }
 
         float elapsed = 0f;
         while (elapsed < _secondsPerCount)
         {
           elapsed += Time.unscaledDeltaTime;
           float t = Mathf.Clamp01(elapsed / _secondsPerCount);
-          _countdownText.rectTransform.localScale = Vector3.one * Mathf.Lerp(1.5f, 1f, t);
+
+          if (_controller != null)
+          {
+            _controller.SetCountdownProgress(t);
+          }
+
           yield return null;
+        }
+
+        if (_controller != null)
+        {
+          _controller.SetCountdownProgress(1f);
         }
       }
 
-      _countdownText.text = string.Empty;
-      _countdownText.enabled = false;
-      SetPanelVisible(false);
+      if (_controller != null)
+      {
+        _controller.ClearCountdown();
+      }
 
       _countdownStarted = false;
       _countdownCoroutine = null;
