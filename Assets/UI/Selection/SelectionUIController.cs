@@ -1,7 +1,9 @@
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
+
 using Overboard.Skateboard;
+using Overboard.UI.Common.Animation;
 
 namespace Overboard.UI.Selection
 {
@@ -139,7 +141,7 @@ namespace Overboard.UI.Selection
             }
             else
             {
-                panel.RemoveFromClassList("hidden");
+                UIShowAnimation.ShowWithPop(panel);
             }
         }
 
