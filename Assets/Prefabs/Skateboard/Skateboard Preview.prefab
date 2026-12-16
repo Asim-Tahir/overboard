@@ -8,6 +8,42 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 18972518377555646, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+      propertyPath: m_UseGravity
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 18972518377555646, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+      propertyPath: m_IsKinematic
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1880470174881359572, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2196349698246534512, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2942267936137303448, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+      propertyPath: m_UseGravity
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2942267936137303448, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+      propertyPath: m_IsKinematic
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3071363409213782224, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3725156272899308711, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+      propertyPath: m_UseGravity
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3725156272899308711, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+      propertyPath: m_IsKinematic
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3744177203329630790, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.15058
@@ -50,10 +86,89 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4088756057795746044, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
       propertyPath: m_Name
-      value: Skateboard Variant
+      value: Skateboard Preview
+      objectReference: {fileID: 0}
+    - target: {fileID: 4353629894963075262, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4609910210443566565, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4817714731720490479, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5323511121857094246, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+      propertyPath: m_UseGravity
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5323511121857094246, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+      propertyPath: m_IsKinematic
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5489446840609737805, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+      propertyPath: m_UseGravity
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5489446840609737805, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+      propertyPath: m_IsKinematic
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5614890966360816352, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6462743558892082179, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6820222455235836973, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+      propertyPath: m_UseGravity
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6820222455235836973, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+      propertyPath: m_IsKinematic
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7753418059749934530, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+      propertyPath: m_UseGravity
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7753418059749934530, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+      propertyPath: m_IsKinematic
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7812676427545334355, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+      propertyPath: m_UseGravity
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7812676427545334355, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+      propertyPath: m_IsKinematic
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8032000123795049693, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+      propertyPath: m_UseGravity
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8032000123795049693, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+      propertyPath: m_IsKinematic
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8481481020808658340, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 2388776791287488466, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+    - {fileID: 914808439398308306, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+    - {fileID: 620789148933077454, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+    - {fileID: 4002301726091288102, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+    - {fileID: 7755114782759293752, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+    - {fileID: 7996391697343179611, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+    - {fileID: 2672581899844261573, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+    - {fileID: 1717740466127115427, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
+    - {fileID: 4863548870011967039, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
