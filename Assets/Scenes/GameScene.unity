@@ -8611,6 +8611,7 @@ MonoBehaviour:
   _rubberBandPerLap: 4
   _rubberBandMaxSlowdown: 4
   _rubberBandMaxSpeedup: 1.5
+  _raceStartBeepSFX: {fileID: 8300000, guid: 930ccc77b875a4caa84f4a6b1ed0e910, type: 3}
 --- !u!114 &1524960086
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -5,6 +5,7 @@ using UnityEngine;
 
 using Overboard.Rival;
 using Overboard.Startlight;
+using Overboard.Audio;
 
 namespace Overboard.Race
 {
@@ -55,6 +56,9 @@ namespace Overboard.Race
     private float _rubberBandMaxSlowdown = 4f;
     [SerializeField, Tooltip("Most the rival may be sped up when behind the player (m/s). Kept small so a trailing rival never outruns a leading player.")]
     private float _rubberBandMaxSpeedup = 1.5f;
+
+    [Header("Sound Effects")]
+    [SerializeField] private AudioClip _raceStartBeepSFX;
 
     #region Rival
     private readonly List<RivalBrain> _rivals = new();
@@ -330,6 +334,13 @@ namespace Overboard.Race
         if (_lapsToFinish > 0 && _playerTracker.Laps >= _lapsToFinish)
           FinishRace();
       }
+    }
+
+    private void PlayRaceStartBeepSFX()
+    {
+      if (AudioManager.Instance == null) return;
+
+      AudioManager.Instance.PlaySFX(_raceStartBeepSFX);
     }
 
     #region Race Countdown Event Handlers
