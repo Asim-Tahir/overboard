@@ -11,21 +11,29 @@ namespace Overboard.Settings
 
     private const float DEFAULT_MUSIC_VOLUME = 0.75f;
     private const float DEFAULT_SFX_VOLUME = 0.75f;
+    private const bool DEFAULT_MUSIC_MUTED = false;
+    private const bool DEFAULT_SFX_MUTED = false;
 
     [Serializable]
     private class SettingsPrefData
     {
       public float musicVolume = DEFAULT_MUSIC_VOLUME;
       public float sfxVolume = DEFAULT_SFX_VOLUME;
+      public bool musicMuted = DEFAULT_MUSIC_MUTED;
+      public bool sfxMuted = DEFAULT_SFX_MUTED;
     }
 
     private SettingsPrefData _prefData = new();
 
     public float DefaultMusicVolume => DEFAULT_MUSIC_VOLUME;
     public float DefaultSFXVolume => DEFAULT_SFX_VOLUME;
+    public bool DefaultMusicMuted => DEFAULT_MUSIC_MUTED;
+    public bool DefaultSFXMuted => DEFAULT_SFX_MUTED;
 
     public float MusicVolume => _prefData.musicVolume;
     public float SFXVolume => _prefData.sfxVolume;
+    public bool MusicMuted => _prefData.musicMuted;
+    public bool SFXMuted => _prefData.sfxMuted;
 
     private SettingsPrefManager() { }
 
@@ -85,6 +93,30 @@ namespace Overboard.Settings
       if (volume == _prefData.sfxVolume) return;
 
       _prefData.sfxVolume = Mathf.Clamp01(volume);
+      Save();
+    }
+
+    /// <summary>
+    /// Updates and saves the music mute state.
+    /// </summary>
+    /// <param name="muted">Whether music playback is muted.</param>
+    public void SetMusicMuted(bool muted)
+    {
+      if (muted == _prefData.musicMuted) return;
+
+      _prefData.musicMuted = muted;
+      Save();
+    }
+
+    /// <summary>
+    /// Updates and saves the sound-effects mute state.
+    /// </summary>
+    /// <param name="muted">Whether sound effects are muted.</param>
+    public void SetSFXMuted(bool muted)
+    {
+      if (muted == _prefData.sfxMuted) return;
+
+      _prefData.sfxMuted = muted;
       Save();
     }
 
