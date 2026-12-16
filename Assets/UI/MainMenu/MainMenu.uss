@@ -131,10 +131,78 @@
 }
 
 .control-row {
-  font-size: var(--text-2xl);
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: var(--spacing-8);
+}
+
+.keycap {
+  width: 80px;
+  height: 80px;
+  margin-right: var(--spacing-4);
+  -unity-background-scale-mode: scale-to-fit;
+}
+
+.keycap-w {
+  background-image: url("project://database/Assets/Xelu Controller & Key Prompts/Keyboard & Mouse/Light 256/W_Key_Light.png");
+}
+
+.keycap-up {
+  background-image: url("project://database/Assets/Xelu Controller & Key Prompts/Keyboard & Mouse/Light 256/Arrow_Up_Key_Light.png");
+}
+
+.keycap-s {
+  background-image: url("project://database/Assets/Xelu Controller & Key Prompts/Keyboard & Mouse/Light 256/S_Key_Light.png");
+}
+
+.keycap-down {
+  background-image: url("project://database/Assets/Xelu Controller & Key Prompts/Keyboard & Mouse/Light 256/Arrow_Down_Key_Light.png");
+}
+
+.keycap-a {
+  background-image: url("project://database/Assets/Xelu Controller & Key Prompts/Keyboard & Mouse/Light 256/A_Key_Light.png");
+}
+
+.keycap-d {
+  background-image: url("project://database/Assets/Xelu Controller & Key Prompts/Keyboard & Mouse/Light 256/D_Key_Light.png");
+}
+
+.keycap-left {
+  background-image: url("project://database/Assets/Xelu Controller & Key Prompts/Keyboard & Mouse/Light 256/Arrow_Left_Key_Light.png");
+}
+
+.keycap-right {
+  background-image: url("project://database/Assets/Xelu Controller & Key Prompts/Keyboard & Mouse/Light 256/Arrow_Right_Key_Light.png");
+}
+
+.keycap-space {
+  width: 120px;
+  height: 120px;
+  background-image: url("project://database/Assets/Xelu Controller & Key Prompts/Keyboard & Mouse/Light 256/Space_Key_Light.png");
+}
+
+.keycap-r {
+  background-image: url("project://database/Assets/Xelu Controller & Key Prompts/Keyboard & Mouse/Light 256/R_Key_Light.png");
+}
+
+.keycap-mouse {
+  background-image: url("project://database/Assets/Xelu Controller & Key Prompts/Keyboard & Mouse/Light 256/Mouse_Simple_Key_Light.png");
+}
+
+.control-desc {
+  font-size: var(--text-4xl);
   color: var(--color-text);
+  margin-left: var(--spacing-4);
   white-space: normal;
-  margin-bottom: var(--spacing-4);
+}
+
+.control-note {
+  font-size: var(--text-4xl);
+  color: var(--color-text-dim);
+  white-space: normal;
+  margin-top: var(--spacing-8);
+  margin-bottom: var(--spacing-8);
 }
 
 .dialog-button {
