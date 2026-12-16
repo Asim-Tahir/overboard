@@ -25,8 +25,8 @@
   --text-9xl: 118px;
 
   /* Cursors */
-  --cursor-arrow: url("project://database/Assets/UI/Common/Textures/arrow-cursor.png");
-  --cursor-pointer: url("project://database/Assets/UI/Common/Textures/pointer-cursor.png");
+  --cursor-arrow: url("project://database/Assets/UI/Common/Textures/Cursor/arrow-cursor.png");
+  --cursor-pointer: url("project://database/Assets/UI/Common/Textures/Cursor/pointer-cursor.png");
 
   /* Colors */
   --color-accent: #ffb340;
