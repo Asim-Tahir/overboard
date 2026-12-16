@@ -8605,7 +8605,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RaceManager
   _startlightManager: {fileID: 1966770239}
-  _greenLightIndex: 0
+  _greenLightIndex: 2
   _lapsToFinish: 3
   _cornerSlowdown: 0.3
   _rubberBandPerLap: 4
