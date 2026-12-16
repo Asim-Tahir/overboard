@@ -1,0 +1,74 @@
+.loading-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-scrim-strong);
+  opacity: 1;
+  transition-property: opacity;
+  transition-duration: 0.3s;
+}
+
+.loading-overlay-fade {
+  opacity: 0;
+}
+
+.loading-card {
+  align-items: center;
+  width: 640px;
+  padding: var(--spacing-24) var(--spacing-28);
+  background-color: var(--color-panel-bg);
+  border-width: var(--spacing-1);
+  border-color: var(--color-panel-border);
+  border-radius: var(--spacing-8);
+}
+
+.loading-logo {
+  -unity-font-definition: var(--font-lostar);
+  font-size: 72px;
+  letter-spacing: var(--spacing-4);
+  color: var(--color-text);
+  -unity-text-outline-width: var(--spacing-1);
+  -unity-text-outline-color: var(--color-accent);
+  white-space: nowrap;
+  margin-bottom: var(--spacing-8);
+}
+
+.loading-title {
+  -unity-font-definition: var(--font-lostar);
+  font-size: 44px;
+  letter-spacing: var(--spacing-2);
+  color: var(--color-accent);
+  margin-bottom: var(--spacing-12);
+}
+
+.loading-progress {
+  width: 100%;
+  height: 20px;
+  background-color: var(--color-panel-bg-solid);
+  border-width: var(--spacing-1);
+  border-color: var(--color-panel-border);
+  border-radius: 10px;
+}
+
+.loading-progress .unity-progress-bar__background {
+  background-color: var(--color-track);
+  border-radius: 10px;
+}
+
+.loading-progress .unity-progress-bar__progress {
+  background-color: var(--color-accent);
+  border-radius: 10px 0 0 10px;
+}
+
+.loading-percent {
+  -unity-font-definition: var(--font-glock);
+  font-size: var(--text-2xl);
+  color: var(--color-text-dim);
+  margin-top: var(--spacing-8);
+}

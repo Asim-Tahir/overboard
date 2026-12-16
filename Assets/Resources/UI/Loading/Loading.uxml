@@ -1,0 +1,13 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="../../../UI/Common/Variables.uss" />
+  <ui:Style src="../../../UI/Common/Utilities.uss" />
+  <ui:Style src="Loading.uss" />
+  <ui:VisualElement name="loadingOverlay" class="loading-overlay hidden">
+    <ui:VisualElement class="loading-card">
+      <ui:Label text="OVERBOARD" class="loading-logo" />
+      <ui:Label text="LOADING" class="loading-title" />
+      <ui:ProgressBar name="loadingProgressBar" class="loading-progress" />
+      <ui:Label name="loadingPercentLabel" text="0%" class="loading-percent" />
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>
