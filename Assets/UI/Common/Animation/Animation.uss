@@ -8,3 +8,14 @@
 .pop-in.pop-in-start {
   scale: 0.85;
 }
+
+.pop-out {
+  transform-origin: 50% 50%;
+  transition-property: scale;
+  transition-duration: 0.15s;
+  transition-timing-function: ease-in;
+}
+
+.pop-out.pop-out-end {
+  scale: 0.85;
+}
