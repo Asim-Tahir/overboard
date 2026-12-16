@@ -2,6 +2,8 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
+using Overboard.Audio;
+using Overboard.Settings;
 using Overboard.UI.Common.Animation;
 
 namespace Overboard.UI.MainMenu
@@ -19,12 +21,23 @@ namespace Overboard.UI.MainMenu
         private Button _howToPlayButton;
         private Button _quitButton;
         private Button _closeHowToPlayButton;
+        private Button _settingsButton;
+        private Button _closeSettingsButton;
+        private VisualElement _settingsPanel;
+        private VisualElement _settingsDialog;
+        private Slider _musicSlider;
+        private Slider _sfxSlider;
+        private Label _musicValueLabel;
+        private Label _sfxValueLabel;
         private Label _footerLabel;
         private int _lastUIVersion = -1;
+
+        private readonly SettingsPrefManager _settingsPrefManager = SettingsPrefManager.GetInstance();
 
         private void Awake()
         {
             _panelRenderer = GetComponent<PanelRenderer>();
+            _settingsPrefManager.Load();
         }
 
         private void OnEnable()
@@ -76,6 +89,15 @@ namespace Overboard.UI.MainMenu
             _closeHowToPlayButton = root.Q<Button>("closeHowToPlayButton");
             _footerLabel = root.Q<Label>("footerLabel");
 
+            _settingsButton = root.Q<Button>("settingsButton");
+            _closeSettingsButton = root.Q<Button>("closeSettingsButton");
+            _settingsPanel = root.Q<VisualElement>("settingsPanel");
+            _settingsDialog = root.Q<VisualElement>("settingsDialog");
+            _musicSlider = root.Q<Slider>("musicSlider");
+            _sfxSlider = root.Q<Slider>("sfxSlider");
+            _musicValueLabel = root.Q<Label>("musicValueLabel");
+            _sfxValueLabel = root.Q<Label>("sfxValueLabel");
+
             if (_playButton != null)
             {
                 _playButton.clicked += Play;
@@ -95,6 +117,30 @@ namespace Overboard.UI.MainMenu
             {
                 _closeHowToPlayButton.clicked += HideHowToPlay;
             }
+
+            if (_settingsButton != null)
+            {
+                _settingsButton.clicked += ShowSettings;
+            }
+
+            if (_closeSettingsButton != null)
+            {
+                _closeSettingsButton.clicked += HideSettings;
+            }
+
+            if (_musicSlider != null)
+            {
+                _musicSlider.RegisterValueChangedCallback(OnMusicVolumeChanged);
+                _musicSlider.SetValueWithoutNotify(_settingsPrefManager.MusicVolume * 100f);
+            }
+
+            if (_sfxSlider != null)
+            {
+                _sfxSlider.RegisterValueChangedCallback(OnSFXVolumeChanged);
+                _sfxSlider.SetValueWithoutNotify(_settingsPrefManager.SFXVolume * 100f);
+            }
+
+            UpdateVolumeLabels();
 
             root.RegisterCallback<KeyDownEvent>(OnKeyDown);
 
@@ -126,6 +172,26 @@ namespace Overboard.UI.MainMenu
                 _closeHowToPlayButton.clicked -= HideHowToPlay;
             }
 
+            if (_settingsButton != null)
+            {
+                _settingsButton.clicked -= ShowSettings;
+            }
+
+            if (_closeSettingsButton != null)
+            {
+                _closeSettingsButton.clicked -= HideSettings;
+            }
+
+            if (_musicSlider != null)
+            {
+                _musicSlider.UnregisterValueChangedCallback(OnMusicVolumeChanged);
+            }
+
+            if (_sfxSlider != null)
+            {
+                _sfxSlider.UnregisterValueChangedCallback(OnSFXVolumeChanged);
+            }
+
             if (_root != null)
             {
                 _root.UnregisterCallback<KeyDownEvent>(OnKeyDown);
@@ -138,12 +204,29 @@ namespace Overboard.UI.MainMenu
             _howToPlayButton = null;
             _quitButton = null;
             _closeHowToPlayButton = null;
+            _settingsButton = null;
+            _closeSettingsButton = null;
+            _settingsPanel = null;
+            _settingsDialog = null;
+            _musicSlider = null;
+            _sfxSlider = null;
+            _musicValueLabel = null;
+            _sfxValueLabel = null;
             _footerLabel = null;
         }
 
         private void OnKeyDown(KeyDownEvent evt)
         {
-            if (evt.keyCode == KeyCode.Escape && IsHowToPlayVisible())
+            if (evt.keyCode != KeyCode.Escape)
+            {
+                return;
+            }
+
+            if (IsSettingsVisible())
+            {
+                HideSettings();
+            }
+            else if (IsHowToPlayVisible())
             {
                 HideHowToPlay();
             }
@@ -181,6 +264,96 @@ namespace Overboard.UI.MainMenu
             var overlay = _howToPlayPanel;
             UIShowAnimation.HideWithPop(_howToPlayDialog, () => overlay.AddToClassList("hidden"));
             _howToPlayButton?.Focus();
+        }
+
+        private bool IsSettingsVisible()
+        {
+            return _settingsPanel != null && !_settingsPanel.ClassListContains("hidden");
+        }
+
+        public void ShowSettings()
+        {
+            if (_settingsPanel == null)
+            {
+                return;
+            }
+
+            RefreshSettingsControls();
+            _settingsPanel.RemoveFromClassList("hidden");
+            UIShowAnimation.ShowWithPop(_settingsDialog);
+            _closeSettingsButton?.Focus();
+        }
+
+        public void HideSettings()
+        {
+            if (_settingsPanel == null)
+            {
+                return;
+            }
+
+            var overlay = _settingsPanel;
+            UIShowAnimation.HideWithPop(_settingsDialog, () => overlay.AddToClassList("hidden"));
+            _settingsButton?.Focus();
+        }
+
+        private void RefreshSettingsControls()
+        {
+            if (_musicSlider != null)
+            {
+                _musicSlider.SetValueWithoutNotify(_settingsPrefManager.MusicVolume * 100f);
+            }
+
+            if (_sfxSlider != null)
+            {
+                _sfxSlider.SetValueWithoutNotify(_settingsPrefManager.SFXVolume * 100f);
+            }
+
+            UpdateVolumeLabels();
+        }
+
+        private void OnMusicVolumeChanged(ChangeEvent<float> evt)
+        {
+            float volume = evt.newValue / 100f;
+
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.SetMusicVolume(volume);
+            }
+            else
+            {
+                _settingsPrefManager.SetMusicVolume(volume);
+            }
+
+            UpdateVolumeLabels();
+        }
+
+        private void OnSFXVolumeChanged(ChangeEvent<float> evt)
+        {
+            float volume = evt.newValue / 100f;
+
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.SetSFXVolume(volume);
+            }
+            else
+            {
+                _settingsPrefManager.SetSFXVolume(volume);
+            }
+
+            UpdateVolumeLabels();
+        }
+
+        private void UpdateVolumeLabels()
+        {
+            if (_musicValueLabel != null && _musicSlider != null)
+            {
+                _musicValueLabel.text = $"{Mathf.RoundToInt(_musicSlider.value)}%";
+            }
+
+            if (_sfxValueLabel != null && _sfxSlider != null)
+            {
+                _sfxValueLabel.text = $"{Mathf.RoundToInt(_sfxSlider.value)}%";
+            }
         }
 
         public void Quit()

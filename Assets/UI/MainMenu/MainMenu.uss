@@ -151,3 +151,58 @@
   margin-top: var(--spacing-12);
   margin-bottom: 0;
 }
+
+.settings-row {
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: var(--spacing-12);
+}
+
+.settings-label {
+  width: 260px;
+  max-width: 260px;
+  font-size: var(--text-4xl);
+  color: var(--color-text);
+}
+
+.settings-value {
+  width: 96px;
+  font-size: var(--text-3xl);
+  color: var(--color-accent);
+  -unity-text-align: middle-right;
+}
+
+.settings-slider {
+  flex-grow: 1;
+  height: 32px;
+  margin-left: var(--spacing-16);
+  margin-right: var(--spacing-8);
+}
+
+.settings-slider .unity-base-slider__tracker {
+  height: 10px;
+  background-color: var(--color-track);
+  border-width: 0;
+  border-radius: 5px;
+}
+
+.settings-slider .unity-base-slider__fill {
+  background-color: var(--color-accent);
+  border-radius: 5px;
+}
+
+.settings-slider .unity-base-slider__dragger {
+  background-color: var(--color-accent-pale);
+  border-width: var(--spacing-1);
+  border-color: var(--color-accent);
+}
+
+.settings-slider:hover .unity-base-slider__dragger {
+  background-color: var(--color-accent);
+  border-color: var(--color-highlight);
+}
+
+.settings-slider:focus .unity-base-slider__dragger {
+  background-color: var(--color-accent);
+  border-color: var(--color-highlight);
+}
