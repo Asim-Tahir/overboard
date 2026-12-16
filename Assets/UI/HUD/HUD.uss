@@ -1,0 +1,75 @@
+.race-hud {
+  position: absolute;
+  left: var(--spacing-12);
+  top: var(--spacing-12);
+}
+
+.lap-panel {
+  width: 320px;
+  padding: var(--spacing-8) var(--spacing-12) var(--spacing-12);
+  background-color: var(--color-panel-bg);
+  border-width: var(--spacing-1);
+  border-color: var(--color-panel-border);
+  border-radius: var(--spacing-8);
+}
+
+.lap-label {
+  -unity-font-definition: var(--font-glock);
+  font-size: var(--text-3xl);
+  letter-spacing: var(--spacing-1);
+  color: var(--color-text);
+  margin-bottom: var(--spacing-4);
+}
+
+.lap-pips {
+  flex-direction: row;
+  margin-bottom: var(--spacing-4);
+}
+
+.lap-pip {
+  flex: 1;
+  height: var(--spacing-2);
+  margin-right: var(--spacing-2);
+  border-radius: var(--spacing-1);
+  background-color: var(--color-track);
+}
+
+.lap-pip-current {
+  background-color: var(--color-accent-pale);
+}
+
+.lap-pip-completed {
+  background-color: var(--color-accent);
+}
+
+.lap-progress-track {
+  height: var(--spacing-4);
+  background-color: var(--color-track);
+  border-radius: var(--spacing-2);
+  overflow: hidden;
+}
+
+.lap-progress-fill {
+  height: 100%;
+  width: 0;
+  background-color: var(--color-accent);
+  border-radius: var(--spacing-2);
+}
+
+.hud-stat-row {
+  flex-direction: row;
+  justify-content: space-between;
+  margin-top: var(--spacing-4);
+}
+
+.hud-stat-name {
+  -unity-font-definition: var(--font-glock);
+  font-size: var(--text-2xl);
+  color: var(--color-text-dim);
+}
+
+.hud-stat-value {
+  -unity-font-definition: var(--font-glock);
+  font-size: var(--text-2xl);
+  color: var(--color-accent-pale);
+}

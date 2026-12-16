@@ -1,0 +1,17 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="../Common/Variables.uss" />
+  <ui:Style src="HUD.uss" />
+  <ui:VisualElement name="raceHud" class="race-hud" picking-mode="Ignore">
+    <ui:VisualElement name="lapPanel" class="lap-panel">
+      <ui:Label name="lapLabel" text="LAP 1/3" class="lap-label" />
+      <ui:VisualElement name="lapPips" class="lap-pips" />
+      <ui:VisualElement name="lapProgressTrack" class="lap-progress-track">
+        <ui:VisualElement name="lapProgressFill" class="lap-progress-fill" />
+      </ui:VisualElement>
+      <ui:VisualElement class="hud-stat-row">
+        <ui:Label text="SPEED" class="hud-stat-name" />
+        <ui:Label name="speedLabel" text="0 km/h" class="hud-stat-value" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>
