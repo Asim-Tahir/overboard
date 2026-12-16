@@ -96,6 +96,9 @@ namespace Overboard.Skateboard
             }
         }
 
+        /// <summary>Current board speed in m/s.</summary>
+        public float Speed => _deckRigidBody != null ? _deckRigidBody.linearVelocity.magnitude : 0f;
+
         protected virtual void Awake()
         {
             _animator = GetComponent<Animator>();
