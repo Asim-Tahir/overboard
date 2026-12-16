@@ -229,6 +229,7 @@ public class CharacterSelectionManager : MonoBehaviour
             _verticalRotation
         );
         _currentPreviewInstance.name = "Preview Character";
+        _currentPreviewInstance.transform.localScale *= 1.5f;
     }
 
     public void ConfirmCharacter()

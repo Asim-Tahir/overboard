@@ -34,14 +34,21 @@ namespace Overboard.Showroom.Spotlight
                 return;
             }
 
-            var startX = trussBounds.min.x + _lightingTrussPreset.StartOffset;
-            var endX = trussBounds.max.x - _lightingTrussPreset.EndOffset;
+            var trussLength = trussBounds.max.x - trussBounds.min.x;
+            var startOffset = Mathf.Max(0f, _lightingTrussPreset.StartOffset);
+            var endOffset = Mathf.Max(0f, _lightingTrussPreset.EndOffset);
 
-            if (endX < startX)
+            var offsetTotal = startOffset + endOffset;
+            if (offsetTotal > trussLength && offsetTotal > 0f)
             {
-                Debug.LogWarning($"{nameof(LightingTrussDriver)}: spotlight offsets are larger than the truss.", this);
-                return;
+                Debug.LogWarning($"{nameof(LightingTrussDriver)}: spotlight offsets ({offsetTotal}) are larger than the truss ({trussLength}); clamping them proportionally.", this);
+                var offsetScale = trussLength / offsetTotal;
+                startOffset *= offsetScale;
+                endOffset *= offsetScale;
             }
+
+            var startX = trussBounds.min.x + startOffset;
+            var endX = trussBounds.max.x - endOffset;
 
             for (var i = 0; i < spotlightCount; i++)
             {

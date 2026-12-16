@@ -18,8 +18,8 @@ MonoBehaviour:
   Color: {r: 1, g: 1, b: 1, a: 1}
   ColorTemperature: 6000
   Filter: {r: 1, g: 1, b: 1, a: 1}
-  Intensity: 768
-  Range: 45
+  Intensity: 20.27
+  Range: 7.31
   Orbit: 170
   Elevation: 60
   Roll: 0

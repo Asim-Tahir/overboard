@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Lighting Truss Back Preset
   m_EditorClassIdentifier: Assembly-CSharp::LightingTrussPresetSO
   Name: Lighting Truss Back Preset
-  StartOffset: 1.75
-  EndOffset: 2.25
+  StartOffset: 0.35
+  EndOffset: 0.45
   SpotlightPresets:
   - {fileID: 11400000, guid: 14e88eb5900044487b77fe71aa7e3a12, type: 2}
   - {fileID: 11400000, guid: f05387c4742f94e388c5d183da073c35, type: 2}

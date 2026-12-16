@@ -295,6 +295,7 @@ namespace Overboard.Skateboard
                 _verticalRotation
             );
             _currentPreviewInstance.name = "Preview Skateboard";
+            _currentPreviewInstance.transform.localScale *= 1.5f;
 
             _deckRigidbody = FindRigidbodyChild(_currentPreviewInstance.transform, "Deck");
             _deckRigidbody.isKinematic = true;
