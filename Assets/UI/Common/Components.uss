@@ -1,0 +1,53 @@
+.menu-button {
+  font-size: var(--text-4xl);
+  letter-spacing: var(--spacing-2);
+  padding: var(--spacing-8) var(--spacing-16);
+  margin-bottom: var(--spacing-8);
+  background-color: var(--color-button-bg);
+  color: var(--color-text);
+  border-width: var(--spacing-1);
+  border-color: var(--color-button-border);
+  border-radius: var(--spacing-5);
+  cursor: var(--cursor-pointer) 12 2;
+  transform-origin: 50% 50%;
+  transition-duration: 0.15s;
+}
+
+.menu-button:hover {
+  background-color: var(--color-button-hover-bg);
+  border-color: var(--color-accent);
+  scale: 1.06 1.06;
+}
+
+.menu-button:active {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.menu-button:focus {
+  background-color: var(--color-button-hover-bg);
+  border-color: var(--color-accent);
+}
+
+.menu-button.primary {
+  background-color: var(--color-accent-pale);
+  color: var(--color-on-accent);
+  border-color: var(--color-accent);
+}
+
+.menu-button.primary:hover {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  border-color: var(--color-highlight);
+}
+
+.menu-button.primary:active {
+  background-color: var(--color-accent-pressed);
+  color: var(--color-highlight);
+}
+
+.menu-button.primary:focus {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  border-color: var(--color-highlight);
+}

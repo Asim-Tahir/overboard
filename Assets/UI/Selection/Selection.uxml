@@ -1,6 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
   <ui:Style src="../Common/Variables.uss" />
-  <ui:Style src="../MainMenu/MainMenu.uss" />
+  <ui:Style src="../Common/Components.uss" />
   <ui:Style src="Selection.uss" />
   <ui:VisualElement name="root" class="selection-root">
     <ui:VisualElement name="characterPanel" class="selection-panel">
