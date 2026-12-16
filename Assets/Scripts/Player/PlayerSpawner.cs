@@ -58,10 +58,10 @@ namespace Overboard.Player
                 _playerInstance.TryGetComponent<PlayerCharacterController>(out var playerControl) &&
                 _playerSkateboardInstance.TryGetComponent<PlayerSkateboardController>(out var skateboardControl)
             )
+            {
                 playerControl.SkateboardControl = skateboardControl;
-
-            if (_playerSkateboardInstance != null && _playerSkateboardInstance.TryGetComponent<PlayerSkateboardController>(out var statsControl))
-                statsControl.ApplyStats(_selectedSkateboard, _selectedCharacter);
+                skateboardControl.ApplyStats(_selectedSkateboard, _selectedCharacter);
+            }
 
             SetupCameraTracking();
             ConnectPlayerToSkateboard();

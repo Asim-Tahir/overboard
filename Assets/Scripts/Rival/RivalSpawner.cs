@@ -148,7 +148,7 @@ namespace Overboard.Rival
             characterControl.SkateboardControl = skateboardControl;
             skateboardControl?.ApplyStats(skateboard, rival.Character);
 
-            float paceMultiplier = 0.85f + (rival.Character.Speed - 10f) * 0.0375f;
+            float paceMultiplier = BaseSkateboardController.GetSpeedMultiplier(rival.Character);
             brain.Initialize(_routeManager, rival.Pace * paceMultiplier);
 
             return brain;
