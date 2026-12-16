@@ -121,3 +121,4 @@ The build scenes are configured in `ProjectSettings/EditorBuildSettings.asset`:
 - [Jody Character Mesh](https://www.mixamo.com/#/?page=1&query=Jody&type=Character) by [Mixamo](https://www.mixamo.com)
 - [Cartoon Race Track - Oval](https://assetstore.unity.com/packages/3d/environments/roadways/cartoon-race-track-oval-175061) by [RCC Design](https://assetstore.unity.com/publishers/22495)
 - [Mouse cursor](https://commons.wikimedia.org/wiki/File:Mouse-cursor-hand-pointer.svg) by [Lordalpha1](https://commons.wikimedia.org/wiki/User:Lordalpha1)
+- [Controller and keyboard prompts](https://thoseawesomeguys.com/prompts/) by Nicolae (XELU) Berbece and Updated by Paul Paun (2021)
