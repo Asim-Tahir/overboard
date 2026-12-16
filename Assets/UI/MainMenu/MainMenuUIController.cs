@@ -178,7 +178,8 @@ namespace Overboard.UI.MainMenu
                 return;
             }
 
-            _howToPlayPanel.AddToClassList("hidden");
+            var overlay = _howToPlayPanel;
+            UIShowAnimation.HideWithPop(_howToPlayDialog, () => overlay.AddToClassList("hidden"));
             _howToPlayButton?.Focus();
         }
 
