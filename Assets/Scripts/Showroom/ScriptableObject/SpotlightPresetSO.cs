@@ -61,12 +61,14 @@ namespace Overboard.Showroom.Spotlight
     ]
     public Color Filter = Color.white;
 
+    /// <summary>Light intensity in candela (physical falloff: brightness drops with the square of distance). Retune when the truss height or import scale changes — halving the distance needs a quarter of the intensity for the same look.</summary>
     [
       Foldout("Emission"),
       Min(0f)
     ]
     public float Intensity = 0f;
 
+    /// <summary>Light range in meters: distance at which the light's influence fades out. Scale linearly with truss height/import scale.</summary>
     [
       Foldout("Emission"),
       Min(0f)

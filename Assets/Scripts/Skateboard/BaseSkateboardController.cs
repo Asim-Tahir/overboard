@@ -35,40 +35,52 @@ namespace Overboard.Skateboard
         protected float _leanInput = 0f;
 
         [Header("Push")]
-        [SerializeField] protected float _pushDelta = 5f;     // m/s, about 18km/h gained per push with each hold of W or Up arrow key
-        [SerializeField] protected float _maxSpeed = 14f;     // m/s, about 50 km/h
+        /// <summary>Speed gained per push, in m/s (about 18 km/h per push with each hold of W or Up arrow key).</summary>
+        [SerializeField] protected float _pushDelta = 5f;
+        /// <summary>Top speed, in m/s (about 50 km/h).</summary>
+        [SerializeField] protected float _maxSpeed = 14f;
         protected bool _pushPending;
         protected float _pendingPushDirection;
 
         [Header("Lean")]
+        /// <summary>Maximum lean angle, in degrees.</summary>
         [Range(3f, 10f)]
-        [SerializeField] protected float _maxLeanAngle = 8f;      // degree
-        [SerializeField] protected float _leanTorqueStrength = 30f; // rad/s²
-        [SerializeField] protected float _leanDamping = 7f;      // resists roll spin so the deck doesn't wobble
-        [SerializeField] protected float _leanSmoothing = 4f;      // higher = snappier input response
+        [SerializeField] protected float _maxLeanAngle = 8f;
+        /// <summary>Lean torque strength, in rad/s².</summary>
+        [SerializeField] protected float _leanTorqueStrength = 30f;
+        /// <summary>Lean damping; resists roll spin so the deck doesn't wobble.</summary>
+        [SerializeField] protected float _leanDamping = 7f;
+        /// <summary>Lean input smoothing; higher = snappier input response.</summary>
+        [SerializeField] protected float _leanSmoothing = 4f;
         protected float _smoothedLean;
 
         [Space(16)]
 
         [Tooltip("Maximum yaw in degrees at full lean")]
         [Range(8f, 15f)]
-        [SerializeField] protected float _truckMaxAngle = 15f;     // degree
-        [SerializeField] protected float _truckTorqueStrength = 30f; // rad/s²
+        [SerializeField] protected float _truckMaxAngle = 15f;
+        /// <summary>Truck torque strength, in rad/s².</summary>
+        [SerializeField] protected float _truckTorqueStrength = 30f;
         [SerializeField] protected float _truckTorqueDamping = 20f;
 
         [Header("Ollie")]
-        [SerializeField] protected float _ollieTailPopImpulse = 50f; // Kg·m²/s
-        [SerializeField] protected float _ollieNoseStabilizeImpulse = 5f; // Kg·m²/s
+        /// <summary>Ollie tail pop impulse, in Kg·m²/s.</summary>
+        [SerializeField] protected float _ollieTailPopImpulse = 50f;
+        /// <summary>Ollie nose stabilize impulse, in Kg·m²/s.</summary>
+        [SerializeField] protected float _ollieNoseStabilizeImpulse = 5f;
         [SerializeField] protected float _ollieNoseStabilizeDelay = 0.2f;
-        [SerializeField] protected Vector3 _ollieTailOffset = new(0f, 0.3f, -0.5f); // Almost edge of the deck's tail
-        [SerializeField] protected Vector3 _ollieNoseOffset = new(0f, 0f, 0.35f); // Near center of the mess of the deck
+        /// <summary>Almost edge of the deck's tail.</summary>
+        [SerializeField] protected Vector3 _ollieTailOffset = new(0f, 0.3f, -0.5f);
+        /// <summary>Near center of the mess of the deck.</summary>
+        [SerializeField] protected Vector3 _ollieNoseOffset = new(0f, 0f, 0.35f);
         protected bool _ollieActive;
         protected bool _ollieNoseStabilizeDone;
         protected float _ollieTimer;
 
         [Header("Respawn")]
         [SerializeField] protected float _respawnSmoothDuration = 0.7f;
-        [SerializeField] protected float _respawnHeightOffset = 2f; // Unity distance unit, each unit about meter
+        /// <summary>Respawn height offset, in Unity distance units (each unit about a meter).</summary>
+        [SerializeField] protected float _respawnHeightOffset = 2f;
 
         protected bool _isGrounded
         {

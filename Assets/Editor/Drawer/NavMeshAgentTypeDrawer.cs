@@ -63,8 +63,6 @@ namespace Overboard.Editor.Drawer
 
       if (selectedIndex < 0)
       {
-        // Stale or deleted agent type: surface it instead of silently snapping
-        // to the first entry. The stored ID is kept until a real type is picked.
         agentTypes.Insert(0, ($"Missing ({currentId})", currentId));
         selectedIndex = 0;
       }
