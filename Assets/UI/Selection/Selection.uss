@@ -8,6 +8,7 @@
   justify-content: flex-end;
   padding-bottom: var(--spacing-28);
   cursor: var(--cursor-arrow) 7 2;
+  -unity-font-definition: var(--font-glock);
 }
 
 .selection-panel {
