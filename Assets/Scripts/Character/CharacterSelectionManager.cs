@@ -1,27 +1,16 @@
+using System;
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.UI;
 
-using Overboard.Showroom;
+using Overboard.UI.Selection;
 
 public class CharacterSelectionManager : MonoBehaviour
 {
     [SerializeField] private List<CharacterSO> _characters;
     [SerializeField] private Transform _previewSpawnPoint;
 
-    [Header("UI")]
-    [SerializeField] private TextMeshProUGUI _nameText;
-
-    [SerializeField] private Slider _speedSlider;
-    [SerializeField] private Slider _handlingSlider;
-
-    [SerializeField] private Button _prevButton;
-    [SerializeField] private Button _nextButton;
-    [SerializeField] private Button _confirmButton;
-
-    [SerializeField] private ShowroomSelectionUIManager _uiManager;
+    [SerializeField] private SelectionUIController _uiManager;
 
     [Header("Input Actions")]
     [SerializeField] private InputActionReference _navigateAction;
@@ -42,6 +31,8 @@ public class CharacterSelectionManager : MonoBehaviour
 
     public static CharacterSO SelectedCharacter { get; private set; }
 
+    public event Action OnDisplayChanged;
+
     private void Awake()
     {
         _gamePrefManager.Load();
@@ -49,21 +40,6 @@ public class CharacterSelectionManager : MonoBehaviour
 
     private void OnEnable()
     {
-        if (_prevButton != null)
-        {
-            _prevButton.onClick.AddListener(PrevCharacter);
-        }
-
-        if (_nextButton != null)
-        {
-            _nextButton.onClick.AddListener(NextCharacter);
-        }
-
-        if (_confirmButton != null)
-        {
-            _confirmButton.onClick.AddListener(ConfirmCharacter);
-        }
-
         if (_navigateAction != null)
         {
             _navigateAction.action.Enable();
@@ -84,21 +60,6 @@ public class CharacterSelectionManager : MonoBehaviour
 
     private void OnDisable()
     {
-        if (_prevButton != null)
-        {
-            _prevButton.onClick.RemoveListener(PrevCharacter);
-        }
-
-        if (_nextButton != null)
-        {
-            _nextButton.onClick.RemoveListener(NextCharacter);
-        }
-
-        if (_confirmButton != null)
-        {
-            _confirmButton.onClick.RemoveListener(ConfirmCharacter);
-        }
-
         if (_navigateAction != null)
         {
             _navigateAction.action.performed -= OnNavigatePerformed;
@@ -207,11 +168,8 @@ public class CharacterSelectionManager : MonoBehaviour
         var currentCharacter = _characters[_currentIndex];
         SelectedCharacter = currentCharacter;
 
-        _nameText.text = currentCharacter.Name;
-        _speedSlider.value = Mathf.Clamp01((currentCharacter.Speed - 10f) / 8f);
-        _handlingSlider.value = Mathf.Clamp01((currentCharacter.Handling - 10f) / 15f);
-
         InitializePreview();
+        OnDisplayChanged?.Invoke();
     }
 
     private void InitializePreview()
@@ -244,7 +202,7 @@ public class CharacterSelectionManager : MonoBehaviour
         }
         else
         {
-            Debug.LogError($"{nameof(ShowroomSelectionUIManager)} is not assigned on {nameof(CharacterSelectionManager)}.", this);
+            Debug.LogError($"{nameof(SelectionUIController)} is not assigned on {nameof(CharacterSelectionManager)}.", this);
         }
     }
 }

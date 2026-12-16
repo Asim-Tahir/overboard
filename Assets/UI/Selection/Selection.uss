@@ -1,0 +1,101 @@
+.selection-root {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: var(--spacing-28);
+  cursor: var(--cursor-arrow) 7 2;
+}
+
+.selection-panel {
+  align-items: center;
+  width: 720px;
+  padding: var(--spacing-24) var(--spacing-28);
+  background-color: var(--color-panel-bg);
+  border-width: var(--spacing-1);
+  border-color: var(--color-panel-border);
+  border-radius: var(--spacing-8);
+}
+
+.selection-title {
+  -unity-font-definition: var(--font-lostar);
+  font-size: 44px;
+  letter-spacing: var(--spacing-2);
+  color: var(--color-accent);
+  margin-bottom: var(--spacing-8);
+  width: 100%;
+  -unity-text-align: middle-center;
+}
+
+.selection-subtitle {
+  -unity-font-definition: var(--font-glock);
+  font-size: var(--text-4xl);
+  letter-spacing: var(--spacing-2);
+  color: var(--color-accent-pale);
+}
+
+.selection-subtitle-row {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: var(--spacing-8);
+}
+
+.back-button {
+  font-size: var(--text-2xl);
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+.stat-row {
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+  margin-top: var(--spacing-8);
+}
+
+.stat-label {
+  -unity-font-definition: var(--font-glock);
+  font-size: var(--text-2xl);
+  color: var(--color-text);
+  width: 168px;
+}
+
+.stat-bar {
+  flex-grow: 1;
+  height: 20px;
+  background-color: var(--color-panel-bg-solid);
+  border-width: var(--spacing-1);
+  border-color: var(--color-panel-border);
+  border-radius: 10px;
+}
+
+.stat-bar .unity-progress-bar__background {
+  background-color: var(--color-track);
+  border-radius: 10px;
+}
+
+.stat-bar .unity-progress-bar__progress {
+  background-color: var(--color-accent);
+  border-radius: 10px 0 0 10px;
+}
+
+.selection-buttons {
+  flex-direction: row;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: var(--spacing-16);
+}
+
+.selection-buttons .menu-button {
+  font-size: var(--text-4xl);
+  padding-left: var(--spacing-8);
+  padding-right: var(--spacing-8);
+  margin-left: 10px;
+  margin-right: 10px;
+  flex-shrink: 1;
+}

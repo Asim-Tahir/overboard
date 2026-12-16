@@ -1,13 +1,11 @@
 using System;
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
-using Overboard.Showroom;
 using Overboard.Showroom.Spotlight;
+using Overboard.UI.Selection;
 
 namespace Overboard.Skateboard
 {
@@ -21,19 +19,8 @@ namespace Overboard.Skateboard
 
         private Quaternion _verticalRotation;
 
-        [SerializeField] private TextMeshProUGUI _nameText;
-        [SerializeField] private TextMeshProUGUI _characterNameText;
-
-        [SerializeField] private Slider _speedSlider;
-        [SerializeField] private Slider _handlingSlider;
-
-        [SerializeField] private Button _prevButton;
-        [SerializeField] private Button _nextButton;
-        [SerializeField] private Button _startButton;
-        [SerializeField] private Button _backButton;
-
         [Header("UI")]
-        [SerializeField] private ShowroomSelectionUIManager _uiManager;
+        [SerializeField] private SelectionUIController _uiManager;
 
         [SerializeField] private string _gameSceneName = "GameScene";
         [SerializeField] private InputActionReference _navigateAction;
@@ -51,6 +38,8 @@ namespace Overboard.Skateboard
 
         public static SkateboardSO SelectedSkateboard { get; private set; }
 
+        public event Action OnDisplayChanged;
+
         private void Awake()
         {
             _gamePrefManager.Load();
@@ -58,26 +47,6 @@ namespace Overboard.Skateboard
 
         private void OnEnable()
         {
-            if (_prevButton != null)
-            {
-                _prevButton.onClick.AddListener(PrevSkateboard);
-            }
-
-            if (_nextButton != null)
-            {
-                _nextButton.onClick.AddListener(NextSkateboard);
-            }
-
-            if (_startButton != null)
-            {
-                _startButton.onClick.AddListener(StartGame);
-            }
-
-            if (_backButton != null)
-            {
-                _backButton.onClick.AddListener(BackToCharacterSelection);
-            }
-
             if (_navigateAction != null)
             {
                 _navigateAction.action.Enable();
@@ -98,26 +67,6 @@ namespace Overboard.Skateboard
 
         private void OnDisable()
         {
-            if (_prevButton != null)
-            {
-                _prevButton.onClick.RemoveListener(PrevSkateboard);
-            }
-
-            if (_nextButton != null)
-            {
-                _nextButton.onClick.RemoveListener(NextSkateboard);
-            }
-
-            if (_startButton != null)
-            {
-                _startButton.onClick.RemoveListener(StartGame);
-            }
-
-            if (_backButton != null)
-            {
-                _backButton.onClick.RemoveListener(BackToCharacterSelection);
-            }
-
             if (_navigateAction != null)
             {
                 _navigateAction.action.performed -= OnNavigatePerformed;
@@ -237,10 +186,6 @@ namespace Overboard.Skateboard
             var currentSkateboard = _skateboards[_currentIndex];
             SelectedSkateboard = currentSkateboard;
 
-            _nameText.text = currentSkateboard.Name;
-            _speedSlider.value = Mathf.Clamp01((currentSkateboard.Speed - 10f) / 8f);
-            _handlingSlider.value = Mathf.Clamp01((currentSkateboard.Handling - 10f) / 15f);
-
             if (_lightingTrussDrivers != null)
             {
                 foreach (var lightingTrussDriver in _lightingTrussDrivers)
@@ -254,16 +199,7 @@ namespace Overboard.Skateboard
             }
 
             InitializePreview();
-            UpdateCharacterNameDisplay();
-        }
-
-        private void UpdateCharacterNameDisplay()
-        {
-            if (_characterNameText != null)
-            {
-                var selectedCharacter = CharacterSelectionManager.SelectedCharacter;
-                _characterNameText.text = selectedCharacter != null ? selectedCharacter.Name : "No Character";
-            }
+            OnDisplayChanged?.Invoke();
         }
 
         public void BackToCharacterSelection()
@@ -276,7 +212,7 @@ namespace Overboard.Skateboard
             }
             else
             {
-                Debug.LogError($"{nameof(ShowroomSelectionUIManager)} is not assigned on {nameof(SkateboardSelectionManager)}.", this);
+                Debug.LogError($"{nameof(SelectionUIController)} is not assigned on {nameof(SkateboardSelectionManager)}.", this);
             }
         }
 

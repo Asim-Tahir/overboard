@@ -1,0 +1,43 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="../Common/Variables.uss" />
+  <ui:Style src="../MainMenu/MainMenu.uss" />
+  <ui:Style src="Selection.uss" />
+  <ui:VisualElement name="root" class="selection-root">
+    <ui:VisualElement name="characterPanel" class="selection-panel">
+      <ui:Label name="characterNameLabel" text="Character Name" class="selection-title" />
+      <ui:VisualElement class="stat-row">
+        <ui:Label text="SPEED" class="stat-label" />
+        <ui:ProgressBar name="characterSpeedBar" class="stat-bar" />
+      </ui:VisualElement>
+      <ui:VisualElement class="stat-row">
+        <ui:Label text="HANDLING" class="stat-label" />
+        <ui:ProgressBar name="characterHandlingBar" class="stat-bar" />
+      </ui:VisualElement>
+      <ui:VisualElement class="selection-buttons">
+        <ui:Button name="characterPrevButton" text="ÖNCEKİ" class="menu-button" />
+        <ui:Button name="characterConfirmButton" text="SEÇ" class="menu-button primary" />
+        <ui:Button name="characterNextButton" text="SONRAKİ" class="menu-button" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="skateboardPanel" class="selection-panel hidden">
+      <ui:Label name="skateboardNameLabel" text="Skateboard Name" class="selection-title" />
+      <ui:VisualElement class="selection-subtitle-row">
+        <ui:Label name="skateboardCharacterLabel" text="Character Name" class="selection-subtitle" />
+        <ui:Button name="skateboardBackButton" text="GERİ DÖN" class="menu-button back-button" />
+      </ui:VisualElement>
+      <ui:VisualElement class="stat-row">
+        <ui:Label text="SPEED" class="stat-label" />
+        <ui:ProgressBar name="skateboardSpeedBar" class="stat-bar" />
+      </ui:VisualElement>
+      <ui:VisualElement class="stat-row">
+        <ui:Label text="HANDLING" class="stat-label" />
+        <ui:ProgressBar name="skateboardHandlingBar" class="stat-bar" />
+      </ui:VisualElement>
+      <ui:VisualElement class="selection-buttons">
+        <ui:Button name="skateboardPrevButton" text="ÖNCEKİ" class="menu-button" />
+        <ui:Button name="skateboardStartButton" text="BAŞLAT" class="menu-button primary" />
+        <ui:Button name="skateboardNextButton" text="SONRAKİ" class="menu-button" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>
