@@ -2,11 +2,13 @@
   <img width="384" height="128" alt="Overboard Logo" src="https://github.com/user-attachments/assets/7efb8637-e350-4ecb-9227-e87f86e9fa8d" />
 </p>
 
-Overboard is a simple 3D skateboarding game where you pick a skateboard, ride around, and explore skate parks.
+Overboard is a simple 3D skateboarding game where you pick a rider and skateboard, ride around, and explore skate parks.
 
 ## Features
 
-- Skateboard selection scene with a rotating 3D preview, name, and speed/handling stats
+- UI Toolkit interface for every screen: main menu, character/skateboard selection, and the race countdown HUD
+- Character and skateboard selection with rotating 3D previews, names, and speed/handling stat bars
+- Custom arrow and pointer cursors shared across all UI
 - Physics-based skateboarding: push, brake, lean with truck steering, ollie, and respawn
 - Third-person skater driven by Animator (idle, push, jump) and attached to the deck
 - Cinemachine orbital follow camera with mouse look
@@ -32,7 +34,7 @@ The Unity project is configured for 3D URP and uses the Unity Input System, Cine
 
 2. Open the repository folder in Unity Hub.
 3. Select **Unity 6000.6.12f1**.
-4. Open `Assets/Scenes/SelectionScene.unity` (the starting scene), or `Assets/Scenes/GameScene.unity` to play directly — the game scene falls back to a default skateboard when none was selected.
+4. Open `Assets/Scenes/MainMenuScene.unity` (the starting scene) and press **Play** — or `Assets/Scenes/SelectionScene.unity` to pick a rider and board first, or `Assets/Scenes/GameScene.unity` to play directly (the game scene falls back to a default skateboard when none was selected).
 5. Press **Play** in the Unity Editor.
 
 ## Controls
@@ -67,19 +69,37 @@ Assets/
 ├── Materials/             Material assets
 ├── Meshes/                Player, skateboard, and realistic skateboard meshes
 ├── Prefabs/               Player and skateboard (preview and playable) prefabs
-├── Scenes/                Selection and game scenes
+├── Scenes/                Main menu, selection and game scenes
 ├── Scripts/               C# gameplay scripts (player, skateboard selection and control)
+├── UI/                    UI Toolkit controllers, UXML/USS, shared variables and cursors
 ├── Settings/              URP assets, renderers, and volume profiles
 ├── TextMesh Pro/          TextMesh Pro resources
 └── Textures/              Texture images
 ```
 
+## UI
+
+All UI is UI Toolkit (UXML + USS) rendered through a `PanelRenderer`:
+
+```text
+Assets/UI/
+├── Common/                Shared Variables.uss design tokens and cursor textures
+├── MainMenu/              MainMenu.uxml/.uss, MainMenuUIController, PanelSettings
+├── Selection/             Selection.uxml/.uss, SelectionUIController
+└── Countdown/             Countdown.uxml/.uss, CountdownUIController
+```
+
+- Each screen's UI logic lives in its controller under `Assets/UI/`; gameplay scripts only handle state, input and previews.
+- `Assets/UI/Common/Variables.uss` holds every color, spacing, font size and cursor used by the UI.
+- `Assets/UI/MainMenu/MainMenuPanelSettings.asset` is the shared PanelSettings for all screens.
+
 ## Scenes
 
 The build scenes are configured in `ProjectSettings/EditorBuildSettings.asset`:
 
-1. `Assets/Scenes/SelectionScene.unity` — choose a skateboard, then start the game
-2. `Assets/Scenes/GameScene.unity` — gameplay
+1. `Assets/Scenes/MainMenuScene.unity` — main menu: Play to selection, How to Play, Quit
+2. `Assets/Scenes/SelectionScene.unity` — choose a rider, then a skateboard, then start the game
+3. `Assets/Scenes/GameScene.unity` — race gameplay with the countdown HUD
 
 ## Credit
 
