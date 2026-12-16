@@ -40,6 +40,7 @@ namespace Overboard.UI.MainMenu
             }
 
             Unwire();
+            _lastUIVersion = -1;
         }
 
         private void OnUIReload(PanelRenderer panelRenderer, VisualElement root, int version)
@@ -50,6 +51,7 @@ namespace Overboard.UI.MainMenu
             }
 
             _lastUIVersion = version;
+
             Unwire();
             Wire(root);
 
