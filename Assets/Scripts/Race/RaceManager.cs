@@ -363,7 +363,11 @@ namespace Overboard.Race
       OnRaceCountdownEnd?.Invoke();
 
       if (_startlightManager != null)
+      {
+        PlayRaceStartBeepSFX();
+
         _startlightManager.StartSequence();
+      }
     }
     #endregion
 
