@@ -8626,6 +8626,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RaceCountdownManager
   CountdownCount: 4
+  _startDelay: 1
   _secondsPerCount: 1
 --- !u!4 &1524960087
 Transform:

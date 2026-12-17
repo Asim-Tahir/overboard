@@ -10,6 +10,9 @@ namespace Overboard.Race
   {
     public int CountdownCount = 4;
 
+    [SerializeField, Tooltip("Seconds to wait before the countdown appears.")]
+    private float _startDelay = 1f;
+
     [SerializeField] private float _secondsPerCount = 1f;
 
     private bool _countdownStarted = false;
@@ -26,6 +29,7 @@ namespace Overboard.Race
 
     private void OnValidate()
     {
+      _startDelay = Mathf.Max(0f, _startDelay);
       _secondsPerCount = Mathf.Max(0.01f, _secondsPerCount);
     }
 
@@ -63,6 +67,11 @@ namespace Overboard.Race
     private IEnumerator CountdownRoutine()
     {
       _countdownStarted = true;
+
+      if (_startDelay > 0f)
+      {
+        yield return new WaitForSecondsRealtime(_startDelay);
+      }
 
       OnRaceCountdownStart?.Invoke();
 
