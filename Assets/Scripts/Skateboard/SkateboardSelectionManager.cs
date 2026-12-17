@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 
+using Overboard.SceneManagement;
 using Overboard.Showroom.Spotlight;
 using Overboard.UI.Selection;
 
@@ -230,8 +230,7 @@ namespace Overboard.Skateboard
         public void StartGame()
         {
             _gamePrefManager.SetSelectedSkateboardIndex(_currentIndex);
-
-            SceneManager.LoadScene(_gameSceneName);
+            SceneLoader.LoadScene(_nextSceneName);
         }
     }
 }
