@@ -10,6 +10,9 @@ namespace Overboard.Rival
   [RequireComponent(typeof(RivalCharacterController))]
   public class RivalBrain : MonoBehaviour
   {
+    /// <summary>Starting grid slot (0 = pole), used to seed the initial ranking.</summary>
+    public int GridIndex = -1;
+
     [Header("Route")]
     [SerializeField] private RaceRouteManager _routeManager;
     [SerializeField] private float _basePace = 9f;
