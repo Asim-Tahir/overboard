@@ -32,6 +32,7 @@
   --color-accent: #ffb340;
   --color-accent-pale: #ffc977;
   --color-accent-pressed: #b45309;
+  --color-accent-soft: rgba(255, 179, 64, 0.16);
   --color-text: #f5f2ea;
   --color-text-dim: #b9bdc7;
   --color-on-accent: #17191d;
