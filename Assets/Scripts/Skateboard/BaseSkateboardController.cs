@@ -39,7 +39,6 @@ namespace Overboard.Skateboard
         [SerializeField] protected float _pushDelta = 5f;
         /// <summary>Top speed, in m/s (about 50 km/h).</summary>
         [SerializeField] protected float _maxSpeed = 14f;
-        protected bool _pushPending;
         protected float _pendingPushDirection;
 
         [Header("Lean")]
@@ -169,22 +168,20 @@ namespace Overboard.Skateboard
 
         public void OnPushFootLeaveGround()
         {
-            if (_deckRigidBody == null || !_isGrounded || _pendingPushDirection <= 0f || (!_pushPending && _pumpInput <= 0f))
+            if (_deckRigidBody == null || !_isGrounded || _pendingPushDirection <= 0f || (_pumpInput <= 0f))
                 return;
 
-            _pushPending = false;
             ApplyPushForce(_pendingPushDirection);
         }
 
         public void DoPump()
         {
-            if (!_pushPending || _deckRigidBody == null || !_isGrounded)
+            if (_deckRigidBody == null || !_isGrounded)
                 return;
 
             if (_pendingPushDirection > 0f)
                 return;
 
-            _pushPending = false;
             ApplyPushForce(_pendingPushDirection);
         }
 

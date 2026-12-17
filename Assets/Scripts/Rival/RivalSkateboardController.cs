@@ -53,7 +53,6 @@ namespace Overboard.Rival
 
       if (Mathf.Abs(value) > 0f)
       {
-        _pushPending = true;
         _pendingPushDirection = Mathf.Sign(value);
 
         if (_pendingPushDirection > 0f)
