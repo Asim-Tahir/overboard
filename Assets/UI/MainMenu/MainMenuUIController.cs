@@ -35,7 +35,171 @@ namespace Overboard.UI.MainMenu
         private Label _footerLabel;
         private int _lastUIVersion = -1;
 
+        private Button _creditsButton;
+        private Button _closeCreditsButton;
+        private VisualElement _creditsPanel;
+        private VisualElement _creditsDialog;
+        private ScrollView _creditsScroll;
+
         private readonly SettingsPrefManager _settingsPrefManager = SettingsPrefManager.GetInstance();
+
+        private readonly struct CreditEntry
+        {
+            public CreditEntry(string title, string author, string assetUrl = null, string authorUrl = null)
+            {
+                Title = title;
+                Author = author;
+                AssetUrl = assetUrl;
+                AuthorUrl = authorUrl;
+            }
+
+            public string Title { get; }
+            public string Author { get; }
+            public string AssetUrl { get; }
+            public string AuthorUrl { get; }
+        }
+
+        // Mirrors the Credit section of README.md.
+        private static readonly CreditEntry[] CreditEntries =
+        {
+            new(
+                title: "Lostar Font",
+                author: "Riyadh Rahman",
+                assetUrl: "https://www.dafont.com/lostar.font",
+                authorUrl: "https://www.dafont.com/riyadh-rahman.d7688"
+            ),
+            new(
+                title: "Realistic Skateboard",
+                author: "MatiDe",
+                assetUrl: "https://www.cgtrader.com/free-3d-models/sports/equipment/realistic-skateboard-high-poly-3d-model-with-4k-textures",
+                authorUrl: "https://www.cgtrader.com/designers/matide"
+            ),
+            new(
+                title: "Bryce Character Mesh",
+                author: "Mixamo",
+                assetUrl: "https://www.mixamo.com/#/?page=1&query=Bryce&type=Character",
+                authorUrl: "https://www.mixamo.com"
+            ),
+            new(
+                title: "Remy Character Mesh",
+                author: "Mixamo",
+                assetUrl: "https://www.mixamo.com/#/?page=1&query=Remy&type=Character",
+                authorUrl: "https://www.mixamo.com"
+            ),
+            new(
+                title: "Megan Character Mesh",
+                author: "Mixamo",
+                assetUrl: "https://www.mixamo.com/#/?page=1&query=Megan&type=Character",
+                authorUrl: "https://www.mixamo.com"
+            ),
+            new(
+                title: "James Character Mesh",
+                author: "Mixamo",
+                assetUrl: "https://www.mixamo.com/#/?page=1&query=James&type=Character",
+                authorUrl: "https://www.mixamo.com"
+            ),
+            new(
+                title: "Adam Character Mesh",
+                author: "Mixamo",
+                assetUrl: "https://www.mixamo.com/#/?page=1&query=Adam&type=Character",
+                authorUrl: "https://www.mixamo.com"
+            ),
+            new(
+                title: "Sophie Character Mesh",
+                author: "Mixamo",
+                assetUrl: "https://www.mixamo.com/#/?page=1&query=Sophie&type=Character",
+                authorUrl: "https://www.mixamo.com"
+            ),
+            new(
+                title: "Jody Character Mesh",
+                author: "Mixamo",
+                assetUrl: "https://www.mixamo.com/#/?page=1&query=Jody&type=Character",
+                authorUrl: "https://www.mixamo.com"
+            ),
+            new(
+                title: "Skateboarding Kick Push Animation",
+                author: "Mixamo",
+                assetUrl: "https://www.mixamo.com/#/?page=1&query=Skateboarding+Kick+Push&type=Motion%2CMotionPack",
+                authorUrl: "https://www.mixamo.com"
+            ),
+            new(
+                title: "Skateboarding Idle Animation",
+                author: "Mixamo",
+                assetUrl: "https://www.mixamo.com/#/?page=1&query=Skateboarding+Idle&type=Motion%2CMotionPack",
+                authorUrl: "https://www.mixamo.com"
+            ),
+            new(
+                title: "Jumping Animation",
+                author: "Mixamo",
+                assetUrl: "https://www.mixamo.com/#/?page=1&query=%22Jumping+from+Action+Idle%22&type=Motion%2CMotionPack",
+                authorUrl: "https://www.mixamo.com"
+            ),
+            new(
+                title: "Spotlight and Structure",
+                author: "SpaceZeta",
+                assetUrl: "https://assetstore.unity.com/packages/3d/props/interior/spotlight-and-structure-141453",
+                authorUrl: "https://assetstore.unity.com/publishers/41600"
+            ),
+            new(
+                title: "Aston Martin Showroom Car",
+                author: "tasnimfth72",
+                assetUrl: "https://www.cgtrader.com/free-3d-models/car/luxury-car/aston-martin-car-in-a-show-room",
+                authorUrl: "https://www.cgtrader.com/designers/tasnimfth72"
+            ),
+            new(
+                title: "Naughty Attributes",
+                author: "dbrizov",
+                assetUrl: "https://github.com/dbrizov/NaughtyAttributes",
+                authorUrl: "https://github.com/dbrizov"
+            ),
+            new(
+                title: "LT Glockenspiel Font",
+                author: "Daniel Lyons",
+                assetUrl: "https://www.dafont.com/lt-glockenspiel.font",
+                authorUrl: "https://www.dafont.com/profile.php?user=785516"
+            ),
+            new(
+                title: "Cartoon Race Track - Oval",
+                author: "RCC Design",
+                assetUrl: "https://assetstore.unity.com/packages/3d/environments/roadways/cartoon-race-track-oval-175061",
+                authorUrl: "https://assetstore.unity.com/publishers/22495"
+            ),
+            new(
+                title: "Mouse Cursor",
+                author: "Lordalpha1",
+                assetUrl: "https://commons.wikimedia.org/wiki/File:Mouse-cursor-hand-pointer.svg",
+                authorUrl: "https://commons.wikimedia.org/wiki/User:Lordalpha1"
+            ),
+            new(
+                    title: "Controller & Keyboard Prompts",
+                author: "Nicolae (XELU) Berbece & Paul Paun",
+                assetUrl: "https://thoseawesomeguys.com/prompts/"
+            ),
+            new(
+                title: "Chosen One Music",
+                author: "OctoSound",
+                assetUrl: "https://pixabay.com/music/funk-chosen-one-178816/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=178816",
+                authorUrl: "https://pixabay.com/users/octosound-39205072/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=178816"
+            ),
+            new(
+                title: "Extreme Racing Music",
+                author: "StudioKolomna",
+                assetUrl: "https://pixabay.com/music/rock-extreme-racing-636589/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=636589",
+                authorUrl: "https://pixabay.com/users/studiokolomna-2073170/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=636589"
+            ),
+            new(
+                title: "Race Start Beeps SFX",
+                author: "transcendedlifting",
+                assetUrl: "https://pixabay.com/sound-effects/film-special-effects-race-start-beeps-125125/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=125125",
+                authorUrl: "https://pixabay.com/users/transcendedlifting-30596364/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=125125"
+            ),
+            new(
+                title: "321 GO SFX",
+                author: "Neo Theone",
+                assetUrl: "https://pixabay.com/sound-effects/people-321-go-sfx-mrstokes302-588516/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=588516",
+                authorUrl: "https://pixabay.com/users/mrstokes302-48032194/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=588516"
+            )
+        };
 
         private void Awake()
         {
@@ -103,6 +267,12 @@ namespace Overboard.UI.MainMenu
             _musicMuteButton = root.Q<Button>("musicMuteButton");
             _sfxMuteButton = root.Q<Button>("sfxMuteButton");
 
+            _creditsButton = root.Q<Button>("creditsButton");
+            _closeCreditsButton = root.Q<Button>("closeCreditsButton");
+            _creditsPanel = root.Q<VisualElement>("creditsPanel");
+            _creditsDialog = root.Q<VisualElement>("creditsDialog");
+            _creditsScroll = root.Q<ScrollView>("creditsScroll");
+
             if (_playButton != null)
             {
                 _playButton.clicked += Play;
@@ -132,6 +302,18 @@ namespace Overboard.UI.MainMenu
             {
                 _closeSettingsButton.clicked += HideSettings;
             }
+
+            if (_creditsButton != null)
+            {
+                _creditsButton.clicked += ShowCredits;
+            }
+
+            if (_closeCreditsButton != null)
+            {
+                _closeCreditsButton.clicked += HideCredits;
+            }
+
+            BuildCredits();
 
             if (_musicSlider != null)
             {
@@ -197,6 +379,16 @@ namespace Overboard.UI.MainMenu
                 _closeSettingsButton.clicked -= HideSettings;
             }
 
+            if (_creditsButton != null)
+            {
+                _creditsButton.clicked -= ShowCredits;
+            }
+
+            if (_closeCreditsButton != null)
+            {
+                _closeCreditsButton.clicked -= HideCredits;
+            }
+
             if (_musicSlider != null)
             {
                 _musicSlider.UnregisterValueChangedCallback(OnMusicVolumeChanged);
@@ -240,6 +432,11 @@ namespace Overboard.UI.MainMenu
             _musicMuteButton = null;
             _sfxMuteButton = null;
             _footerLabel = null;
+            _creditsButton = null;
+            _closeCreditsButton = null;
+            _creditsPanel = null;
+            _creditsDialog = null;
+            _creditsScroll = null;
         }
 
         private void OnKeyDown(KeyDownEvent evt)
@@ -252,6 +449,10 @@ namespace Overboard.UI.MainMenu
             if (IsSettingsVisible())
             {
                 HideSettings();
+            }
+            else if (IsCreditsVisible())
+            {
+                HideCredits();
             }
             else if (IsHowToPlayVisible())
             {
@@ -291,6 +492,80 @@ namespace Overboard.UI.MainMenu
             var overlay = _howToPlayPanel;
             UIShowAnimation.HideWithPop(_howToPlayDialog, () => overlay.AddToClassList("hidden"));
             _howToPlayButton?.Focus();
+        }
+
+        private bool IsCreditsVisible()
+        {
+            return _creditsPanel != null && !_creditsPanel.ClassListContains("hidden");
+        }
+
+        public void ShowCredits()
+        {
+            if (_creditsPanel == null)
+            {
+                return;
+            }
+
+            _creditsPanel.RemoveFromClassList("hidden");
+            UIShowAnimation.ShowWithPop(_creditsDialog);
+            _closeCreditsButton?.Focus();
+        }
+
+        public void HideCredits()
+        {
+            if (_creditsPanel == null)
+            {
+                return;
+            }
+
+            var overlay = _creditsPanel;
+            UIShowAnimation.HideWithPop(_creditsDialog, () => overlay.AddToClassList("hidden"));
+            _creditsButton?.Focus();
+        }
+
+        private void BuildCredits()
+        {
+            if (_creditsScroll == null)
+            {
+                return;
+            }
+
+            _creditsScroll.Clear();
+
+            foreach (var entry in CreditEntries)
+            {
+                var row = new VisualElement();
+                row.AddToClassList("credit-row");
+
+                var title = new Label(entry.Title);
+                title.AddToClassList("credit-title");
+                MakeLink(title, entry.AssetUrl);
+
+                var author = new Label(entry.Author);
+                author.AddToClassList("credit-author");
+                MakeLink(author, entry.AuthorUrl);
+
+                var by = new Label("by");
+                by.AddToClassList("credit-by");
+
+                row.Add(title);
+                row.Add(by);
+                row.Add(author);
+                _creditsScroll.Add(row);
+            }
+        }
+
+        /// <summary>Only labels with a URL become clickable links.</summary>
+        private static void MakeLink(Label label, string url)
+        {
+            if (string.IsNullOrEmpty(url))
+            {
+                return;
+            }
+
+            label.AddToClassList("credit-link");
+            label.tooltip = url;
+            label.RegisterCallback<ClickEvent>(_ => Application.OpenURL(url));
         }
 
         private bool IsSettingsVisible()

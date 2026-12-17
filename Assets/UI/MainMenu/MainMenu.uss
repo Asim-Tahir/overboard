@@ -237,3 +237,80 @@
   background-image: url("project://database/Assets/UI/Common/Icons/speaker-muted.svg");
   -unity-background-image-tint-color: var(--color-text-dim);
 }
+
+.credits-dialog {
+  max-height: 85%;
+}
+
+.credits-scroll {
+  flex-grow: 1;
+  flex-shrink: 1;
+  margin-bottom: var(--spacing-8);
+}
+
+.credits-scroll .unity-scroller--vertical {
+  width: var(--spacing-8);
+  margin-left: var(--spacing-4);
+  background-color: transparent;
+}
+
+.credits-scroll .unity-scroller__low-button,
+.credits-scroll .unity-scroller__high-button {
+  display: none;
+}
+
+.credits-scroll .unity-base-slider__tracker {
+  background-color: var(--color-track);
+  border-radius: var(--spacing-2);
+}
+
+.credits-scroll .unity-base-slider__dragger {
+  background-color: var(--color-accent-pale);
+  border-width: 0;
+  border-radius: var(--spacing-2);
+}
+
+.credits-scroll .unity-base-slider__dragger:hover {
+  background-color: var(--color-accent);
+}
+
+.credits-scroll .unity-base-slider__dragger-border {
+  display: none;
+}
+
+.credit-row {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: var(--spacing-2) 0;
+  border-bottom-width: var(--spacing-1);
+  border-bottom-color: var(--color-panel-border);
+}
+
+.credit-title {
+  font-size: var(--text-2xl);
+  color: var(--color-text);
+  white-space: normal;
+}
+
+.credit-by {
+  font-size: var(--text-2xl);
+  color: var(--color-text-dim);
+  margin: 0 var(--spacing-4);
+}
+
+.credit-author {
+  font-size: var(--text-2xl);
+  color: var(--color-text-dim);
+  max-width: 100%;
+  white-space: normal;
+}
+
+.credit-link {
+  color: var(--color-accent-pale);
+  cursor: var(--cursor-pointer) 12 2;
+}
+
+.credit-link:hover {
+  color: var(--color-accent);
+}

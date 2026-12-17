@@ -12,6 +12,7 @@
         <ui:Button name="playButton" text="PLAY" class="menu-button primary" />
         <ui:Button name="howToPlayButton" text="HOW TO PLAY" class="menu-button" />
         <ui:Button name="settingsButton" text="SETTINGS" class="menu-button" />
+        <ui:Button name="creditsButton" text="CREDITS" class="menu-button" />
         <ui:Button name="quitButton" text="QUIT" class="menu-button" />
       </ui:VisualElement>
       <ui:Label name="footerLabel" text="OVERBOARD" class="footer-label" />
@@ -68,6 +69,13 @@
           <ui:Label name="sfxValueLabel" text="75%" class="settings-value" />
         </ui:VisualElement>
         <ui:Button name="closeSettingsButton" text="BACK" class="menu-button dialog-button" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="creditsPanel" class="overlay hidden">
+      <ui:VisualElement name="creditsDialog" class="dialog credits-dialog">
+        <ui:Label name="creditsTitle" text="CREDITS" class="dialog-title" />
+        <ui:ScrollView name="creditsScroll" class="credits-scroll" />
+        <ui:Button name="closeCreditsButton" text="BACK" class="menu-button dialog-button" />
       </ui:VisualElement>
     </ui:VisualElement>
   </ui:VisualElement>
