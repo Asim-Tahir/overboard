@@ -38,6 +38,7 @@ namespace Overboard.Rival
 
         private readonly List<RivalBrain> _spawnedRivals = new();
         private readonly List<Transform> _claimedSpawnpoints = new();
+        private readonly List<CharacterSO> _claimedCharacters = new();
 
         private void Awake()
         {
@@ -101,15 +102,9 @@ namespace Overboard.Rival
             var rival = PickRandomRival();
             var rivalIndex = _spawnedRivals.Count;
 
-            if (
-                rival == null ||
-                rival.Character == null ||
-                rival.Character.PlayablePrefab == null ||
-                rival.Skateboard == null ||
-                rival.Skateboard.PlayablePrefab == null
-            )
+            if (rival == null)
             {
-                Debug.LogError($"[{nameof(RivalSpawner)}] rival pair pool is empty or has no usable pair; assign RivalSOs pairing a character and a skateboard, both with playable prefabs.", this);
+                Debug.LogError($"[{nameof(RivalSpawner)}] no RivalSO left pairing a leftover character (the player's character is excluded) with a playable skateboard; add more RivalSOs or character assets.", this);
                 return null;
             }
 
@@ -123,6 +118,8 @@ namespace Overboard.Rival
                 Debug.LogError($"[{nameof(RivalSpawner)}] no free spawnpoint left in the pool for a rival; add more spawnpoints or reduce Rival Count.", this);
                 return null;
             }
+
+            _claimedCharacters.Add(character);
 
             var root = Instantiate(character.PlayablePrefab, startpoint.position, startpoint.rotation);
             root.name = $"Rival {rivalIndex + 1}";
@@ -173,9 +170,22 @@ namespace Overboard.Rival
 
         private RivalSO PickRandomRival()
         {
-            var pool = _rivalsPool.FindAll(r => r != null && r.Character != null && r.Character.PlayablePrefab != null
-                && r.Skateboard != null && r.Skateboard.PlayablePrefab != null);
-            return pool.Count > 0 ? pool[Random.Range(0, pool.Count)] : null;
+            var rivalPool = _rivalsPool.FindAll(IsRivalSelectable);
+            return rivalPool.Count > 0 ? rivalPool[Random.Range(0, rivalPool.Count)] : null;
+        }
+
+        private bool IsRivalSelectable(RivalSO rival)
+        {
+            if (rival == null || rival.Character == null || rival.Character.PlayablePrefab == null)
+                return false;
+
+            if (rival.Character == CharacterSelectionManager.SelectedCharacter)
+                return false;
+
+            if (_claimedCharacters.Contains(rival.Character))
+                return false;
+
+            return rival.Skateboard != null && rival.Skateboard.PlayablePrefab != null;
         }
 
         private RivalSkateboardController SpawnRivalSkateboard(SkateboardSO skateboard, GameObject rivalRoot)
