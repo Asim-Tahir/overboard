@@ -14,4 +14,8 @@
       </ui:VisualElement>
     </ui:VisualElement>
   </ui:VisualElement>
+  <ui:VisualElement name="rankingPanel" class="ranking-panel" picking-mode="Ignore">
+    <ui:Label text="RANKINGS" class="ranking-title" />
+    <ui:VisualElement name="rankingRows" class="ranking-rows" />
+  </ui:VisualElement>
 </ui:UXML>

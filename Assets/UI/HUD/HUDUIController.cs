@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -9,9 +10,38 @@ namespace Overboard.UI.HUD
     [RequireComponent(typeof(PanelRenderer))]
     public class HUDUIController : MonoBehaviour
     {
-        private const string PipClass = "lap-pip";
-        private const string PipCurrentClass = "lap-pip-current";
-        private const string PipCompletedClass = "lap-pip-completed";
+        private const string PIP_CLASS = "lap-pip";
+        private const string PIP_CURRENT_CLASS = "lap-pip-current";
+        private const string PIP_COMPLETED_CLASS = "lap-pip-completed";
+
+        private const string RANKING_ROW_CLASS = "ranking-row";
+        private const string RANKING_ROW_PLAYER_CLASS = "ranking-row-player";
+        private const string RANKING_ROW_HEADER_CLASS = "ranking-row-header";
+        private const string RANKING_RANK_CLASS = "ranking-rank";
+        private const string RANKING_NAME_CLASS = "ranking-name";
+        private const string RANKING_LAP_CLASS = "ranking-lap";
+        private const string RANKING_TRACK_CLASS = "ranking-track";
+        private const string RANKING_FILL_CLASS = "ranking-fill";
+        private const string RANKING_ROW_RANK_CHANGED_CLASS = "ranking-row-rank-changed";
+        private const string RANKING_ROW_REORDERING_CLASS = "ranking-row-reordering";
+        private const long RANK_FLASH_DURATION_MS = 450;
+        private const long REORDER_DURATION_MS = 400;
+
+        private sealed class RankingRow
+        {
+            public string Key;
+            public VisualElement Root;
+            public Label Rank;
+            public Label Name;
+            public Label Lap;
+            public VisualElement Fill;
+            public int LastRank;
+            public int DisplayedLaps;
+            public bool DisplayedFinished;
+            public int DisplayedProgress;
+            public float PreviousY;
+            public IVisualElementScheduledItem FlashSchedule;
+        }
 
         private PanelRenderer _panelRenderer;
         private Label _lapLabel;
@@ -23,6 +53,10 @@ namespace Overboard.UI.HUD
         private int _displayedTotal;
         private int _displayedSpeed;
         private bool _displayedFinished;
+
+        private VisualElement _rankingRows;
+        private readonly List<RankingRow> _rankingRowElements = new();
+        private readonly Dictionary<string, RankingRow> _rankingRowsByKey = new();
 
         private void Awake()
         {
@@ -49,6 +83,9 @@ namespace Overboard.UI.HUD
             _progressFill = null;
             _speedLabel = null;
             _playerSkateboard = null;
+            _rankingRows = null;
+            _rankingRowElements.Clear();
+            _rankingRowsByKey.Clear();
             _displayedLap = 0;
             _displayedTotal = 0;
             _displayedSpeed = 0;
@@ -61,6 +98,9 @@ namespace Overboard.UI.HUD
             _lapPips = root.Q<VisualElement>("lapPips");
             _progressFill = root.Q<VisualElement>("lapProgressFill");
             _speedLabel = root.Q<Label>("speedLabel");
+            _rankingRows = root.Q<VisualElement>("rankingRows");
+            _rankingRowElements.Clear();
+            _rankingRowsByKey.Clear();
             _displayedLap = 0;
             _displayedTotal = 0;
             _displayedSpeed = 0;
@@ -108,6 +148,7 @@ namespace Overboard.UI.HUD
             }
 
             RefreshSpeed();
+            RefreshRanking(raceManager);
         }
 
         private void RefreshSpeed()
@@ -133,6 +174,219 @@ namespace Overboard.UI.HUD
             _speedLabel.text = $"{speedKmh} km/h";
         }
 
+        /// <summary>
+        /// Keeps one row per racer (keyed by name), reorders the existing rows to match the
+        /// rankings, and flashes a row whenever its rank changes.
+        /// </summary>
+        private void RefreshRanking(RaceManager raceManager)
+        {
+            if (_rankingRows == null)
+            {
+                return;
+            }
+
+            var rankings = raceManager.Rankings;
+            int totalLaps = Mathf.Max(1, raceManager.LapsToFinish);
+
+            // Remember where every row currently sits so a moved row can animate from there.
+            foreach (var row in _rankingRowElements)
+            {
+                row.PreviousY = row.Root.parent == _rankingRows ? row.Root.layout.y : float.NaN;
+            }
+
+            for (int i = _rankingRowElements.Count - 1; i >= 0; i--)
+            {
+                var row = _rankingRowElements[i];
+
+                if (IndexOfRacer(rankings, row.Key) >= 0)
+                {
+                    continue;
+                }
+
+                row.FlashSchedule?.Pause();
+                row.Root.RemoveFromHierarchy();
+                _rankingRowsByKey.Remove(row.Key);
+                _rankingRowElements.RemoveAt(i);
+            }
+
+            for (int i = 0; i < rankings.Count; i++)
+            {
+                var ranking = rankings[i];
+                string key = GetRacerKey(ranking);
+                var row = FindRow(key) ?? CreateRow(ranking, key);
+
+                UpdateRow(row, ranking, i + 1, totalLaps);
+
+                if (_rankingRows.IndexOf(row.Root) != i)
+                {
+                    bool hadPosition = !float.IsNaN(row.PreviousY);
+                    row.Root.RemoveFromHierarchy();
+                    _rankingRows.Insert(i, row.Root);
+
+                    if (hadPosition)
+                    {
+                        SlideIntoRank(row);
+                    }
+                }
+            }
+        }
+
+        private static string GetRacerKey(RaceRanking ranking)
+        {
+            return (ranking.IsPlayer ? "P:" : "R:") + ranking.Name;
+        }
+
+        private static int IndexOfRacer(IReadOnlyList<RaceRanking> rankings, string key)
+        {
+            for (int i = 0; i < rankings.Count; i++)
+            {
+                if (GetRacerKey(rankings[i]) == key)
+                {
+                    return i;
+                }
+            }
+
+            return -1;
+        }
+
+        private RankingRow FindRow(string key)
+        {
+            return key != null && _rankingRowsByKey.TryGetValue(key, out var row) ? row : null;
+        }
+
+        private RankingRow CreateRow(RaceRanking ranking, string key)
+        {
+            var root = new VisualElement();
+            root.AddToClassList(RANKING_ROW_CLASS);
+
+            if (ranking.IsPlayer)
+            {
+                root.AddToClassList(RANKING_ROW_PLAYER_CLASS);
+            }
+
+            var header = new VisualElement();
+            header.AddToClassList(RANKING_ROW_HEADER_CLASS);
+
+            var rank = new Label();
+            rank.AddToClassList(RANKING_RANK_CLASS);
+
+            var name = new Label(ranking.Name);
+            name.AddToClassList(RANKING_NAME_CLASS);
+
+            var lap = new Label();
+            lap.AddToClassList(RANKING_LAP_CLASS);
+
+            if (ranking.IsPlayer)
+            {
+                // The player's own lap count already lives in the top-left HUD panel.
+                lap.style.display = DisplayStyle.None;
+            }
+
+            header.Add(rank);
+            header.Add(name);
+            header.Add(lap);
+
+            var track = new VisualElement();
+            track.AddToClassList(RANKING_TRACK_CLASS);
+
+            var fill = new VisualElement();
+            fill.AddToClassList(RANKING_FILL_CLASS);
+            track.Add(fill);
+
+            root.Add(header);
+            root.Add(track);
+
+            var row = new RankingRow
+            {
+                Key = key,
+                Root = root,
+                Rank = rank,
+                Name = name,
+                Lap = lap,
+                Fill = fill,
+                DisplayedLaps = -1,
+                DisplayedProgress = -1
+            };
+
+            _rankingRowElements.Add(row);
+            _rankingRowsByKey[key] = row;
+            return row;
+        }
+
+        private void UpdateRow(RankingRow row, RaceRanking ranking, int rank, int totalLaps)
+        {
+            row.Rank.text = rank.ToString();
+
+            if (row.DisplayedLaps != ranking.Laps || row.DisplayedFinished != ranking.Finished)
+            {
+                row.DisplayedLaps = ranking.Laps;
+                row.DisplayedFinished = ranking.Finished;
+                row.Lap.text = ranking.Finished ? "FIN" : $"Lap {Mathf.Clamp(ranking.Laps + 1, 1, totalLaps)}/{totalLaps}";
+            }
+
+            float raceProgress = ranking.Finished ? 1f : Mathf.Clamp01(ranking.TotalProgress / totalLaps);
+            int percent = Mathf.RoundToInt(raceProgress * 100f);
+
+            if (percent != row.DisplayedProgress)
+            {
+                row.DisplayedProgress = percent;
+                row.Fill.style.width = Length.Percent(percent);
+            }
+
+            if (row.LastRank != 0 && row.LastRank != rank)
+            {
+                FlashRankChange(row);
+            }
+
+            row.LastRank = rank;
+        }
+
+        private void FlashRankChange(RankingRow row)
+        {
+            row.FlashSchedule?.Pause();
+            row.Root.AddToClassList(RANKING_ROW_RANK_CHANGED_CLASS);
+            row.FlashSchedule = row.Root
+                .schedule
+                .Execute(() => row.Root.RemoveFromClassList(RANKING_ROW_RANK_CHANGED_CLASS))
+                .StartingIn(RANK_FLASH_DURATION_MS);
+        }
+
+        /// <summary>
+        /// FLIP-style slide: pin the row at its previous slot, then let the USS
+        /// transition move it into its new one once the new layout is known.
+        /// </summary>
+        private void SlideIntoRank(RankingRow row)
+        {
+            float previousY = row.PreviousY;
+
+            row.Root.RegisterCallback<GeometryChangedEvent>(OnGeometryChanged);
+
+            void OnGeometryChanged(GeometryChangedEvent evt)
+            {
+                row.Root.UnregisterCallback<GeometryChangedEvent>(OnGeometryChanged);
+
+                float offset = previousY - row.Root.layout.y;
+
+                if (Mathf.Abs(offset) < 0.5f)
+                {
+                    return;
+                }
+
+                row.Root.style.translate = new Translate(0f, offset);
+                row.Root.schedule.Execute(() => ReleaseReorder(row)).ExecuteLater(16);
+            }
+        }
+
+        private void ReleaseReorder(RankingRow row)
+        {
+            row.Root.AddToClassList(RANKING_ROW_REORDERING_CLASS);
+            row.Root.style.translate = new Translate(0f, 0f);
+            row.Root
+                .schedule
+                .Execute(() => row.Root.RemoveFromClassList(RANKING_ROW_REORDERING_CLASS))
+                .StartingIn(REORDER_DURATION_MS);
+        }
+
         private void UpdatePips(int lap, int total, bool finished)
         {
             if (_lapPips == null)
@@ -147,7 +401,7 @@ namespace Overboard.UI.HUD
                 for (int i = 0; i < total; i++)
                 {
                     var pip = new VisualElement();
-                    pip.AddToClassList(PipClass);
+                    pip.AddToClassList(PIP_CLASS);
                     _lapPips.Add(pip);
                 }
             }
@@ -155,8 +409,8 @@ namespace Overboard.UI.HUD
             for (int i = 0; i < _lapPips.childCount; i++)
             {
                 var pip = _lapPips[i];
-                pip.EnableInClassList(PipCompletedClass, finished || i < lap - 1);
-                pip.EnableInClassList(PipCurrentClass, !finished && i == lap - 1);
+                pip.EnableInClassList(PIP_COMPLETED_CLASS, finished || i < lap - 1);
+                pip.EnableInClassList(PIP_CURRENT_CLASS, !finished && i == lap - 1);
             }
         }
     }

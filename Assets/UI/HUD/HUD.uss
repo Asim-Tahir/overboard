@@ -73,3 +73,101 @@
   font-size: var(--text-2xl);
   color: var(--color-accent-pale);
 }
+
+.ranking-panel {
+  position: absolute;
+  top: var(--spacing-12);
+  right: var(--spacing-12);
+  width: 440px;
+  padding: var(--spacing-8) var(--spacing-12) var(--spacing-12);
+  background-color: var(--color-panel-bg);
+  border-width: var(--spacing-1);
+  border-color: var(--color-panel-border);
+  border-radius: var(--spacing-8);
+}
+
+.ranking-title {
+  -unity-font-definition: var(--font-glock);
+  font-size: var(--text-2xl);
+  letter-spacing: var(--spacing-1);
+  color: var(--color-text-dim);
+  margin-bottom: var(--spacing-8);
+}
+
+.ranking-row {
+  margin-bottom: var(--spacing-4);
+  padding: var(--spacing-2) var(--spacing-4);
+  border-radius: var(--spacing-2);
+  transition-property: background-color, scale;
+  transition-duration: 0.35s;
+  transition-timing-function: ease-out;
+}
+
+.ranking-row-player {
+  background-color: var(--color-accent-soft);
+}
+
+.ranking-row-rank-changed {
+  background-color: var(--color-accent-soft);
+  scale: 1.04;
+}
+
+.ranking-row-reordering {
+  transition-property: translate;
+  transition-duration: 0.35s;
+  transition-timing-function: ease-out;
+}
+
+.ranking-row-header {
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: var(--spacing-1);
+}
+
+.ranking-rank {
+  width: var(--spacing-12);
+  -unity-font-definition: var(--font-glock);
+  font-size: var(--text-2xl);
+  color: var(--color-text-dim);
+}
+
+.ranking-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  -unity-font-definition: var(--font-glock);
+  font-size: var(--text-2xl);
+  color: var(--color-text);
+}
+
+.ranking-row-player .ranking-name {
+  color: var(--color-accent-pale);
+}
+
+.ranking-lap {
+  -unity-font-definition: var(--font-glock);
+  font-size: var(--text-2xl);
+  color: var(--color-text-dim);
+}
+
+.ranking-track {
+  height: var(--spacing-2);
+  background-color: var(--color-track);
+  border-radius: var(--spacing-1);
+  overflow: hidden;
+}
+
+.ranking-fill {
+  height: 100%;
+  width: 0;
+  background-color: var(--color-accent-pale);
+  border-radius: var(--spacing-1);
+  transition-property: width;
+  transition-duration: 0.3s;
+  transition-timing-function: ease-out;
+}
+
+.ranking-row-player .ranking-fill {
+  background-color: var(--color-accent);
+}
