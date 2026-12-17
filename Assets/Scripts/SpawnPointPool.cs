@@ -59,4 +59,10 @@ public class SpawnpointPool : MonoBehaviour
   {
     return spawnPoint != null && _claimedSpawnPoints.Contains(spawnPoint);
   }
+
+  /// <summary>Grid slot of a spawnpoint (0 = first/pole), or -1 when it is not in the pool.</summary>
+  public int GetSpawnPointIndex(Transform spawnPoint)
+  {
+    return spawnPoint != null ? _spawnPoints.IndexOf(spawnPoint) : -1;
+  }
 }
