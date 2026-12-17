@@ -15,6 +15,9 @@ namespace Overboard.Race
 
     [SerializeField] private float _secondsPerCount = 1f;
 
+    [SerializeField, Tooltip("How long the GO text stays up after the last count.")]
+    private float _goDuration = 1f;
+
     private bool _countdownStarted = false;
     private Coroutine _countdownCoroutine;
     private CountdownUIController _controller;
@@ -31,6 +34,7 @@ namespace Overboard.Race
     {
       _startDelay = Mathf.Max(0f, _startDelay);
       _secondsPerCount = Mathf.Max(0.01f, _secondsPerCount);
+      _goDuration = Mathf.Max(0f, _goDuration);
     }
 
     private void OnDisable()
@@ -109,6 +113,16 @@ namespace Overboard.Race
 
       if (_controller != null)
       {
+        _controller.SetCountdownText("GO");
+
+        float goElapsed = 0f;
+        while (goElapsed < _goDuration)
+        {
+          goElapsed += Time.unscaledDeltaTime;
+          _controller.SetCountdownProgress(Mathf.Clamp01(goElapsed / Mathf.Max(0.01f, _goDuration)));
+          yield return null;
+        }
+
         _controller.ClearCountdown();
       }
 

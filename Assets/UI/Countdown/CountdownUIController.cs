@@ -58,7 +58,12 @@ namespace Overboard.UI.Countdown
 
         public void SetCountdownValue(int value)
         {
-            _countdownValue = value.ToString();
+            SetCountdownText(value.ToString());
+        }
+
+        public void SetCountdownText(string value)
+        {
+            _countdownValue = value;
             _countdownPop = 1.5f;
 
             if (_label != null)
