@@ -78,6 +78,16 @@ namespace Overboard.Race
     private bool _playerTrackerReady;
     #endregion
 
+    #region Rankings
+    private const string PlayerDisplayName = "YOU";
+    private readonly List<RaceRanking> _rankings = new();
+    private static readonly Comparison<RaceRanking> RankingsComparison = CompareRankings;
+    private static readonly Comparison<RaceRanking> GridComparison = CompareGrid;
+
+    /// <summary>Live race order, best first (index 0 is P1). Rebuilt every frame.</summary>
+    public IReadOnlyList<RaceRanking> Rankings => _rankings;
+    #endregion
+
     private RaceCountdownManager _raceCountdownManager;
 
     #region Events
@@ -144,14 +154,17 @@ namespace Overboard.Race
 
     private void Update()
     {
-      if (_state != RaceState.Racing || _raceRouteManager == null)
-        return;
+      if (_state == RaceState.Racing && _raceRouteManager != null)
+      {
+        UpdatePlayerProgress();
+        UpdateRivalsProgress();
+      }
 
-      UpdatePlayerProgress();
+      RefreshRankings();
+    }
 
-      if (_state != RaceState.Racing)
-        return;
-
+    private void UpdateRivalsProgress()
+    {
       foreach (var rival in _rivals)
       {
         if (rival == null)
@@ -172,6 +185,80 @@ namespace Overboard.Race
           }
         }
       }
+    }
+
+    /// <summary>Rebuilds <see cref="Rankings"/> from the player and every registered rival.</summary>
+    private void RefreshRankings()
+    {
+      _rankings.Clear();
+
+      if (_playerTransform != null)
+        _rankings.Add(new RaceRanking(
+          PlayerDisplayName,
+          true,
+          _playerLaps, _playerProgress,
+          IsRacerFinished(_playerLaps),
+          _playerGridIndex
+        ));
+
+      foreach (var rival in _rivals)
+      {
+        if (rival == null)
+          continue;
+
+        _rankings.Add(new RaceRanking(
+          rival.DisplayName,
+          false,
+          rival.CompletedLaps,
+          rival.Progress,
+          IsRacerFinished(rival.CompletedLaps),
+          rival.GridIndex
+        ));
+      }
+
+      bool racing = _state == RaceState.Racing || _state == RaceState.Finished;
+      _rankings.Sort(racing ? RankingsComparison : GridComparison);
+    }
+
+    /// <summary>Before the race starts the ranking is the starting grid: A is P1, B is P2, ...</summary>
+    private static int CompareGrid(RaceRanking a, RaceRanking b)
+    {
+      bool aHasGrid = a.GridIndex >= 0;
+      bool bHasGrid = b.GridIndex >= 0;
+
+      if (aHasGrid && bHasGrid && a.GridIndex != b.GridIndex)
+        return a.GridIndex.CompareTo(b.GridIndex);
+
+      if (aHasGrid != bHasGrid)
+        return aHasGrid ? -1 : 1;
+
+      if (a.IsPlayer != b.IsPlayer)
+        return a.IsPlayer ? -1 : 1;
+
+      return string.CompareOrdinal(a.Name, b.Name);
+    }
+
+    private bool IsRacerFinished(int laps)
+    {
+      return _lapsToFinish > 0 && laps >= _lapsToFinish;
+    }
+
+    private static int CompareRankings(RaceRanking a, RaceRanking b)
+    {
+      int byProgress = b.TotalProgress.CompareTo(a.TotalProgress);
+
+      if (byProgress != 0)
+        return byProgress;
+
+      // Level racers keep their starting grid order: gridline A is P1, B is P2, ...
+      if (a.GridIndex >= 0 && b.GridIndex >= 0 && a.GridIndex != b.GridIndex)
+        return a.GridIndex.CompareTo(b.GridIndex);
+
+      // Otherwise the player wins ties.
+      if (a.IsPlayer != b.IsPlayer)
+        return a.IsPlayer ? -1 : 1;
+
+      return string.CompareOrdinal(a.Name, b.Name);
     }
 
     private void OnValidate()
