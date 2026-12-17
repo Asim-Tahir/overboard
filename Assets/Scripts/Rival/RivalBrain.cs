@@ -10,6 +10,15 @@ namespace Overboard.Rival
   [RequireComponent(typeof(RivalCharacterController))]
   public class RivalBrain : MonoBehaviour
   {
+    private string _displayName;
+
+    /// <summary>Name shown in the race rankings, falling back to the object name.</summary>
+    public string DisplayName
+    {
+      get => string.IsNullOrEmpty(_displayName) ? gameObject.name : _displayName;
+      set => _displayName = value;
+    }
+
     /// <summary>Starting grid slot (0 = pole), used to seed the initial ranking.</summary>
     public int GridIndex = -1;
 
