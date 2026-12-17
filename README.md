@@ -2,7 +2,7 @@
   <img width="384" height="128" alt="Overboard Logo" src="https://github.com/user-attachments/assets/7efb8637-e350-4ecb-9227-e87f86e9fa8d" />
 </p>
 
-Overboard is a simple 3D skateboarding game where you pick a rider and skateboard, ride around, and explore skate parks.
+Overboard is a simple 3D skateboarding game where you pick a rider and skateboard and ride around.
 
 ## Screen Recording 
 
