@@ -139,6 +139,7 @@ namespace Overboard.Rival
             ConfigureRivalAgent(agent);
 
             var brain = root.TryGetComponent<RivalBrain>(out var existingBrain) ? existingBrain : root.AddComponent<RivalBrain>();
+            brain.GridIndex = _spawnpointPool != null ? _spawnpointPool.GetSpawnPointIndex(startpoint) : rivalIndex;
 
             var skateboardControl = SpawnRivalSkateboard(skateboard, root);
             brain.SkateboardControl = skateboardControl;
