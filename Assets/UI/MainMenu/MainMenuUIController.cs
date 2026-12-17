@@ -1,9 +1,9 @@
 using NaughtyAttributes;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 using Overboard.Audio;
+using Overboard.SceneManagement;
 using Overboard.Settings;
 using Overboard.UI.Common.Animation;
 
@@ -266,7 +266,7 @@ namespace Overboard.UI.MainMenu
 
         public void Play()
         {
-            SceneManager.LoadScene(_nextSceneName);
+            SceneLoader.LoadScene(_nextSceneName);
         }
 
         public void ShowHowToPlay()
