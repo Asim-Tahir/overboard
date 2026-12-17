@@ -1,5 +1,4 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
-  <ui:Style src="../Common/Variables.uss" />
   <ui:Style src="HUD.uss" />
   <ui:VisualElement name="raceHud" class="race-hud" picking-mode="Ignore">
     <ui:VisualElement name="lapPanel" class="lap-panel">

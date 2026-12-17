@@ -1,5 +1,4 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
-  <ui:Style src="../Common/Variables.uss" />
   <ui:Style src="Countdown.uss" />
   <ui:VisualElement name="countdownPanel" class="countdown-panel">
     <ui:Label name="countdownLabel" text="3" class="countdown-label" />

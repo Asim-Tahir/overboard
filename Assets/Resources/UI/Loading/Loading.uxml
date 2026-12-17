@@ -1,6 +1,4 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
-  <ui:Style src="../../../UI/Common/Variables.uss" />
-  <ui:Style src="../../../UI/Common/Utilities.uss" />
   <ui:Style src="Loading.uss" />
   <ui:VisualElement name="loadingOverlay" class="loading-overlay hidden">
     <ui:VisualElement class="loading-card">

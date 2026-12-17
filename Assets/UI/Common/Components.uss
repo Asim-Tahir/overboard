@@ -13,18 +13,18 @@
   transition-duration: 0.15s;
 }
 
-.menu-button:hover {
+.menu-button:hover:enabled {
   background-color: var(--color-button-hover-bg);
   border-color: var(--color-accent);
   scale: 1.06 1.06;
 }
 
-.menu-button:active {
+.menu-button:active:enabled {
   background-color: var(--color-accent);
   color: var(--color-on-accent);
 }
 
-.menu-button:focus {
+.menu-button:focus:enabled {
   background-color: var(--color-button-hover-bg);
   border-color: var(--color-accent);
 }
@@ -35,18 +35,18 @@
   border-color: var(--color-accent);
 }
 
-.menu-button.primary:hover {
+.menu-button.primary:hover:enabled {
   background-color: var(--color-accent);
   color: var(--color-on-accent);
   border-color: var(--color-highlight);
 }
 
-.menu-button.primary:active {
+.menu-button.primary:active:enabled {
   background-color: var(--color-accent-pressed);
   color: var(--color-highlight);
 }
 
-.menu-button.primary:focus {
+.menu-button.primary:focus:enabled {
   background-color: var(--color-accent);
   color: var(--color-on-accent);
   border-color: var(--color-highlight);

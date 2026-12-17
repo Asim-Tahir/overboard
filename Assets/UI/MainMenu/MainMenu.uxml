@@ -1,8 +1,4 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
-  <ui:Style src="../Common/Variables.uss" />
-  <ui:Style src="../Common/Components.uss" />
-  <ui:Style src="../Common/Utilities.uss" />
-  <ui:Style src="../Common/Animation/Animation.uss" />
   <ui:Style src="MainMenu.uss" />
   <ui:VisualElement name="root" class="menu-root">
     <ui:VisualElement name="mainPanel" class="main-panel">
