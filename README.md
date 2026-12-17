@@ -17,7 +17,7 @@ https://github.com/user-attachments/assets/90184c8a-a7b8-4ef9-b61f-ea4edae59fbc
   <tr>
     <td>
       <figure>
-        <img width="1600" alt="Main menu" src="https://github.com/user-attachments/assets/ccfe2121-1002-4c62-bcad-ff9832ca082d" />
+        <img width="1600" alt="Main menu" src="https://github.com/user-attachments/assets/33a1ad39-5d3b-46ed-9ae4-85f1afe7d0a1" />
         <figcaption align="center">Main menu</figcaption>
       </figure>
     </td>
@@ -31,7 +31,7 @@ https://github.com/user-attachments/assets/90184c8a-a7b8-4ef9-b61f-ea4edae59fbc
   <tr>
     <td>
       <figure>
-        <img width="1600" alt="Settings menu for music and SFX volume levels" src="https://github.com/user-attachments/assets/10b2414f-c5c3-43de-b53d-1b364bce2eea" />
+        <img width="1600" alt="Settings menu for music and SFX volume levels" src="https://github.com/user-attachments/assets/f1f991fb-e37e-4ac6-90cd-fbe35bf187ca" />
         <figcaption align="center">Settings menu for adjusting music and SFX volume levels</figcaption>
       </figure>
     </td>
@@ -59,13 +59,13 @@ https://github.com/user-attachments/assets/90184c8a-a7b8-4ef9-b61f-ea4edae59fbc
   <tr>
     <td>
       <figure>
-        <img width="1600" alt="Race countdown" src="https://github.com/user-attachments/assets/39e6d016-27f4-47af-ba77-abdfe0ada05f" />
+        <img width="1600" alt="Race countdown" src="https://github.com/user-attachments/assets/e78c3bb6-f3c6-4130-a0b8-34330e91054d" />
         <figcaption align="center">Race countdown</figcaption>
       </figure>
     </td>
     <td>
       <figure>
-        <img width="1600" alt="Start race when start light turn into green" src="https://github.com/user-attachments/assets/b1e01f0c-95e9-45c6-a261-3d5952006dc5" />
+        <img width="1600" alt="Start race when start light turn into green" src="https://github.com/user-attachments/assets/3e20951e-1482-43b3-84e9-a0a51d4295dd" />
         <figcaption align="center">Start race when start light turn into green</figcaption>
       </figure>
     </td>
