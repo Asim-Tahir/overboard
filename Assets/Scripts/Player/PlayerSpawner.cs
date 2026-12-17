@@ -39,7 +39,10 @@ namespace Overboard.Player
         private void Start()
         {
             if (RaceManager.Instance != null && _playerInstance != null)
-                RaceManager.Instance.RegisterPlayer(_playerInstance.transform);
+            {
+                int gridIndex = _spawnpointPool != null ? _spawnpointPool.GetSpawnPointIndex(_playerSpawnPoint) : -1;
+                RaceManager.Instance.RegisterPlayer(_playerInstance.transform, gridIndex);
+            }
         }
 
         private void Spawn()
