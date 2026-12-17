@@ -4,6 +4,67 @@
 
 Overboard is a simple 3D skateboarding game where you pick a rider and skateboard, ride around, and explore skate parks.
 
+## Screenshots
+
+<table>
+  <tr>
+    <td>
+      <figure>
+        <img width="1600" alt="Main menu" src="https://github.com/user-attachments/assets/ccfe2121-1002-4c62-bcad-ff9832ca082d" />
+        <figcaption align="center">Main menu</figcaption>
+      </figure>
+    </td>
+    <td>
+      <figure>
+        <img width="1600" alt="How to play sub-menu" src="https://github.com/user-attachments/assets/7bfcf960-18f1-4243-ba01-20b9dd784033" />
+        <figcaption align="center">How to play sub-menu</figcaption>
+      </figure>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <figure>
+        <img width="1600" alt="Settings menu for music and SFX volume levels" src="https://github.com/user-attachments/assets/10b2414f-c5c3-43de-b53d-1b364bce2eea" />
+        <figcaption align="center">Settings menu for adjusting music and SFX volume levels</figcaption>
+      </figure>
+    </td>
+    <td>
+      <figure>
+        <img width="1600" alt="Loading screen when transitioning between scenes" src="https://github.com/user-attachments/assets/a5b4d0fd-edab-429d-bd54-d7d7e96ac45e" />
+        <figcaption align="center">Loading screen when transitioning between scenes</figcaption>
+      </figure>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <figure>
+        <img width="1600" alt="Character selection" src="https://github.com/user-attachments/assets/f3dd9a15-7929-4152-a072-23c0570989da" />
+        <figcaption align="center">Character selection</figcaption>
+      </figure>
+    </td>
+    <td>
+      <figure>
+        <img width="1600" alt="Skateboard selection" src="https://github.com/user-attachments/assets/b96b079f-44d2-4594-929c-143278a7a136" />
+        <figcaption align="center">Skateboard selection</figcaption>
+      </figure>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <figure>
+        <img width="1600" alt="Race countdown" src="https://github.com/user-attachments/assets/39e6d016-27f4-47af-ba77-abdfe0ada05f" />
+        <figcaption align="center">Race countdown</figcaption>
+      </figure>
+    </td>
+    <td>
+      <figure>
+        <img width="1600" alt="Start race when start light turn into green" src="https://github.com/user-attachments/assets/b1e01f0c-95e9-45c6-a261-3d5952006dc5" />
+        <figcaption align="center">Start race when start light turn into green</figcaption>
+      </figure>
+    </td>
+  </tr>
+</table>
+
 ## Features
 
 - UI Toolkit interface for every screen: main menu, character/skateboard selection, and the race countdown HUD
