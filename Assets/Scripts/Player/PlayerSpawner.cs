@@ -40,7 +40,7 @@ namespace Overboard.Player
         {
             if (RaceManager.Instance != null && _playerInstance != null)
             {
-                int gridIndex = _spawnpointPool != null ? _spawnpointPool.GetSpawnPointIndex(_playerSpawnPoint) : -1;
+                int gridIndex = _spawnpointPool != null ? _spawnpointPool.GetSpawnpointIndex(_playerSpawnPoint) : -1;
                 RaceManager.Instance.RegisterPlayer(_playerInstance.transform, gridIndex);
             }
         }

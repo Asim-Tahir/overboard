@@ -10,35 +10,35 @@ using UnityEngine;
 public class SpawnpointPool : MonoBehaviour
 {
   [Tooltip("Spawnpoints racers are placed at. If empty, direct children are used.")]
-  [SerializeField] private List<Transform> _spawnPoints = new();
+  [SerializeField] private List<Transform> _spawnpoints = new();
 
   private readonly HashSet<Transform> _claimedSpawnPoints = new();
 
-  public IReadOnlyList<Transform> SpawnPoints => _spawnPoints;
+  public IReadOnlyList<Transform> SpawnPoints => _spawnpoints;
 
   private void OnValidate()
   {
-    if (_spawnPoints == null || _spawnPoints.Count == 0)
+    if (_spawnpoints == null || _spawnpoints.Count == 0)
       Debug.LogWarning($"[{nameof(SpawnpointPool)}] no spawnpoints assigned on {gameObject.name}.", this);
   }
 
   private void Awake()
   {
-    if (_spawnPoints != null && _spawnPoints.Count > 0)
+    if (_spawnpoints != null && _spawnpoints.Count > 0)
       return;
 
-    _spawnPoints.Clear();
+    _spawnpoints.Clear();
     foreach (Transform child in transform)
-      _spawnPoints.Add(child);
+      _spawnpoints.Add(child);
   }
 
   public Transform ClaimSpawnPoint(bool random = false)
   {
     var free = new List<Transform>();
-    foreach (var spawnPoint in _spawnPoints)
+    foreach (var spawnpoint in _spawnpoints)
     {
-      if (spawnPoint != null && !_claimedSpawnPoints.Contains(spawnPoint))
-        free.Add(spawnPoint);
+      if (spawnpoint != null && !_claimedSpawnPoints.Contains(spawnpoint))
+        free.Add(spawnpoint);
     }
 
     if (free.Count == 0)
@@ -49,20 +49,20 @@ public class SpawnpointPool : MonoBehaviour
     return claimed;
   }
 
-  public void ReleaseSpawnPoint(Transform spawnPoint)
+  public void ReleaseSpawnPoint(Transform spawnpoint)
   {
-    if (spawnPoint != null)
-      _claimedSpawnPoints.Remove(spawnPoint);
+    if (spawnpoint != null)
+      _claimedSpawnPoints.Remove(spawnpoint);
   }
 
-  public bool IsSpawnPointClaimed(Transform spawnPoint)
+  public bool IsSpawnPointClaimed(Transform spawnpoint)
   {
-    return spawnPoint != null && _claimedSpawnPoints.Contains(spawnPoint);
+    return spawnpoint != null && _claimedSpawnPoints.Contains(spawnpoint);
   }
 
   /// <summary>Grid slot of a spawnpoint (0 = first/pole), or -1 when it is not in the pool.</summary>
-  public int GetSpawnPointIndex(Transform spawnPoint)
+  public int GetSpawnpointIndex(Transform spawnpoint)
   {
-    return spawnPoint != null ? _spawnPoints.IndexOf(spawnPoint) : -1;
+    return spawnpoint != null ? _spawnpoints.IndexOf(spawnpoint) : -1;
   }
 }
