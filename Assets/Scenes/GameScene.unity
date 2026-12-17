@@ -10304,7 +10304,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32477d9ace90c4936812bf6a0b24495f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnpointPool
-  _spawnPoints:
+  _spawnpoints:
   - {fileID: 725682128}
   - {fileID: 416703788}
   - {fileID: 1430100603}
