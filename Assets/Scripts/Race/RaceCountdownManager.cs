@@ -8,7 +8,7 @@ namespace Overboard.Race
   [RequireComponent(typeof(CountdownUIController))]
   public class RaceCountdownManager : MonoBehaviour
   {
-    public int CountdownCount = 3;
+    public int CountdownCount = 4;
 
     [SerializeField] private float _secondsPerCount = 1f;
 
