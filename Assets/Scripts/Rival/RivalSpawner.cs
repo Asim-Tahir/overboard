@@ -39,6 +39,7 @@ namespace Overboard.Rival
         private readonly List<RivalBrain> _spawnedRivals = new();
         private readonly List<Transform> _claimedSpawnpoints = new();
         private readonly List<CharacterSO> _claimedCharacters = new();
+        private readonly HashSet<string> _claimedDisplayNames = new();
 
         private void Awake()
         {
@@ -139,6 +140,7 @@ namespace Overboard.Rival
             ConfigureRivalAgent(agent);
 
             var brain = root.TryGetComponent<RivalBrain>(out var existingBrain) ? existingBrain : root.AddComponent<RivalBrain>();
+            brain.DisplayName = ClaimDisplayName(character.Name);
             brain.GridIndex = _spawnpointPool != null ? _spawnpointPool.GetSpawnPointIndex(startpoint) : rivalIndex;
 
             var skateboardControl = SpawnRivalSkateboard(skateboard, root);
@@ -167,6 +169,19 @@ namespace Overboard.Rival
 
             if (agent.isOnNavMesh)
                 agent.isStopped = true;
+        }
+
+        /// <summary>Keeps ranking names unique when two rivals share a display name.</summary>
+        private string ClaimDisplayName(string baseName)
+        {
+            string name = string.IsNullOrEmpty(baseName) ? "Rival" : baseName;
+            string candidate = name;
+            int suffix = 2;
+
+            while (!_claimedDisplayNames.Add(candidate))
+                candidate = $"{name} {suffix++}";
+
+            return candidate;
         }
 
         private RivalSO PickRandomRival()
