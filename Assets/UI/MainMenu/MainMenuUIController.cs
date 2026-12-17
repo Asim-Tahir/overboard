@@ -1,3 +1,4 @@
+using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
@@ -11,7 +12,7 @@ namespace Overboard.UI.MainMenu
     [RequireComponent(typeof(PanelRenderer))]
     public class MainMenuUIController : MonoBehaviour
     {
-        [SerializeField] private string _nextSceneName = "SelectionScene";
+        [SerializeField, Scene, Label("Next Scene")] private string _nextSceneName = "SelectionScene";
 
         private PanelRenderer _panelRenderer;
         private VisualElement _root;
