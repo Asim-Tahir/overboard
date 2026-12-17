@@ -69,6 +69,7 @@ namespace Overboard.Race
 
     #region Player
     private Transform _playerTransform;
+    private int _playerGridIndex = -1;
     private float _playerProgress;
     public float PlayerProgress => _playerProgress;
     private int _playerLaps;
@@ -267,12 +268,13 @@ namespace Overboard.Race
         Debug.LogWarning($"[{nameof(RaceManager)}] {nameof(StartlightManager)} reference is empty on {gameObject.name}.", this);
     }
 
-    public void RegisterPlayer(Transform playerTransform)
+    public void RegisterPlayer(Transform playerTransform, int gridIndex = -1)
     {
       if (playerTransform == null || _playerTransform == playerTransform)
         return;
 
       _playerTransform = playerTransform;
+      _playerGridIndex = gridIndex;
 
       if (_state == RaceState.Racing)
         ResetPlayerTracker();
