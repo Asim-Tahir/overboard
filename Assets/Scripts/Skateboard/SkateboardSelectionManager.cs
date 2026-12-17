@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -22,7 +23,7 @@ namespace Overboard.Skateboard
         [Header("UI")]
         [SerializeField] private SelectionUIController _uiManager;
 
-        [SerializeField] private string _gameSceneName = "GameScene";
+        [SerializeField, Scene, Label("Next Scene")] private string _nextSceneName = "GameScene";
         [SerializeField] private InputActionReference _navigateAction;
         [SerializeField] private InputActionReference _submitAction;
 
