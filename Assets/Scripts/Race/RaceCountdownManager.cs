@@ -8,7 +8,7 @@ namespace Overboard.Race
   [RequireComponent(typeof(CountdownUIController))]
   public class RaceCountdownManager : MonoBehaviour
   {
-    public int CountdownCount = 4;
+    public int CountdownCount = 3;
 
     [SerializeField, Tooltip("Seconds to wait before the countdown appears.")]
     private float _startDelay = 1f;
