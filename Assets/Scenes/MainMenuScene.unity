@@ -405,7 +405,6 @@ MonoBehaviour:
   _sfxSource: {fileID: 1982169508}
   _menuMusic: {fileID: 8300000, guid: d94366a8fa820460baac7ce9f5e5c0fc, type: 3}
   _gameMusic: {fileID: 8300000, guid: 9570186ad9fa94b6caea75a5ae559d6b, type: 3}
-  _raceStartBeepSFX: {fileID: 8300000, guid: 930ccc77b875a4caa84f4a6b1ed0e910, type: 3}
   _crossfadeDuration: 1
   _gameSceneName: GameScene
 --- !u!1 &1038453470
@@ -589,10 +588,10 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: -2648948079876288887, guid: dc718190f4cc84e81b2fe32265f8c60c, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
