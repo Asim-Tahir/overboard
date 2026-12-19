@@ -22,14 +22,18 @@ namespace Overboard.Player
         [SerializeField] private SkateboardSO _fallbackPlayerSkateboard;
 
         private Transform _playerSpawnPoint;
+        public Transform PlayerSpawnPoint => _playerSpawnPoint;
         private CharacterSO _selectedCharacter;
+        /// <summary>Character the player actually spawned as, including the fallback used when no selection is available.</summary>
+        public CharacterSO SelectedCharacter => _selectedCharacter;
         private SkateboardSO _selectedSkateboard;
+        /// <summary>Skateboard the player actually spawned with, including the fallback used when no selection is available.</summary>
+        public SkateboardSO SelectedSkateboard => _selectedSkateboard;
 
         private GameObject _playerInstance;
         private GameObject _playerSkateboardInstance;
         private Rigidbody _deckRigidbody;
 
-        public Transform PlayerSpawnPoint => _playerSpawnPoint;
 
         private void Awake()
         {
