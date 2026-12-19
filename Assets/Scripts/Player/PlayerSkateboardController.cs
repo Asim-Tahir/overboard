@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+using Overboard.Race;
 using Overboard.Skateboard;
 
 namespace Overboard.Player
@@ -10,6 +11,8 @@ namespace Overboard.Player
     [Header("Inputs")]
     protected InputSystem_Actions _actions;
     protected InputSystem_Actions.SkateboardActions _skateboardActions;
+    private bool _inputEnabled = true;
+    private RaceManager _raceManager;
 
     [Header("Steering Assist")]
     [SerializeField] private float _yawAssistStrength = 5f;
@@ -55,16 +58,62 @@ namespace Overboard.Player
 
       InitializeInputActions();
 
-      if (_actions != null)
-        _skateboardActions.Enable();
+      GameState.StatusChanged += OnGameStatusChanged;
+      _inputEnabled = _skateboardActions.enabled;
+      OnGameStatusChanged(GameState.Status);
+    }
+
+    private void Start()
+    {
+      OnGameStatusChanged(GameState.Status);
     }
 
     protected override void OnDisable()
     {
-      if (_actions != null)
-        _skateboardActions.Disable();
+      GameState.StatusChanged -= OnGameStatusChanged;
+
+      if (_raceManager != null)
+      {
+        _raceManager.OnRaceStateChanged -= OnRaceStateChanged;
+        _raceManager = null;
+      }
 
       base.OnDisable();
+    }
+
+    private void OnRaceStateChanged(RaceState state)
+    {
+      OnGameStatusChanged(GameState.Status);
+    }
+
+    private void OnGameStatusChanged(GameStatus status)
+    {
+      if (_raceManager == null)
+      {
+        _raceManager = RaceManager.Instance;
+
+        if (_raceManager != null)
+        {
+          _raceManager.OnRaceStateChanged += OnRaceStateChanged;
+        }
+      }
+
+      bool raceAllowsInput = _raceManager == null || _raceManager.State == RaceState.Racing || _raceManager.State == RaceState.Finished;
+
+      SetInputEnabled(!GameState.IsPaused && raceAllowsInput);
+    }
+
+    private void SetInputEnabled(bool enabled)
+    {
+      if (enabled == _inputEnabled || _actions == null)
+        return;
+
+      _inputEnabled = enabled;
+
+      if (enabled)
+        _skateboardActions.Enable();
+      else
+        _skateboardActions.Disable();
     }
 
     protected void InitializeInputActions()
