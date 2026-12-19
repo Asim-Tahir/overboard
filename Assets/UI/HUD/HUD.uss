@@ -10,10 +10,6 @@
   top: var(--spacing-8);
 }
 
-.hud-settings-open-button {
-  margin-bottom: 0;
-}
-
 .lap-panel {
   width: 320px;
   padding: var(--spacing-8) var(--spacing-12) var(--spacing-12);
