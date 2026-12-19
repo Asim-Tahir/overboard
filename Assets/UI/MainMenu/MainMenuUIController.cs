@@ -1,8 +1,12 @@
+using System.Collections.Generic;
+using System.Linq;
+
 using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 using Overboard.Audio;
+using Overboard.Localization;
 using Overboard.SceneManagement;
 using Overboard.Settings;
 using Overboard.UI.Common.Animation;
@@ -34,6 +38,23 @@ namespace Overboard.UI.MainMenu
         private Button _sfxMuteButton;
         private Label _footerLabel;
         private int _lastUIVersion = -1;
+
+        private Label _taglineLabel;
+        private Label _howToPlayTitle;
+        private Label _howToPlayNoteLabel;
+        private Label _pushDescLabel;
+        private Label _brakeDescLabel;
+        private Label _leanDescLabel;
+        private Label _ollieDescLabel;
+        private Label _respawnDescLabel;
+        private Label _lookDescLabel;
+        private Label _settingsTitle;
+        private Label _musicLabel;
+        private Label _sfxLabel;
+        private Label _languageLabel;
+        private DropdownField _languageDropdown;
+        private bool _refreshingLanguage;
+        private Label _creditsTitle;
 
         private Button _creditsButton;
         private Button _closeCreditsButton;
@@ -209,6 +230,9 @@ namespace Overboard.UI.MainMenu
 
         private void OnEnable()
         {
+            L10n.Initialize();
+            L10n.LocaleChanged += ApplyLocalization;
+
             if (_panelRenderer != null)
             {
                 _panelRenderer.RegisterUIReloadCallback(OnUIReload);
@@ -217,6 +241,8 @@ namespace Overboard.UI.MainMenu
 
         private void OnDisable()
         {
+            L10n.LocaleChanged -= ApplyLocalization;
+
             if (_panelRenderer != null)
             {
                 _panelRenderer.UnregisterUIReloadCallback(OnUIReload);
@@ -266,6 +292,22 @@ namespace Overboard.UI.MainMenu
             _sfxValueLabel = root.Q<Label>("sfxValueLabel");
             _musicMuteButton = root.Q<Button>("musicMuteButton");
             _sfxMuteButton = root.Q<Button>("sfxMuteButton");
+
+            _taglineLabel = root.Q<Label>("taglineLabel");
+            _howToPlayTitle = root.Q<Label>("howToPlayTitle");
+            _howToPlayNoteLabel = root.Q<Label>("howToPlayNoteLabel");
+            _pushDescLabel = root.Q<Label>("pushDescLabel");
+            _brakeDescLabel = root.Q<Label>("brakeDescLabel");
+            _leanDescLabel = root.Q<Label>("leanDescLabel");
+            _ollieDescLabel = root.Q<Label>("ollieDescLabel");
+            _respawnDescLabel = root.Q<Label>("respawnDescLabel");
+            _lookDescLabel = root.Q<Label>("lookDescLabel");
+            _settingsTitle = root.Q<Label>("settingsTitle");
+            _musicLabel = root.Q<Label>("musicLabel");
+            _sfxLabel = root.Q<Label>("sfxLabel");
+            _languageLabel = root.Q<Label>("languageLabel");
+            _languageDropdown = root.Q<DropdownField>("languageDropdown");
+            _creditsTitle = root.Q<Label>("creditsTitle");
 
             _creditsButton = root.Q<Button>("creditsButton");
             _closeCreditsButton = root.Q<Button>("closeCreditsButton");
@@ -345,6 +387,8 @@ namespace Overboard.UI.MainMenu
             {
                 _footerLabel.text = $"OVERBOARD - v{Application.version}";
             }
+
+            ApplyLocalization();
         }
 
         private void Unwire()
@@ -432,6 +476,21 @@ namespace Overboard.UI.MainMenu
             _musicMuteButton = null;
             _sfxMuteButton = null;
             _footerLabel = null;
+            _taglineLabel = null;
+            _howToPlayTitle = null;
+            _howToPlayNoteLabel = null;
+            _pushDescLabel = null;
+            _brakeDescLabel = null;
+            _leanDescLabel = null;
+            _ollieDescLabel = null;
+            _respawnDescLabel = null;
+            _lookDescLabel = null;
+            _settingsTitle = null;
+            _musicLabel = null;
+            _sfxLabel = null;
+            _languageLabel = null;
+            _languageDropdown = null;
+            _creditsTitle = null;
             _creditsButton = null;
             _closeCreditsButton = null;
             _creditsPanel = null;
@@ -463,6 +522,51 @@ namespace Overboard.UI.MainMenu
         private bool IsHowToPlayVisible()
         {
             return _howToPlayPanel != null && !_howToPlayPanel.ClassListContains("hidden");
+        }
+
+        private void ApplyLocalization()
+        {
+            if (_root == null)
+            {
+                return;
+            }
+
+            SetText(_playButton, L10n.Get("menu.play"));
+            SetText(_howToPlayButton, L10n.Get("menu.howToPlay"));
+            SetText(_settingsButton, L10n.Get("menu.settings"));
+            SetText(_creditsButton, L10n.Get("menu.credits"));
+            SetText(_quitButton, L10n.Get("menu.quit"));
+            SetText(_taglineLabel, L10n.Get("menu.tagline"));
+
+            SetText(_howToPlayTitle, L10n.Get("menu.howToPlay"));
+            SetText(_pushDescLabel, L10n.Get("howToPlay.push"));
+            SetText(_brakeDescLabel, L10n.Get("howToPlay.brake"));
+            SetText(_leanDescLabel, L10n.Get("howToPlay.lean"));
+            SetText(_ollieDescLabel, L10n.Get("howToPlay.ollie"));
+            SetText(_respawnDescLabel, L10n.Get("howToPlay.respawn"));
+            SetText(_lookDescLabel, L10n.Get("howToPlay.look"));
+            SetText(_howToPlayNoteLabel, L10n.Get("howToPlay.note"));
+            SetText(_closeHowToPlayButton, L10n.Get("common.back"));
+
+            SetText(_settingsTitle, L10n.Get("settings.title"));
+            SetText(_musicLabel, L10n.Get("settings.music"));
+            SetText(_sfxLabel, L10n.Get("settings.soundEffects"));
+            SetText(_languageLabel, L10n.Get("settings.language"));
+            RefreshLanguageDropdown();
+            SetText(_closeSettingsButton, L10n.Get("common.back"));
+
+            SetText(_creditsTitle, L10n.Get("credits.title"));
+            SetText(_closeCreditsButton, L10n.Get("common.back"));
+
+            BuildCredits();
+        }
+
+        private static void SetText(TextElement element, string text)
+        {
+            if (element != null && !string.IsNullOrEmpty(text))
+            {
+                element.text = text;
+            }
         }
 
         public void Play()
@@ -545,7 +649,7 @@ namespace Overboard.UI.MainMenu
                 author.AddToClassList("credit-author");
                 MakeLink(author, entry.AuthorUrl);
 
-                var by = new Label("by");
+                var by = new Label(L10n.Get("credits.by"));
                 by.AddToClassList("credit-by");
 
                 row.Add(title);

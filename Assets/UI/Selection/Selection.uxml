@@ -4,11 +4,11 @@
     <ui:VisualElement name="characterPanel" class="selection-panel">
       <ui:Label name="characterNameLabel" text="Character Name" class="selection-title" />
       <ui:VisualElement class="stat-row">
-        <ui:Label text="SPEED" class="stat-label" />
+        <ui:Label name="characterSpeedLabel" text="SPEED" class="stat-label" />
         <ui:ProgressBar name="characterSpeedBar" class="stat-bar" />
       </ui:VisualElement>
       <ui:VisualElement class="stat-row">
-        <ui:Label text="HANDLING" class="stat-label" />
+        <ui:Label name="characterHandlingLabel" text="HANDLING" class="stat-label" />
         <ui:ProgressBar name="characterHandlingBar" class="stat-bar" />
       </ui:VisualElement>
       <ui:VisualElement class="selection-buttons">
@@ -24,11 +24,11 @@
         <ui:Button name="skateboardBackButton" text="BACK" class="menu-button back-button" />
       </ui:VisualElement>
       <ui:VisualElement class="stat-row">
-        <ui:Label text="SPEED" class="stat-label" />
+        <ui:Label name="skateboardSpeedLabel" text="SPEED" class="stat-label" />
         <ui:ProgressBar name="skateboardSpeedBar" class="stat-bar" />
       </ui:VisualElement>
       <ui:VisualElement class="stat-row">
-        <ui:Label text="HANDLING" class="stat-label" />
+        <ui:Label name="skateboardHandlingLabel" text="HANDLING" class="stat-label" />
         <ui:ProgressBar name="skateboardHandlingBar" class="stat-bar" />
       </ui:VisualElement>
       <ui:VisualElement class="selection-buttons">

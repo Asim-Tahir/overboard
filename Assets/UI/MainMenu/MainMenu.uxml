@@ -19,33 +19,33 @@
         <ui:VisualElement class="control-row">
           <ui:VisualElement class="keycap keycap-w" />
           <ui:VisualElement class="keycap keycap-up" />
-          <ui:Label text="Push and accelerate" class="control-desc" />
+          <ui:Label name="pushDescLabel" text="Push and accelerate" class="control-desc" />
         </ui:VisualElement>
         <ui:VisualElement class="control-row">
           <ui:VisualElement class="keycap keycap-s" />
           <ui:VisualElement class="keycap keycap-down" />
-          <ui:Label text="Brake" class="control-desc" />
+          <ui:Label name="brakeDescLabel" text="Brake" class="control-desc" />
         </ui:VisualElement>
         <ui:VisualElement class="control-row">
           <ui:VisualElement class="keycap keycap-a" />
           <ui:VisualElement class="keycap keycap-d" />
           <ui:VisualElement class="keycap keycap-left" />
           <ui:VisualElement class="keycap keycap-right" />
-          <ui:Label text="Lean and steer" class="control-desc" />
+          <ui:Label name="leanDescLabel" text="Lean and steer" class="control-desc" />
         </ui:VisualElement>
         <ui:VisualElement class="control-row">
           <ui:VisualElement class="keycap keycap-space" />
-          <ui:Label text="Ollie" class="control-desc" />
+          <ui:Label name="ollieDescLabel" text="Ollie" class="control-desc" />
         </ui:VisualElement>
         <ui:VisualElement class="control-row">
           <ui:VisualElement class="keycap keycap-r" />
-          <ui:Label text="Respawn" class="control-desc" />
+          <ui:Label name="respawnDescLabel" text="Respawn" class="control-desc" />
         </ui:VisualElement>
         <ui:VisualElement class="control-row">
           <ui:VisualElement class="keycap keycap-mouse" />
-          <ui:Label text="Look around" class="control-desc" />
+          <ui:Label name="lookDescLabel" text="Look around" class="control-desc" />
         </ui:VisualElement>
-        <ui:Label text="Pick your rider and board first, then drop in." class="control-note" />
+        <ui:Label name="howToPlayNoteLabel" text="Pick your rider and board first, then drop in." class="control-note" />
         <ui:Button name="closeHowToPlayButton" text="BACK" class="menu-button dialog-button" />
       </ui:VisualElement>
     </ui:VisualElement>
@@ -53,13 +53,13 @@
       <ui:VisualElement name="settingsDialog" class="dialog">
         <ui:Label name="settingsTitle" text="SETTINGS" class="dialog-title" />
         <ui:VisualElement class="settings-row">
-          <ui:Label text="MUSIC" class="settings-label" />
+          <ui:Label name="musicLabel" text="MUSIC" class="settings-label" />
           <ui:Slider name="musicSlider" low-value="0" high-value="100" value="75" class="settings-slider" />
           <ui:Button name="musicMuteButton" class="mute-button" />
           <ui:Label name="musicValueLabel" text="75%" class="settings-value" />
         </ui:VisualElement>
         <ui:VisualElement class="settings-row">
-          <ui:Label text="SOUND EFFECTS" class="settings-label" />
+          <ui:Label name="sfxLabel" text="SOUND EFFECTS" class="settings-label" />
           <ui:Slider name="sfxSlider" low-value="0" high-value="100" value="75" class="settings-slider" />
           <ui:Button name="sfxMuteButton" class="mute-button" />
           <ui:Label name="sfxValueLabel" text="75%" class="settings-value" />

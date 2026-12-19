@@ -3,6 +3,8 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
+using Overboard.Localization;
+
 namespace Overboard.UI.Loading
 {
     /// <summary>
@@ -33,6 +35,7 @@ namespace Overboard.UI.Loading
         private VisualElement _overlay;
         private ProgressBar _progressBar;
         private Label _percentLabel;
+        private Label _titleLabel;
         private bool _isLoading;
 
         public bool IsLoading => _isLoading;
@@ -68,6 +71,9 @@ namespace Overboard.UI.Loading
 
         private void OnEnable()
         {
+            L10n.Initialize();
+            L10n.LocaleChanged += ApplyLocalization;
+
             _panelRenderer = GetComponent<PanelRenderer>();
 
             if (_panelRenderer != null)
@@ -78,6 +84,8 @@ namespace Overboard.UI.Loading
 
         private void OnDisable()
         {
+            L10n.LocaleChanged -= ApplyLocalization;
+
             if (_panelRenderer != null)
             {
                 _panelRenderer.UnregisterUIReloadCallback(OnUIReload);
@@ -89,6 +97,23 @@ namespace Overboard.UI.Loading
             _overlay = root.Q<VisualElement>("loadingOverlay");
             _progressBar = root.Q<ProgressBar>("loadingProgressBar");
             _percentLabel = root.Q<Label>("loadingPercentLabel");
+            _titleLabel = root.Q<Label>("loadingTitleLabel");
+
+            ApplyLocalization();
+        }
+
+        private void ApplyLocalization()
+        {
+            if (_titleLabel == null)
+            {
+                return;
+            }
+
+            string title = L10n.Get("loading.title");
+            if (!string.IsNullOrEmpty(title))
+            {
+                _titleLabel.text = title;
+            }
         }
 
         /// <summary>

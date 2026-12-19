@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.UIElements;
 
+using Overboard.Localization;
 using Overboard.Skateboard;
 using Overboard.UI.Common.Animation;
 
@@ -25,6 +26,8 @@ namespace Overboard.UI.Selection
         private SkateboardSelectionManager _skateboardManager;
 
         private Label _characterNameLabel;
+        private Label _characterSpeedLabel;
+        private Label _characterHandlingLabel;
         private ProgressBar _characterSpeedBar;
         private ProgressBar _characterHandlingBar;
         private Button _characterPrevButton;
@@ -33,6 +36,8 @@ namespace Overboard.UI.Selection
 
         private Label _skateboardNameLabel;
         private Label _skateboardCharacterLabel;
+        private Label _skateboardSpeedLabel;
+        private Label _skateboardHandlingLabel;
         private ProgressBar _skateboardSpeedBar;
         private ProgressBar _skateboardHandlingBar;
         private Button _skateboardPrevButton;
@@ -49,6 +54,9 @@ namespace Overboard.UI.Selection
 
         private void OnEnable()
         {
+            L10n.Initialize();
+            L10n.LocaleChanged += ApplyLocalization;
+
             if (_panelRenderer != null)
             {
                 _panelRenderer.RegisterUIReloadCallback(OnUIReload);
@@ -67,6 +75,8 @@ namespace Overboard.UI.Selection
 
         private void OnDisable()
         {
+            L10n.LocaleChanged -= ApplyLocalization;
+
             if (_panelRenderer != null)
             {
                 _panelRenderer.UnregisterUIReloadCallback(OnUIReload);
@@ -148,6 +158,8 @@ namespace Overboard.UI.Selection
         private void Wire(VisualElement root)
         {
             _characterNameLabel = root.Q<Label>("characterNameLabel");
+            _characterSpeedLabel = root.Q<Label>("characterSpeedLabel");
+            _characterHandlingLabel = root.Q<Label>("characterHandlingLabel");
             _characterSpeedBar = root.Q<ProgressBar>("characterSpeedBar");
             _characterHandlingBar = root.Q<ProgressBar>("characterHandlingBar");
             _characterPrevButton = root.Q<Button>("characterPrevButton");
@@ -156,6 +168,8 @@ namespace Overboard.UI.Selection
 
             _skateboardNameLabel = root.Q<Label>("skateboardNameLabel");
             _skateboardCharacterLabel = root.Q<Label>("skateboardCharacterLabel");
+            _skateboardSpeedLabel = root.Q<Label>("skateboardSpeedLabel");
+            _skateboardHandlingLabel = root.Q<Label>("skateboardHandlingLabel");
             _skateboardSpeedBar = root.Q<ProgressBar>("skateboardSpeedBar");
             _skateboardHandlingBar = root.Q<ProgressBar>("skateboardHandlingBar");
             _skateboardPrevButton = root.Q<Button>("skateboardPrevButton");
@@ -174,6 +188,7 @@ namespace Overboard.UI.Selection
 
             RefreshCharacterUI();
             RefreshSkateboardUI();
+            ApplyLocalization();
         }
 
         private void Unwire()
@@ -188,6 +203,8 @@ namespace Overboard.UI.Selection
             if (_skateboardBackButton != null && _skateboardManager != null) _skateboardBackButton.clicked -= _skateboardManager.BackToCharacterSelection;
 
             _characterNameLabel = null;
+            _characterSpeedLabel = null;
+            _characterHandlingLabel = null;
             _characterSpeedBar = null;
             _characterHandlingBar = null;
             _characterPrevButton = null;
@@ -196,6 +213,8 @@ namespace Overboard.UI.Selection
 
             _skateboardNameLabel = null;
             _skateboardCharacterLabel = null;
+            _skateboardSpeedLabel = null;
+            _skateboardHandlingLabel = null;
             _skateboardSpeedBar = null;
             _skateboardHandlingBar = null;
             _skateboardPrevButton = null;
@@ -223,10 +242,36 @@ namespace Overboard.UI.Selection
             if (_skateboardCharacterLabel != null)
             {
                 var selectedCharacter = CharacterSelectionManager.SelectedCharacter;
-                _skateboardCharacterLabel.text = selectedCharacter != null ? selectedCharacter.Name : "No Character";
+                _skateboardCharacterLabel.text = selectedCharacter != null ? selectedCharacter.Name : L10n.Get("selection.noCharacter");
             }
             if (_skateboardSpeedBar != null) _skateboardSpeedBar.value = Mathf.Clamp01((selected.Speed - 10f) / 8f) * 100f;
             if (_skateboardHandlingBar != null) _skateboardHandlingBar.value = Mathf.Clamp01((selected.Handling - 10f) / 15f) * 100f;
+        }
+
+        private void ApplyLocalization()
+        {
+            SetText(_characterSpeedLabel, L10n.Get("selection.speed"));
+            SetText(_characterHandlingLabel, L10n.Get("selection.handling"));
+            SetText(_characterPrevButton, L10n.Get("selection.prev"));
+            SetText(_characterConfirmButton, L10n.Get("selection.select"));
+            SetText(_characterNextButton, L10n.Get("selection.next"));
+
+            SetText(_skateboardSpeedLabel, L10n.Get("selection.speed"));
+            SetText(_skateboardHandlingLabel, L10n.Get("selection.handling"));
+            SetText(_skateboardBackButton, L10n.Get("common.back"));
+            SetText(_skateboardPrevButton, L10n.Get("selection.prev"));
+            SetText(_skateboardStartButton, L10n.Get("selection.start"));
+            SetText(_skateboardNextButton, L10n.Get("selection.next"));
+
+            RefreshSkateboardUI();
+        }
+
+        private static void SetText(TextElement element, string text)
+        {
+            if (element != null && !string.IsNullOrEmpty(text))
+            {
+                element.text = text;
+            }
         }
 
         private void Start()

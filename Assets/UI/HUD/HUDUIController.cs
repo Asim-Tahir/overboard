@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
+using Overboard.Localization;
 using Overboard.Player;
 using Overboard.Race;
 
@@ -45,6 +46,8 @@ namespace Overboard.UI.HUD
 
         private PanelRenderer _panelRenderer;
         private Label _lapLabel;
+        private Label _speedTitleLabel;
+        private Label _rankingsTitleLabel;
         private VisualElement _lapPips;
         private VisualElement _progressFill;
         private Label _speedLabel;
@@ -65,6 +68,9 @@ namespace Overboard.UI.HUD
 
         private void OnEnable()
         {
+            L10n.Initialize();
+            L10n.LocaleChanged += OnLocaleChanged;
+
             if (_panelRenderer != null)
             {
                 _panelRenderer.RegisterUIReloadCallback(OnUIReload);
@@ -73,6 +79,8 @@ namespace Overboard.UI.HUD
 
         private void OnDisable()
         {
+            L10n.LocaleChanged -= OnLocaleChanged;
+
             if (_panelRenderer != null)
             {
                 _panelRenderer.UnregisterUIReloadCallback(OnUIReload);
@@ -95,6 +103,8 @@ namespace Overboard.UI.HUD
         private void OnUIReload(PanelRenderer panelRenderer, VisualElement root, int version)
         {
             _lapLabel = root.Q<Label>("lapLabel");
+            _speedTitleLabel = root.Q<Label>("speedTitleLabel");
+            _rankingsTitleLabel = root.Q<Label>("rankingsTitleLabel");
             _lapPips = root.Q<VisualElement>("lapPips");
             _progressFill = root.Q<VisualElement>("lapProgressFill");
             _speedLabel = root.Q<Label>("speedLabel");
@@ -106,7 +116,39 @@ namespace Overboard.UI.HUD
             _displayedSpeed = 0;
             _displayedFinished = false;
 
+            ApplyLocalization();
             Refresh();
+        }
+
+        private void OnLocaleChanged()
+        {
+            ApplyLocalization();
+
+            // Force the dynamic labels to re-render with the new language.
+            _displayedLap = 0;
+            _displayedTotal = 0;
+            _displayedSpeed = 0;
+            _displayedFinished = false;
+            foreach (var row in _rankingRowElements)
+            {
+                row.DisplayedLaps = -1;
+                row.DisplayedFinished = false;
+            }
+
+            Refresh();
+        }
+
+        private void ApplyLocalization()
+        {
+            if (_speedTitleLabel != null)
+            {
+                _speedTitleLabel.text = L10n.Get("hud.speed");
+            }
+
+            if (_rankingsTitleLabel != null)
+            {
+                _rankingsTitleLabel.text = L10n.Get("hud.rankings");
+            }
         }
 
         private void Update()
@@ -135,7 +177,7 @@ namespace Overboard.UI.HUD
 
                 if (_lapLabel != null)
                 {
-                    _lapLabel.text = $"LAP {lap}/{total}";
+                    _lapLabel.text = L10n.Get("hud.lap", new { lap, total });
                 }
 
                 UpdatePips(lap, total, finished);
@@ -171,7 +213,7 @@ namespace Overboard.UI.HUD
             }
 
             _displayedSpeed = speedKmh;
-            _speedLabel.text = $"{speedKmh} km/h";
+            _speedLabel.text = L10n.Get("hud.speedUnit", new { speed = speedKmh });
         }
 
         /// <summary>
@@ -321,7 +363,9 @@ namespace Overboard.UI.HUD
             {
                 row.DisplayedLaps = ranking.Laps;
                 row.DisplayedFinished = ranking.Finished;
-                row.Lap.text = ranking.Finished ? "FIN" : $"Lap {Mathf.Clamp(ranking.Laps + 1, 1, totalLaps)}/{totalLaps}";
+                row.Lap.text = ranking.Finished
+                    ? L10n.Get("hud.finished")
+                    : L10n.Get("hud.lapShort", new { lap = Mathf.Clamp(ranking.Laps + 1, 1, totalLaps), total = totalLaps });
             }
 
             float raceProgress = ranking.Finished ? 1f : Mathf.Clamp01(ranking.TotalProgress / totalLaps);
