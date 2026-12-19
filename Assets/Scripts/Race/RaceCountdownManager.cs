@@ -72,9 +72,15 @@ namespace Overboard.Race
     {
       _countdownStarted = true;
 
-      if (_startDelay > 0f)
+      float delayElapsed = 0f;
+      while (delayElapsed < _startDelay)
       {
-        yield return new WaitForSecondsRealtime(_startDelay);
+        if (Time.timeScale > 0f)
+        {
+          delayElapsed += Time.unscaledDeltaTime;
+        }
+
+        yield return null;
       }
 
       OnRaceCountdownStart?.Invoke();
@@ -94,12 +100,15 @@ namespace Overboard.Race
         float elapsed = 0f;
         while (elapsed < _secondsPerCount)
         {
-          elapsed += Time.unscaledDeltaTime;
-          float t = Mathf.Clamp01(elapsed / _secondsPerCount);
-
-          if (_controller != null)
+          if (Time.timeScale > 0f)
           {
-            _controller.SetCountdownProgress(t);
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / _secondsPerCount);
+
+            if (_controller != null)
+            {
+              _controller.SetCountdownProgress(t);
+            }
           }
 
           yield return null;
@@ -118,8 +127,12 @@ namespace Overboard.Race
         float goElapsed = 0f;
         while (goElapsed < _goDuration)
         {
-          goElapsed += Time.unscaledDeltaTime;
-          _controller.SetCountdownProgress(Mathf.Clamp01(goElapsed / Mathf.Max(0.01f, _goDuration)));
+          if (Time.timeScale > 0f)
+          {
+            goElapsed += Time.unscaledDeltaTime;
+            _controller.SetCountdownProgress(Mathf.Clamp01(goElapsed / Mathf.Max(0.01f, _goDuration)));
+          }
+
           yield return null;
         }
 
