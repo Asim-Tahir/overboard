@@ -12,6 +12,7 @@ public class GamePrefManager
   private const int DEFAULT_CHARACTER_INDEX = 0;
   private const int DEFAULT_SKATEBOARD_INDEX = 0;
   private const string DEFAULT_LEVEL = "GameScene";
+  private const string DEFAULT_PLAYER_NAME = "";
 
   [Serializable]
   private class GamePrefData
@@ -19,6 +20,7 @@ public class GamePrefManager
     public int selectedCharacterIndex = DEFAULT_CHARACTER_INDEX;
     public int selectedSkateboardIndex = DEFAULT_SKATEBOARD_INDEX;
     public string level = DEFAULT_LEVEL;
+    public string playerName = DEFAULT_PLAYER_NAME;
   }
 
   private GamePrefData _prefData = new();
@@ -26,10 +28,12 @@ public class GamePrefManager
   public int DefaultCharacterIndex => DEFAULT_CHARACTER_INDEX;
   public int DefaultSkateboardIndex => DEFAULT_SKATEBOARD_INDEX;
   public string DefaultLevel => DEFAULT_LEVEL;
+  public string DefaultPlayerName => DEFAULT_PLAYER_NAME;
 
   public int SelectedCharacterIndex => _prefData.selectedCharacterIndex;
   public int SelectedSkateboardIndex => _prefData.selectedSkateboardIndex;
   public string Level => _prefData.level;
+  public string PlayerName => _prefData.playerName;
 
   private GamePrefManager() { }
 
@@ -95,6 +99,16 @@ public class GamePrefManager
   public void SetLevel(string level)
   {
     _prefData.level = level;
+    Save();
+  }
+
+  /// <summary>
+  /// Updates and saves the player name.
+  /// </summary>
+  /// <param name="playerName">Name shown in the race rankings.</param>
+  public void SetPlayerName(string playerName)
+  {
+    _prefData.playerName = playerName;
     Save();
   }
 
