@@ -4,6 +4,7 @@ using System.Linq;
 using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.UIElements;
+using Unity.Scripting.LifecycleManagement;
 
 using Overboard.Audio;
 using Overboard.Localization;
@@ -14,6 +15,7 @@ using Overboard.UI.Common.Animation;
 namespace Overboard.UI.MainMenu
 {
     [RequireComponent(typeof(PanelRenderer))]
+    [NoAutoStaticsCleanup]
     public class MainMenuUIController : MonoBehaviour
     {
         [SerializeField, Scene, Label("Next Scene")] private string _nextSceneName = "SelectionScene";
