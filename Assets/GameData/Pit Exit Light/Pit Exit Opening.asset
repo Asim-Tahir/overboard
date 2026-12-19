@@ -15,6 +15,6 @@ MonoBehaviour:
   _loopSequence: 0
   _sequence:
   - Duration: 1
-    Material: {fileID: 2100000, guid: ac585d40cf39146a18dd3882a650fb07, type: 2}
+    Color: {r: 1, g: 0.9882353, b: 0, a: 1}
   - Duration: 1
-    Material: {fileID: 2100000, guid: b98110735361047728011ff466f0604a, type: 2}
+    Color: {r: 0.2627451, g: 1, b: 0, a: 1}

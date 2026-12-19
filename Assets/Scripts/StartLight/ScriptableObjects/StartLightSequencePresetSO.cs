@@ -8,7 +8,8 @@ namespace Overboard.Startlight
     {
         public int Duration;
 
-        public Material Material;
+        [ColorUsage(false)]
+        public Color Color;
     }
 
     [CreateAssetMenu(fileName = "StartlightSequencePreset", menuName = "Startlight/Sequence Preset")]
@@ -30,9 +31,9 @@ namespace Overboard.Startlight
 
             for (int i = 0; i < _sequence.Length; i++)
             {
-                if (_sequence[i].Material == null)
+                if (_sequence[i].Color == null)
                 {
-                    Debug.LogWarning($"[{nameof(StartlightSequencePresetSO)}] sequence item {i} has no material assigned on {name}.", this);
+                    Debug.LogWarning($"[{nameof(StartlightSequencePresetSO)}] sequence item {i} has no color assigned on {name}.", this);
                 }
 
                 if (_sequence[i].Duration <= 0)

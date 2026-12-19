@@ -13,6 +13,9 @@ namespace Overboard.Startlight
 
         [SerializeField] private Renderer[] _lightRenderers;
 
+        [SerializeField, Min(0f), Tooltip("Multiplier applied to the sequence color for the emissive channel.")]
+        private float _emissionIntensity = 32f;
+
         [Tooltip("When true the sequence starts automatically in Start(). Race scenes driven by RaceManager should turn this off and start the sequence explicitly.")]
         [SerializeField] private bool _autoStartSequence = true;
 
@@ -23,6 +26,12 @@ namespace Overboard.Startlight
         private int _sequenceIndex;
         private float _time;
         private bool _isRunning;
+
+        private const string BASE_COLOR_PROPERTY_NAME = "_BaseColor";
+        private const string EMISSION_COLOR_PROPERTY_NAME = "_EmissionColor";
+
+        private static readonly int BaseColorId = Shader.PropertyToID(BASE_COLOR_PROPERTY_NAME);
+        private static readonly int EmissionColorId = Shader.PropertyToID(EMISSION_COLOR_PROPERTY_NAME);
 
         private void OnValidate()
         {
@@ -42,6 +51,12 @@ namespace Overboard.Startlight
         {
             if (_autoStartSequence)
                 StartSequence();
+        }
+
+        private void OnDestroy()
+        {
+            if (_material != null)
+                Destroy(_material);
         }
 
         private void FixedUpdate()
@@ -138,33 +153,52 @@ namespace Overboard.Startlight
 
             var sequenceItem = sequence[_sequenceIndex];
 
-            if (sequenceItem.Material == null)
-            {
-                Debug.LogWarning($"[{nameof(StartlightManager)}] sequence item {_sequenceIndex} has no material on {gameObject.name}.", this);
-                _time = sequenceItem.Duration;
-                return;
-            }
-
             _time = sequenceItem.Duration;
-            _material = sequenceItem.Material;
 
             OnSequenceItemChanged?.Invoke(sequenceItem);
 
-            ApplyMaterialToAllRenderers();
+            ApplyColorToAllRenderers(sequenceItem.Color);
         }
 
-        private void ApplyMaterialToAllRenderers()
+        private void ApplyColorToAllRenderers(Color color)
         {
-            if (_material == null || _lightRenderers == null || _lightRenderers.Length == 0)
+            if (_lightRenderers == null || _lightRenderers.Length == 0)
                 return;
 
-            foreach (var lightRenderer in _lightRenderers)
+            if (_material == null)
             {
-                if (lightRenderer != null)
+                Material source = null;
+                foreach (var lightRenderer in _lightRenderers)
                 {
-                    lightRenderer.material = _material;
+                    if (lightRenderer != null && lightRenderer.sharedMaterial != null)
+                    {
+                        source = lightRenderer.sharedMaterial;
+                        break;
+                    }
+                }
+
+                if (source == null)
+                    return;
+
+                _material = new Material(source);
+
+                foreach (var lightRenderer in _lightRenderers)
+                {
+                    if (lightRenderer != null)
+                        lightRenderer.sharedMaterial = _material;
                 }
             }
+
+            _material.SetColor(BaseColorId, color);
+            _material.SetColor(
+                EmissionColorId,
+                new Color(
+                    color.r * _emissionIntensity,
+                    color.g * _emissionIntensity,
+                    color.b * _emissionIntensity,
+                    1f
+                )
+            );
         }
     }
 }

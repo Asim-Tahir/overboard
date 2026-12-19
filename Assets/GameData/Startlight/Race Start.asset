@@ -15,12 +15,12 @@ MonoBehaviour:
   _loopSequence: 0
   _sequence:
   - Duration: 1
-    Material: {fileID: 2100000, guid: 2557c43ac56714019b06de49ea02660b, type: 2}
+    Color: {r: 0.40392157, g: 0.40392157, b: 0.40392157, a: 1}
   - Duration: 1
-    Material: {fileID: 2100000, guid: dfbadd2ddb1ee4c889c4551d97a91d56, type: 2}
+    Color: {r: 1, g: 0.11764706, b: 0, a: 1}
   - Duration: 1
-    Material: {fileID: 2100000, guid: ac585d40cf39146a18dd3882a650fb07, type: 2}
+    Color: {r: 1, g: 0.9882353, b: 0, a: 1}
   - Duration: 10
-    Material: {fileID: 2100000, guid: b98110735361047728011ff466f0604a, type: 2}
+    Color: {r: 0.2627451, g: 1, b: 0, a: 1}
   - Duration: 1
-    Material: {fileID: 2100000, guid: 2557c43ac56714019b06de49ea02660b, type: 2}
+    Color: {r: 0.40392157, g: 0.40392157, b: 0.40392157, a: 1}
