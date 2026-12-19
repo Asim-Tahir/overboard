@@ -1,6 +1,8 @@
 using System;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
+[NoAutoStaticsCleanup]
 public class GamePrefManager
 {
   public static GamePrefManager Instance { get; private set; }

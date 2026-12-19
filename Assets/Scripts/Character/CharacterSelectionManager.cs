@@ -2,9 +2,11 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Unity.Scripting.LifecycleManagement;
 
 using Overboard.UI.Selection;
 
+[NoAutoStaticsCleanup]
 public class CharacterSelectionManager : MonoBehaviour
 {
     [SerializeField] private List<CharacterSO> _characters;

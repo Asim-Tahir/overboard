@@ -3,11 +3,13 @@ using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
+using Unity.Scripting.LifecycleManagement;
 
 using Overboard.Settings;
 
 namespace Overboard.Audio
 {
+  [NoAutoStaticsCleanup]
   public class AudioManager : MonoBehaviour
   {
     public static AudioManager Instance { get; private set; }

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using NaughtyAttributes;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 using Overboard.Rival;
 using Overboard.Startlight;
@@ -11,6 +12,7 @@ namespace Overboard.Race
 {
   [RequireComponent(typeof(RaceCountdownManager))]
   [RequireComponent(typeof(RaceRouteManager))]
+  [NoAutoStaticsCleanup]
   public class RaceManager : MonoBehaviour
   {
     public static RaceManager Instance { get; private set; }

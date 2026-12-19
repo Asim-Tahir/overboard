@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Unity.Scripting.LifecycleManagement;
 
 using Overboard.UI.Loading;
 
@@ -10,6 +11,7 @@ namespace Overboard.SceneManagement
     /// behind the shared <see cref="LoadingUIController"/> instead of blocking the main
     /// thread with <c>SceneManager.LoadScene</c>.
     /// </summary>
+    [NoAutoStaticsCleanup]
     public static class SceneLoader
     {
         private static LoadingUIController _loadingUIController;

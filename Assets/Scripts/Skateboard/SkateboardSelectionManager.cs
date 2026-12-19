@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Unity.Scripting.LifecycleManagement;
 
 using Overboard.SceneManagement;
 using Overboard.Showroom.Spotlight;
@@ -10,6 +11,7 @@ using Overboard.UI.Selection;
 
 namespace Overboard.Skateboard
 {
+    [NoAutoStaticsCleanup]
     public class SkateboardSelectionManager : MonoBehaviour
     {
         [SerializeField] private List<SkateboardSO> _skateboards;

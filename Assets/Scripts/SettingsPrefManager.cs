@@ -1,8 +1,10 @@
 using System;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 namespace Overboard.Settings
 {
+  [NoAutoStaticsCleanup]
   public class SettingsPrefManager
   {
     public static SettingsPrefManager Instance { get; private set; }

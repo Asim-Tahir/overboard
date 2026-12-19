@@ -4,6 +4,7 @@ using Unity.AI.Navigation;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Animations;
+using Unity.Scripting.LifecycleManagement;
 
 using Overboard.Player;
 using Overboard.Race;
@@ -13,6 +14,7 @@ using Overboard.Skateboard.Enums;
 namespace Overboard.Rival
 {
     /// <summary>Spawns rivals at free spawnpoints.</summary>
+    [NoAutoStaticsCleanup]
     public class RivalSpawner : MonoBehaviour
     {
         private const string RIVALS_RESOURCES_FOLDER = "Rivals";
