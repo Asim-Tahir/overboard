@@ -381,6 +381,12 @@ namespace Overboard.UI.MainMenu
 
             UpdateVolumeControls();
 
+            if (_languageDropdown != null)
+            {
+                _languageDropdown.RegisterValueChangedCallback(OnLanguageChanged);
+                _languageDropdown.RegisterCallback<PointerDownEvent>(OnLanguageDropdownPointerDown);
+            }
+
             root.RegisterCallback<KeyDownEvent>(OnKeyDown);
 
             if (_footerLabel != null)
@@ -451,6 +457,13 @@ namespace Overboard.UI.MainMenu
             if (_sfxMuteButton != null)
             {
                 _sfxMuteButton.clicked -= ToggleSFXMute;
+            }
+
+            if (_languageDropdown != null)
+            {
+                _languageDropdown.UnregisterValueChangedCallback(OnLanguageChanged);
+                _languageDropdown.UnregisterCallback<PointerDownEvent>(OnLanguageDropdownPointerDown);
+                _languageDropdown.RemoveFromClassList("unity-base-popup-field--open");
             }
 
             if (_root != null)
@@ -559,6 +572,93 @@ namespace Overboard.UI.MainMenu
             SetText(_closeCreditsButton, L10n.Get("common.back"));
 
             BuildCredits();
+        }
+
+        private void OnLanguageChanged(ChangeEvent<string> evt)
+        {
+            if (_refreshingLanguage || _languageDropdown == null)
+            {
+                return;
+            }
+
+            L10n.SetLanguage(evt.newValue);
+        }
+
+        private void OnLanguageDropdownPointerDown(PointerDownEvent evt)
+        {
+            _languageDropdown.schedule.Execute(ConfigureLanguagePopup).ExecuteLater(0);
+        }
+
+        private void ConfigureLanguagePopup()
+        {
+            var popup = _languageDropdown?.panel?.visualTree?.Q<ScrollView>(className: "unity-base-dropdown__container-inner");
+            if (popup == null)
+            {
+                return;
+            }
+
+            popup.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
+            popup.verticalScrollerVisibility = ScrollerVisibility.Hidden;
+            popup.RegisterCallback<GeometryChangedEvent>(OnLanguagePopupGeometryChanged);
+            popup.RegisterCallback<DetachFromPanelEvent>(OnLanguagePopupClosed);
+
+            int selected = _languageDropdown.index;
+            var items = popup.contentContainer.Children().ToList();
+            for (int i = 0; i < items.Count; i++)
+            {
+                items[i].EnableInClassList("selected", i == selected);
+            }
+
+            _languageDropdown.AddToClassList("unity-base-popup-field--open");
+        }
+
+        private void OnLanguagePopupClosed(DetachFromPanelEvent evt)
+        {
+            _languageDropdown?.RemoveFromClassList("unity-base-popup-field--open");
+        }
+
+        private static void OnLanguagePopupGeometryChanged(GeometryChangedEvent evt)
+        {
+            if (evt.currentTarget is not ScrollView popup)
+            {
+                return;
+            }
+
+            float contentWidth = popup.contentContainer.layout.width;
+            if (contentWidth <= popup.layout.width + 0.5f)
+            {
+                return;
+            }
+
+            float panelWidth = popup.panel != null ? popup.panel.visualTree.layout.width : contentWidth;
+            float maxWidth = panelWidth - popup.worldBound.x - 24f;
+            popup.style.width = Mathf.Max(popup.layout.width, Mathf.Min(contentWidth, maxWidth));
+        }
+
+        private void RefreshLanguageDropdown()
+        {
+            if (_languageDropdown == null)
+            {
+                return;
+            }
+
+            _refreshingLanguage = true;
+
+            var languages = L10n.AvailableLanguages;
+            var codes = new List<string>(languages.Count);
+            foreach (var language in languages)
+            {
+                codes.Add(language.Identifier.Code);
+            }
+
+            _languageDropdown.choices = codes;
+            _languageDropdown.formatSelectedValueCallback = L10n.GetLanguageName;
+            _languageDropdown.formatListItemCallback = L10n.GetLanguageName;
+
+            var current = L10n.CurrentLocale;
+            _languageDropdown.SetValueWithoutNotify(current != null ? current.Identifier.Code : null);
+
+            _refreshingLanguage = false;
         }
 
         private static void SetText(TextElement element, string text)

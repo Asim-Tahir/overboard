@@ -152,6 +152,10 @@
   margin-bottom: 0;
 }
 
+#settingsDialog {
+  width: 900px;
+}
+
 .settings-row {
   flex-direction: row;
   align-items: center;

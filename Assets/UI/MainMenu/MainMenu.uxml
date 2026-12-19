@@ -64,6 +64,10 @@
           <ui:Button name="sfxMuteButton" class="mute-button" />
           <ui:Label name="sfxValueLabel" text="75%" class="settings-value" />
         </ui:VisualElement>
+        <ui:VisualElement class="settings-row">
+          <ui:Label name="languageLabel" text="LANGUAGE" class="settings-label" />
+          <ui:DropdownField name="languageDropdown" />
+        </ui:VisualElement>
         <ui:Button name="closeSettingsButton" text="BACK" class="menu-button dialog-button" />
       </ui:VisualElement>
     </ui:VisualElement>
