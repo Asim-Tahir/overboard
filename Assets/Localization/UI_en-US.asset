@@ -16,144 +16,218 @@ MonoBehaviour:
     m_Code: en-US
   m_SharedData: {fileID: 11400000, guid: 7dc2b1e493aab4fa38d6373b7542cd78, type: 2}
   m_Metadata:
-    m_Items: []
+    m_Items:
+    - rid: 2442578714836074803
   m_TableData:
   - m_Id: 816832512
     m_Localized: Pick a board. Drop in.
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074803
   - m_Id: 833609728
     m_Localized: PLAY
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074803
   - m_Id: 833609729
     m_Localized: HOW TO PLAY
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074803
   - m_Id: 833609730
     m_Localized: SETTINGS
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074803
   - m_Id: 833609731
     m_Localized: CREDITS
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074803
   - m_Id: 833609732
     m_Localized: QUIT
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074803
   - m_Id: 833609733
     m_Localized: Push and accelerate
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074803
   - m_Id: 833609734
     m_Localized: Brake
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074803
   - m_Id: 833609735
     m_Localized: Lean and steer
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074803
   - m_Id: 833609736
     m_Localized: Ollie
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074803
   - m_Id: 833609737
     m_Localized: Respawn
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074803
   - m_Id: 833609738
     m_Localized: Look around
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074803
   - m_Id: 833609739
     m_Localized: Pick your rider and board first, then drop in.
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074803
   - m_Id: 833609740
     m_Localized: BACK
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074803
   - m_Id: 833609741
     m_Localized: SETTINGS
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074803
   - m_Id: 833609742
     m_Localized: MUSIC
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074803
   - m_Id: 833609743
     m_Localized: SOUND EFFECTS
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074803
   - m_Id: 833609744
     m_Localized: LANGUAGE
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074803
   - m_Id: 833609745
     m_Localized: CREDITS
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074803
   - m_Id: 833609746
     m_Localized: by
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074803
   - m_Id: 833609747
     m_Localized: SPEED
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074803
   - m_Id: 833609748
     m_Localized: HANDLING
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074803
   - m_Id: 833609749
     m_Localized: PREV
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074803
   - m_Id: 833609750
     m_Localized: NEXT
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074803
   - m_Id: 833609751
     m_Localized: SELECT
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074803
   - m_Id: 833609752
     m_Localized: START
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074803
   - m_Id: 833609753
     m_Localized: No Character
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074803
   - m_Id: 833609754
-    m_Localized: LAP {0}/{1}
+    m_Localized: LAP {lap}/{total}
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074803
   - m_Id: 833609755
     m_Localized: SPEED
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074803
   - m_Id: 833609756
-    m_Localized: '{0} km/h'
+    m_Localized: '{speed} km/h'
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074803
   - m_Id: 837804032
     m_Localized: RANKINGS
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074803
   - m_Id: 837804033
     m_Localized: FIN
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074803
   - m_Id: 837804034
-    m_Localized: Lap {0}/{1}
+    m_Localized: Lap {lap}/{total}
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074803
   - m_Id: 837804035
     m_Localized: LOADING
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074803
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 2442578714836074803
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 816832512
+        - id: 833609728
+        - id: 833609729
+        - id: 833609730
+        - id: 833609731
+        - id: 833609732
+        - id: 833609733
+        - id: 833609734
+        - id: 833609735
+        - id: 833609736
+        - id: 833609737
+        - id: 833609738
+        - id: 833609739
+        - id: 833609740
+        - id: 833609741
+        - id: 833609742
+        - id: 833609743
+        - id: 833609744
+        - id: 833609745
+        - id: 833609746
+        - id: 833609747
+        - id: 833609748
+        - id: 833609749
+        - id: 833609750
+        - id: 833609751
+        - id: 833609752
+        - id: 833609753
+        - id: 833609754
+        - id: 833609755
+        - id: 833609756
+        - id: 837804032
+        - id: 837804033
+        - id: 837804034
+        - id: 837804035

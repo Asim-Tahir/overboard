@@ -16,144 +16,218 @@ MonoBehaviour:
     m_Code: tr-TR
   m_SharedData: {fileID: 11400000, guid: 7dc2b1e493aab4fa38d6373b7542cd78, type: 2}
   m_Metadata:
-    m_Items: []
+    m_Items:
+    - rid: 2442578714836074804
   m_TableData:
   - m_Id: 816832512
     m_Localized: "Tahtan\u0131 se\xE7. Piste gir."
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074804
   - m_Id: 833609728
     m_Localized: OYNA
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074804
   - m_Id: 833609729
     m_Localized: NASIL OYNANIR
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074804
   - m_Id: 833609730
     m_Localized: AYARLAR
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074804
   - m_Id: 833609731
     m_Localized: "KRED\u0130LER"
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074804
   - m_Id: 833609732
     m_Localized: "\xC7IKI\u015E"
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074804
   - m_Id: 833609733
     m_Localized: "\u0130t ve h\u0131zlan"
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074804
   - m_Id: 833609734
     m_Localized: Fren yap
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074804
   - m_Id: 833609735
     m_Localized: "E\u011Fil ve y\xF6n ver"
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074804
   - m_Id: 833609736
     m_Localized: Ollie
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074804
   - m_Id: 833609737
     m_Localized: "Yeniden do\u011F"
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074804
   - m_Id: 833609738
     m_Localized: Etrafa bak
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074804
   - m_Id: 833609739
     m_Localized: "\xD6nce s\xFCr\xFCc\xFCn\xFC ve tahtan\u0131 se\xE7, sonra piste gir."
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074804
   - m_Id: 833609740
     m_Localized: "GER\u0130"
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074804
   - m_Id: 833609741
     m_Localized: AYARLAR
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074804
   - m_Id: 833609742
     m_Localized: "M\xDCZ\u0130K"
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074804
   - m_Id: 833609743
     m_Localized: "SES EFEKTLER\u0130"
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074804
   - m_Id: 833609744
     m_Localized: "D\u0130L"
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074804
   - m_Id: 833609745
     m_Localized: "KRED\u0130LER"
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074804
   - m_Id: 833609746
     m_Localized: "haz\u0131rlayan:"
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074804
   - m_Id: 833609747
     m_Localized: HIZ
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074804
   - m_Id: 833609748
     m_Localized: KONTROL
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074804
   - m_Id: 833609749
     m_Localized: "\xD6NCEK\u0130"
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074804
   - m_Id: 833609750
     m_Localized: "SONRAK\u0130"
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074804
   - m_Id: 833609751
     m_Localized: "SE\xC7"
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074804
   - m_Id: 833609752
     m_Localized: "BA\u015ELA"
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074804
   - m_Id: 833609753
     m_Localized: Karakter Yok
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074804
   - m_Id: 833609754
-    m_Localized: TUR {0}/{1}
+    m_Localized: TUR {lap}/{total}
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074804
   - m_Id: 833609755
     m_Localized: HIZ
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074804
   - m_Id: 833609756
-    m_Localized: '{0} km/s'
+    m_Localized: '{speed} km/s'
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074804
   - m_Id: 837804032
     m_Localized: SIRALAMA
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074804
   - m_Id: 837804033
     m_Localized: "B\u0130T"
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074804
   - m_Id: 837804034
-    m_Localized: Tur {0}/{1}
+    m_Localized: Tur {lap}/{total}
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074804
   - m_Id: 837804035
     m_Localized: "Y\xDCKLEN\u0130YOR"
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 2442578714836074804
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 2442578714836074804
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 816832512
+        - id: 833609728
+        - id: 833609729
+        - id: 833609730
+        - id: 833609731
+        - id: 833609732
+        - id: 833609733
+        - id: 833609734
+        - id: 833609735
+        - id: 833609736
+        - id: 833609737
+        - id: 833609738
+        - id: 833609739
+        - id: 833609740
+        - id: 833609741
+        - id: 833609742
+        - id: 833609743
+        - id: 833609744
+        - id: 833609745
+        - id: 833609746
+        - id: 833609747
+        - id: 833609748
+        - id: 833609749
+        - id: 833609750
+        - id: 833609751
+        - id: 833609752
+        - id: 833609753
+        - id: 833609754
+        - id: 833609755
+        - id: 833609756
+        - id: 837804032
+        - id: 837804033
+        - id: 837804034
+        - id: 837804035
