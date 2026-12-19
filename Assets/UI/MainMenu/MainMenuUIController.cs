@@ -205,7 +205,7 @@ namespace Overboard.UI.MainMenu
             new(
                 title: "biskit Settings Icon",
                 author: "alekseevnn",
-                assetUrl: "https://github.com/alekseevnn/biskit-icons/blob/main/Assets/SettingsIcon.svg",
+                assetUrl: "https://github.com/alekseevnn/biskit-icons/blob/main/icons/settings.svg",
                 authorUrl: "https://github.com/alekseevnn"
             ),
             new(
