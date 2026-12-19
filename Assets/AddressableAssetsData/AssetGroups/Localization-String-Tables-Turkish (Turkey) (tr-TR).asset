@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Localization-String-Tables-Turkish (Turkey) (tr-TR)
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Localization-String-Tables-Turkish (Turkey) (tr-TR)
+  m_GUID: 84b22418aeaf849ba96f9bcff58909d7
+  m_SerializeEntries:
+  - m_GUID: 2df2f40ba93e04bf1972fae9bb990fe0
+    m_Address: UI_tr-TR
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-tr-TR
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 1
+  m_Settings: {fileID: 11400000, guid: 77b0b420ab9b747618ae676fc5e0e7c0, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 4830a5699354a4c83b05a4e2f2cfb2e2, type: 2}
+    - {fileID: 11400000, guid: 275a63393915a4b3b8cb725819ce6506, type: 2}
+    m_SchemaDisplayOrder:
+    - Localization-String-Tables-Turkish (Turkey) (tr-TR)_BundledAssetGroupSchema
+    - Localization-String-Tables-Turkish (Turkey) (tr-TR)_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

@@ -14,7 +14,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
   m_GroupName: Localization-Locales
   m_GUID: 61af9a9aac3504b25970ac518f68a8f7
-  m_SerializeEntries: []
+  m_SerializeEntries:
+  - m_GUID: bdbaff28d2fb0453d954f648b98a02de
+    m_Address: Turkish (Turkey) (tr-TR)
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f38e234a981b04eeb95fc612d536947e
+    m_Address: English (United States) (en-US)
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: 77b0b420ab9b747618ae676fc5e0e7c0, type: 2}
   m_SchemaSet:

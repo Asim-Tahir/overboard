@@ -15,7 +15,6 @@ MonoBehaviour:
   m_StartupSelectors:
   - rid: 2442578714836074763
   - rid: 2442578714836074764
-  - rid: 2442578714836074765
   m_AvailableLocales:
     rid: 2442578714836074766
   m_AssetDatabase:
@@ -40,11 +39,6 @@ MonoBehaviour:
     - rid: 2442578714836074764
       type: {class: SystemLocaleSelector, ns: UnityEngine.Localization.Settings, asm: Unity.Localization}
       data: 
-    - rid: 2442578714836074765
-      type: {class: SpecificLocaleSelector, ns: UnityEngine.Localization.Settings, asm: Unity.Localization}
-      data:
-        m_LocaleId:
-          m_Code: en
     - rid: 2442578714836074766
       type: {class: LocalesProvider, ns: UnityEngine.Localization.Settings, asm: Unity.Localization}
       data: 

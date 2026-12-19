@@ -1,0 +1,164 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UI Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: UI
+  m_TableCollectionNameGuidString: 7dc2b1e493aab4fa38d6373b7542cd78
+  m_Entries:
+  - m_Id: 816832512
+    m_Key: menu.tagline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 833609728
+    m_Key: menu.play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 833609729
+    m_Key: menu.howToPlay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 833609730
+    m_Key: menu.settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 833609731
+    m_Key: menu.credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 833609732
+    m_Key: menu.quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 833609733
+    m_Key: howToPlay.push
+    m_Metadata:
+      m_Items: []
+  - m_Id: 833609734
+    m_Key: howToPlay.brake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 833609735
+    m_Key: howToPlay.lean
+    m_Metadata:
+      m_Items: []
+  - m_Id: 833609736
+    m_Key: howToPlay.ollie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 833609737
+    m_Key: howToPlay.respawn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 833609738
+    m_Key: howToPlay.look
+    m_Metadata:
+      m_Items: []
+  - m_Id: 833609739
+    m_Key: howToPlay.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 833609740
+    m_Key: common.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 833609741
+    m_Key: settings.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 833609742
+    m_Key: settings.music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 833609743
+    m_Key: settings.soundEffects
+    m_Metadata:
+      m_Items: []
+  - m_Id: 833609744
+    m_Key: settings.language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 833609745
+    m_Key: credits.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 833609746
+    m_Key: credits.by
+    m_Metadata:
+      m_Items: []
+  - m_Id: 833609747
+    m_Key: selection.speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 833609748
+    m_Key: selection.handling
+    m_Metadata:
+      m_Items: []
+  - m_Id: 833609749
+    m_Key: selection.prev
+    m_Metadata:
+      m_Items: []
+  - m_Id: 833609750
+    m_Key: selection.next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 833609751
+    m_Key: selection.select
+    m_Metadata:
+      m_Items: []
+  - m_Id: 833609752
+    m_Key: selection.start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 833609753
+    m_Key: selection.noCharacter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 833609754
+    m_Key: hud.lap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 833609755
+    m_Key: hud.speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 833609756
+    m_Key: hud.speedUnit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 837804032
+    m_Key: hud.rankings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 837804033
+    m_Key: hud.finished
+    m_Metadata:
+      m_Items: []
+  - m_Id: 837804034
+    m_Key: hud.lapShort
+    m_Metadata:
+      m_Items: []
+  - m_Id: 837804035
+    m_Key: loading.title
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 2442578714836074797
+  references:
+    version: 2
+    RefIds:
+    - rid: 2442578714836074797
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1797677089505

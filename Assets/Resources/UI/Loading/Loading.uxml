@@ -3,7 +3,7 @@
   <ui:VisualElement name="loadingOverlay" class="loading-overlay hidden">
     <ui:VisualElement class="loading-card">
       <ui:Label text="OVERBOARD" class="loading-logo" />
-      <ui:Label text="LOADING" class="loading-title" />
+      <ui:Label name="loadingTitleLabel" text="LOADING" class="loading-title" />
       <ui:ProgressBar name="loadingProgressBar" class="loading-progress" />
       <ui:Label name="loadingPercentLabel" text="0%" class="loading-percent" />
     </ui:VisualElement>
