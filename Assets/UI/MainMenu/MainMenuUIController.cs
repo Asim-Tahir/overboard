@@ -201,6 +201,12 @@ namespace Overboard.UI.MainMenu
                 author: "Neo Theone",
                 assetUrl: "https://pixabay.com/sound-effects/people-321-go-sfx-mrstokes302-588516/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=588516",
                 authorUrl: "https://pixabay.com/users/mrstokes302-48032194/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=588516"
+            ),
+            new(
+                title: "biskit Settings Icon",
+                author: "alekseevnn",
+                assetUrl: "https://github.com/alekseevnn/biskit-icons/blob/main/Assets/SettingsIcon.svg",
+                authorUrl: "https://github.com/alekseevnn"
             )
         };
 
