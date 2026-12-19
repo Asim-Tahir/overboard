@@ -207,6 +207,12 @@ namespace Overboard.UI.MainMenu
                 author: "alekseevnn",
                 assetUrl: "https://github.com/alekseevnn/biskit-icons/blob/main/Assets/SettingsIcon.svg",
                 authorUrl: "https://github.com/alekseevnn"
+            ),
+            new(
+                title: "biskit Pause Icon",
+                author: "alekseevnn",
+                assetUrl: "https://github.com/alekseevnn/biskit-icons/blob/main/icons/pause.svg",
+                authorUrl: "https://github.com/alekseevnn"
             )
         };
 
