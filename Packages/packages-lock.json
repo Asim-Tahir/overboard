@@ -344,12 +344,6 @@
         "com.unity.modules.accessibility": "1.0.0"
       }
     },
-    "com.unity.modules.umbra": {
-      "version": "1.0.0",
-      "depth": 0,
-      "source": "builtin",
-      "dependencies": {}
-    },
     "com.unity.modules.unitywebrequest": {
       "version": "1.0.0",
       "depth": 1,
