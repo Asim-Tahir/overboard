@@ -36,6 +36,8 @@ namespace Overboard.Rival
 
         private readonly List<RivalSO> _rivalsPool = new();
 
+        private CharacterSO _playerCharacter;
+
         private static int _ignoredRivalSkateboardLayer = -1;
 
         private readonly List<RivalBrain> _spawnedRivals = new();
@@ -61,6 +63,8 @@ namespace Overboard.Rival
 
             if (_rivalsPool.Count == 0)
                 Debug.LogError($"[{nameof(RivalSpawner)}] no RivalSOs found in \"Resources/{RIVALS_RESOURCES_FOLDER}\"; rivals need character and skateboard pairs to spawn.", this);
+
+            _playerCharacter = FindAnyObjectByType<PlayerSpawner>()?.SelectedCharacter;
 
             SpawnRivals();
 
@@ -198,6 +202,9 @@ namespace Overboard.Rival
                 return false;
 
             if (rival.Character == CharacterSelectionManager.SelectedCharacter)
+                return false;
+
+            if (rival.Character == _playerCharacter)
                 return false;
 
             if (_claimedCharacters.Contains(rival.Character))
