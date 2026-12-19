@@ -168,7 +168,7 @@ namespace Overboard.UI.HUD
             // Force the dynamic labels to re-render with the new language.
             _displayedLap = 0;
             _displayedTotal = 0;
-            _displayedSpeed = 0;
+            _displayedSpeed = -1;
             _displayedFinished = false;
             foreach (var row in _rankingRowElements)
             {
