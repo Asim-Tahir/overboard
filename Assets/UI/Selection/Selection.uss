@@ -78,16 +78,6 @@
   border-radius: 10px;
 }
 
-.stat-bar .unity-progress-bar__background {
-  background-color: var(--color-track);
-  border-radius: 10px;
-}
-
-.stat-bar .unity-progress-bar__progress {
-  background-color: var(--color-accent);
-  border-radius: 10px 0 0 10px;
-}
-
 .selection-buttons {
   flex-direction: row;
   justify-content: space-between;
