@@ -17,9 +17,10 @@ namespace Overboard.Skateboard
             if ((_groundLayer.value & (1 << collision.gameObject.layer)) == 0)
                 return;
 
-            foreach (var contact in collision.contacts)
+            int contactCount = collision.contactCount;
+            for (int i = 0; i < contactCount; i++)
             {
-                if (contact.normal.y > _groundNormalThreshold)
+                if (collision.GetContact(i).normal.y > _groundNormalThreshold)
                 {
                     IsGrounded = true;
                     return;
