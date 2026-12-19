@@ -63,6 +63,7 @@ namespace Overboard.UI.Settings
         private bool _openRequested;
         private bool _pauseGame;
         private bool _paused;
+        private float _timeScale = 1f;
         private bool _audioPause;
         private Focusable _opener;
 
@@ -368,6 +369,7 @@ namespace Overboard.UI.Settings
                 return;
             }
 
+            _timeScale = Time.timeScale;
             _audioPause = AudioListener.pause;
             Time.timeScale = 0f;
             AudioListener.pause = true;
@@ -383,6 +385,7 @@ namespace Overboard.UI.Settings
                 return;
             }
 
+            Time.timeScale = _timeScale;
             AudioListener.pause = _audioPause;
             _paused = false;
         }
