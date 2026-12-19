@@ -189,6 +189,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 2442578714836074803
+  - m_Id: 837804036
+    m_Localized: NAME
+    m_Metadata:
+      m_Items:
+      - rid: 2442578714836074803
   references:
     version: 2
     RefIds:
@@ -231,3 +236,4 @@ MonoBehaviour:
         - id: 837804033
         - id: 837804034
         - id: 837804035
+        - id: 837804036

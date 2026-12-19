@@ -151,6 +151,10 @@ MonoBehaviour:
     m_Key: loading.title
     m_Metadata:
       m_Items: []
+  - m_Id: 837804036
+    m_Key: selection.name
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
