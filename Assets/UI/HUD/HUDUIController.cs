@@ -30,7 +30,7 @@ namespace Overboard.UI.HUD
 
         private sealed class RankingRow
         {
-            public string Key;
+            public (bool IsPlayer, string Name) Key;
             public VisualElement Root;
             public Label Rank;
             public Label Name;
@@ -59,7 +59,7 @@ namespace Overboard.UI.HUD
 
         private VisualElement _rankingRows;
         private readonly List<RankingRow> _rankingRowElements = new();
-        private readonly Dictionary<string, RankingRow> _rankingRowsByKey = new();
+        private readonly Dictionary<(bool IsPlayer, string Name), RankingRow> _rankingRowsByKey = new();
 
         private void Awake()
         {
@@ -254,7 +254,7 @@ namespace Overboard.UI.HUD
             for (int i = 0; i < rankings.Count; i++)
             {
                 var ranking = rankings[i];
-                string key = GetRacerKey(ranking);
+                (bool IsPlayer, string Name) key = GetRacerKey(ranking);
                 var row = FindRow(key) ?? CreateRow(ranking, key);
 
                 UpdateRow(row, ranking, i + 1, totalLaps);
@@ -273,12 +273,12 @@ namespace Overboard.UI.HUD
             }
         }
 
-        private static string GetRacerKey(RaceRanking ranking)
+        private static (bool IsPlayer, string Name) GetRacerKey(RaceRanking ranking)
         {
-            return (ranking.IsPlayer ? "P:" : "R:") + ranking.Name;
+            return (ranking.IsPlayer, ranking.Name);
         }
 
-        private static int IndexOfRacer(IReadOnlyList<RaceRanking> rankings, string key)
+        private static int IndexOfRacer(IReadOnlyList<RaceRanking> rankings, (bool IsPlayer, string Name) key)
         {
             for (int i = 0; i < rankings.Count; i++)
             {
@@ -291,12 +291,12 @@ namespace Overboard.UI.HUD
             return -1;
         }
 
-        private RankingRow FindRow(string key)
+        private RankingRow FindRow((bool IsPlayer, string Name) key)
         {
-            return key != null && _rankingRowsByKey.TryGetValue(key, out var row) ? row : null;
+            return _rankingRowsByKey.TryGetValue(key, out var row) ? row : null;
         }
 
-        private RankingRow CreateRow(RaceRanking ranking, string key)
+        private RankingRow CreateRow(RaceRanking ranking, (bool IsPlayer, string Name) key)
         {
             var root = new VisualElement();
             root.AddToClassList(RANKING_ROW_CLASS);
