@@ -63,7 +63,7 @@ namespace Overboard.UI.Settings
         private bool _openRequested;
         private bool _pauseGame;
         private bool _paused;
-        private float _storedTimeScale = 1f;
+        private bool _audioPause;
         private Focusable _opener;
 
         private readonly SettingsPrefManager _settingsPrefManager = SettingsPrefManager.GetInstance();
@@ -368,8 +368,9 @@ namespace Overboard.UI.Settings
                 return;
             }
 
-            _storedTimeScale = Time.timeScale;
+            _audioPause = AudioListener.pause;
             Time.timeScale = 0f;
+            AudioListener.pause = true;
             _paused = true;
         }
 
@@ -382,7 +383,7 @@ namespace Overboard.UI.Settings
                 return;
             }
 
-            Time.timeScale = _storedTimeScale;
+            AudioListener.pause = _audioPause;
             _paused = false;
         }
 
