@@ -4,6 +4,16 @@
   top: var(--spacing-12);
 }
 
+.hud-settings-open-root {
+  position: absolute;
+  right: var(--spacing-8);
+  top: var(--spacing-8);
+}
+
+.hud-settings-open-button {
+  margin-bottom: 0;
+}
+
 .lap-panel {
   width: 320px;
   padding: var(--spacing-8) var(--spacing-12) var(--spacing-12);
@@ -76,8 +86,8 @@
 
 .ranking-panel {
   position: absolute;
-  top: var(--spacing-12);
-  right: var(--spacing-12);
+  top: var(--spacing-48);
+  right: var(--spacing-8);
   width: 440px;
   padding: var(--spacing-8) var(--spacing-12) var(--spacing-12);
   background-color: var(--color-panel-bg);

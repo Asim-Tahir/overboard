@@ -1,6 +1,11 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
   <ui:Style src="Selection.uss" />
   <ui:VisualElement name="root" class="selection-root">
+    <ui:VisualElement name="settingsButtonRoot" class="settings-open-root">
+      <ui:Button name="settingsButton" tooltip="SETTINGS" class="menu-button settings-icon-button settings-open-button">
+        <ui:VisualElement class="settings-icon" picking-mode="Ignore" />
+      </ui:Button>
+    </ui:VisualElement>
     <ui:VisualElement name="characterPanel" class="selection-panel">
       <ui:Label name="characterNameLabel" text="Character Name" class="selection-title" />
       <ui:VisualElement class="stat-row">

@@ -1,16 +1,12 @@
-using System.Collections.Generic;
-using System.Linq;
-
 using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Unity.Scripting.LifecycleManagement;
 
-using Overboard.Audio;
 using Overboard.Localization;
 using Overboard.SceneManagement;
-using Overboard.Settings;
 using Overboard.UI.Common.Animation;
+using Overboard.UI.Settings;
 
 namespace Overboard.UI.MainMenu
 {
@@ -29,15 +25,6 @@ namespace Overboard.UI.MainMenu
         private Button _quitButton;
         private Button _closeHowToPlayButton;
         private Button _settingsButton;
-        private Button _closeSettingsButton;
-        private VisualElement _settingsPanel;
-        private VisualElement _settingsDialog;
-        private Slider _musicSlider;
-        private Slider _sfxSlider;
-        private Label _musicValueLabel;
-        private Label _sfxValueLabel;
-        private Button _musicMuteButton;
-        private Button _sfxMuteButton;
         private Label _footerLabel;
         private int _lastUIVersion = -1;
 
@@ -50,12 +37,6 @@ namespace Overboard.UI.MainMenu
         private Label _ollieDescLabel;
         private Label _respawnDescLabel;
         private Label _lookDescLabel;
-        private Label _settingsTitle;
-        private Label _musicLabel;
-        private Label _sfxLabel;
-        private Label _languageLabel;
-        private DropdownField _languageDropdown;
-        private bool _refreshingLanguage;
         private Label _creditsTitle;
 
         private Button _creditsButton;
@@ -63,8 +44,6 @@ namespace Overboard.UI.MainMenu
         private VisualElement _creditsPanel;
         private VisualElement _creditsDialog;
         private ScrollView _creditsScroll;
-
-        private readonly SettingsPrefManager _settingsPrefManager = SettingsPrefManager.GetInstance();
 
         private readonly struct CreditEntry
         {
@@ -227,7 +206,6 @@ namespace Overboard.UI.MainMenu
         private void Awake()
         {
             _panelRenderer = GetComponent<PanelRenderer>();
-            _settingsPrefManager.Load();
         }
 
         private void OnEnable()
@@ -285,15 +263,6 @@ namespace Overboard.UI.MainMenu
             _footerLabel = root.Q<Label>("footerLabel");
 
             _settingsButton = root.Q<Button>("settingsButton");
-            _closeSettingsButton = root.Q<Button>("closeSettingsButton");
-            _settingsPanel = root.Q<VisualElement>("settingsPanel");
-            _settingsDialog = root.Q<VisualElement>("settingsDialog");
-            _musicSlider = root.Q<Slider>("musicSlider");
-            _sfxSlider = root.Q<Slider>("sfxSlider");
-            _musicValueLabel = root.Q<Label>("musicValueLabel");
-            _sfxValueLabel = root.Q<Label>("sfxValueLabel");
-            _musicMuteButton = root.Q<Button>("musicMuteButton");
-            _sfxMuteButton = root.Q<Button>("sfxMuteButton");
 
             _taglineLabel = root.Q<Label>("taglineLabel");
             _howToPlayTitle = root.Q<Label>("howToPlayTitle");
@@ -304,11 +273,6 @@ namespace Overboard.UI.MainMenu
             _ollieDescLabel = root.Q<Label>("ollieDescLabel");
             _respawnDescLabel = root.Q<Label>("respawnDescLabel");
             _lookDescLabel = root.Q<Label>("lookDescLabel");
-            _settingsTitle = root.Q<Label>("settingsTitle");
-            _musicLabel = root.Q<Label>("musicLabel");
-            _sfxLabel = root.Q<Label>("sfxLabel");
-            _languageLabel = root.Q<Label>("languageLabel");
-            _languageDropdown = root.Q<DropdownField>("languageDropdown");
             _creditsTitle = root.Q<Label>("creditsTitle");
 
             _creditsButton = root.Q<Button>("creditsButton");
@@ -339,12 +303,7 @@ namespace Overboard.UI.MainMenu
 
             if (_settingsButton != null)
             {
-                _settingsButton.clicked += ShowSettings;
-            }
-
-            if (_closeSettingsButton != null)
-            {
-                _closeSettingsButton.clicked += HideSettings;
+                _settingsButton.clicked += OpenSettings;
             }
 
             if (_creditsButton != null)
@@ -358,36 +317,6 @@ namespace Overboard.UI.MainMenu
             }
 
             BuildCredits();
-
-            if (_musicSlider != null)
-            {
-                _musicSlider.RegisterValueChangedCallback(OnMusicVolumeChanged);
-                _musicSlider.SetValueWithoutNotify(_settingsPrefManager.MusicVolume * 100f);
-            }
-
-            if (_sfxSlider != null)
-            {
-                _sfxSlider.RegisterValueChangedCallback(OnSFXVolumeChanged);
-                _sfxSlider.SetValueWithoutNotify(_settingsPrefManager.SFXVolume * 100f);
-            }
-
-            if (_musicMuteButton != null)
-            {
-                _musicMuteButton.clicked += ToggleMusicMute;
-            }
-
-            if (_sfxMuteButton != null)
-            {
-                _sfxMuteButton.clicked += ToggleSFXMute;
-            }
-
-            UpdateVolumeControls();
-
-            if (_languageDropdown != null)
-            {
-                _languageDropdown.RegisterValueChangedCallback(OnLanguageChanged);
-                _languageDropdown.RegisterCallback<PointerDownEvent>(OnLanguageDropdownPointerDown);
-            }
 
             root.RegisterCallback<KeyDownEvent>(OnKeyDown);
 
@@ -423,12 +352,7 @@ namespace Overboard.UI.MainMenu
 
             if (_settingsButton != null)
             {
-                _settingsButton.clicked -= ShowSettings;
-            }
-
-            if (_closeSettingsButton != null)
-            {
-                _closeSettingsButton.clicked -= HideSettings;
+                _settingsButton.clicked -= OpenSettings;
             }
 
             if (_creditsButton != null)
@@ -439,33 +363,6 @@ namespace Overboard.UI.MainMenu
             if (_closeCreditsButton != null)
             {
                 _closeCreditsButton.clicked -= HideCredits;
-            }
-
-            if (_musicSlider != null)
-            {
-                _musicSlider.UnregisterValueChangedCallback(OnMusicVolumeChanged);
-            }
-
-            if (_sfxSlider != null)
-            {
-                _sfxSlider.UnregisterValueChangedCallback(OnSFXVolumeChanged);
-            }
-
-            if (_musicMuteButton != null)
-            {
-                _musicMuteButton.clicked -= ToggleMusicMute;
-            }
-
-            if (_sfxMuteButton != null)
-            {
-                _sfxMuteButton.clicked -= ToggleSFXMute;
-            }
-
-            if (_languageDropdown != null)
-            {
-                _languageDropdown.UnregisterValueChangedCallback(OnLanguageChanged);
-                _languageDropdown.UnregisterCallback<PointerDownEvent>(OnLanguageDropdownPointerDown);
-                _languageDropdown.RemoveFromClassList("unity-base-popup-field--open");
             }
 
             if (_root != null)
@@ -481,15 +378,6 @@ namespace Overboard.UI.MainMenu
             _quitButton = null;
             _closeHowToPlayButton = null;
             _settingsButton = null;
-            _closeSettingsButton = null;
-            _settingsPanel = null;
-            _settingsDialog = null;
-            _musicSlider = null;
-            _sfxSlider = null;
-            _musicValueLabel = null;
-            _sfxValueLabel = null;
-            _musicMuteButton = null;
-            _sfxMuteButton = null;
             _footerLabel = null;
             _taglineLabel = null;
             _howToPlayTitle = null;
@@ -500,11 +388,6 @@ namespace Overboard.UI.MainMenu
             _ollieDescLabel = null;
             _respawnDescLabel = null;
             _lookDescLabel = null;
-            _settingsTitle = null;
-            _musicLabel = null;
-            _sfxLabel = null;
-            _languageLabel = null;
-            _languageDropdown = null;
             _creditsTitle = null;
             _creditsButton = null;
             _closeCreditsButton = null;
@@ -520,11 +403,7 @@ namespace Overboard.UI.MainMenu
                 return;
             }
 
-            if (IsSettingsVisible())
-            {
-                HideSettings();
-            }
-            else if (IsCreditsVisible())
+            if (IsCreditsVisible())
             {
                 HideCredits();
             }
@@ -563,104 +442,10 @@ namespace Overboard.UI.MainMenu
             SetText(_howToPlayNoteLabel, L10n.Get("howToPlay.note"));
             SetText(_closeHowToPlayButton, L10n.Get("common.back"));
 
-            SetText(_settingsTitle, L10n.Get("settings.title"));
-            SetText(_musicLabel, L10n.Get("settings.music"));
-            SetText(_sfxLabel, L10n.Get("settings.soundEffects"));
-            SetText(_languageLabel, L10n.Get("settings.language"));
-            RefreshLanguageDropdown();
-            SetText(_closeSettingsButton, L10n.Get("common.back"));
-
             SetText(_creditsTitle, L10n.Get("credits.title"));
             SetText(_closeCreditsButton, L10n.Get("common.back"));
 
             BuildCredits();
-        }
-
-        private void OnLanguageChanged(ChangeEvent<string> evt)
-        {
-            if (_refreshingLanguage || _languageDropdown == null)
-            {
-                return;
-            }
-
-            L10n.SetLanguage(evt.newValue);
-        }
-
-        private void OnLanguageDropdownPointerDown(PointerDownEvent evt)
-        {
-            _languageDropdown.schedule.Execute(ConfigureLanguagePopup).ExecuteLater(0);
-        }
-
-        private void ConfigureLanguagePopup()
-        {
-            var popup = _languageDropdown?.panel?.visualTree?.Q<ScrollView>(className: "unity-base-dropdown__container-inner");
-            if (popup == null)
-            {
-                return;
-            }
-
-            popup.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
-            popup.verticalScrollerVisibility = ScrollerVisibility.Hidden;
-            popup.RegisterCallback<GeometryChangedEvent>(OnLanguagePopupGeometryChanged);
-            popup.RegisterCallback<DetachFromPanelEvent>(OnLanguagePopupClosed);
-
-            int selected = _languageDropdown.index;
-            var items = popup.contentContainer.Children().ToList();
-            for (int i = 0; i < items.Count; i++)
-            {
-                items[i].EnableInClassList("selected", i == selected);
-            }
-
-            _languageDropdown.AddToClassList("unity-base-popup-field--open");
-        }
-
-        private void OnLanguagePopupClosed(DetachFromPanelEvent evt)
-        {
-            _languageDropdown?.RemoveFromClassList("unity-base-popup-field--open");
-        }
-
-        private static void OnLanguagePopupGeometryChanged(GeometryChangedEvent evt)
-        {
-            if (evt.currentTarget is not ScrollView popup)
-            {
-                return;
-            }
-
-            float contentWidth = popup.contentContainer.layout.width;
-            if (contentWidth <= popup.layout.width + 0.5f)
-            {
-                return;
-            }
-
-            float panelWidth = popup.panel != null ? popup.panel.visualTree.layout.width : contentWidth;
-            float maxWidth = panelWidth - popup.worldBound.x - 24f;
-            popup.style.width = Mathf.Max(popup.layout.width, Mathf.Min(contentWidth, maxWidth));
-        }
-
-        private void RefreshLanguageDropdown()
-        {
-            if (_languageDropdown == null)
-            {
-                return;
-            }
-
-            _refreshingLanguage = true;
-
-            var languages = L10n.AvailableLanguages;
-            var codes = new List<string>(languages.Count);
-            foreach (var language in languages)
-            {
-                codes.Add(language.Identifier.Code);
-            }
-
-            _languageDropdown.choices = codes;
-            _languageDropdown.formatSelectedValueCallback = L10n.GetLanguageName;
-            _languageDropdown.formatListItemCallback = L10n.GetLanguageName;
-
-            var current = L10n.CurrentLocale;
-            _languageDropdown.SetValueWithoutNotify(current != null ? current.Identifier.Code : null);
-
-            _refreshingLanguage = false;
         }
 
         private static void SetText(TextElement element, string text)
@@ -774,163 +559,9 @@ namespace Overboard.UI.MainMenu
             label.RegisterCallback<ClickEvent>(_ => Application.OpenURL(url));
         }
 
-        private bool IsSettingsVisible()
+        public void OpenSettings()
         {
-            return _settingsPanel != null && !_settingsPanel.ClassListContains("hidden");
-        }
-
-        public void ShowSettings()
-        {
-            if (_settingsPanel == null)
-            {
-                return;
-            }
-
-            RefreshSettingsControls();
-            _settingsPanel.RemoveFromClassList("hidden");
-            UIShowAnimation.ShowWithPop(_settingsDialog);
-            _closeSettingsButton?.Focus();
-        }
-
-        public void HideSettings()
-        {
-            if (_settingsPanel == null)
-            {
-                return;
-            }
-
-            var overlay = _settingsPanel;
-            UIShowAnimation.HideWithPop(_settingsDialog, () => overlay.AddToClassList("hidden"));
-            _settingsButton?.Focus();
-        }
-
-        private void RefreshSettingsControls()
-        {
-            if (_musicSlider != null)
-            {
-                _musicSlider.SetValueWithoutNotify(_settingsPrefManager.MusicVolume * 100f);
-            }
-
-            if (_sfxSlider != null)
-            {
-                _sfxSlider.SetValueWithoutNotify(_settingsPrefManager.SFXVolume * 100f);
-            }
-
-            UpdateVolumeControls();
-        }
-
-        private void OnMusicVolumeChanged(ChangeEvent<float> evt)
-        {
-            float volume = evt.newValue / 100f;
-
-            if (AudioManager.Instance != null)
-            {
-                AudioManager.Instance.SetMusicVolume(volume);
-            }
-            else
-            {
-                _settingsPrefManager.SetMusicVolume(volume);
-            }
-
-            UpdateVolumeControls();
-        }
-
-        private void OnSFXVolumeChanged(ChangeEvent<float> evt)
-        {
-            float volume = evt.newValue / 100f;
-
-            if (AudioManager.Instance != null)
-            {
-                AudioManager.Instance.SetSFXVolume(volume);
-            }
-            else
-            {
-                _settingsPrefManager.SetSFXVolume(volume);
-            }
-
-            UpdateVolumeControls();
-        }
-
-        private void UpdateVolumeLabels()
-        {
-            if (_musicValueLabel != null && _musicSlider != null)
-            {
-                _musicValueLabel.text = $"{Mathf.RoundToInt(_musicSlider.value)}%";
-            }
-
-            if (_sfxValueLabel != null && _sfxSlider != null)
-            {
-                _sfxValueLabel.text = $"{Mathf.RoundToInt(_sfxSlider.value)}%";
-            }
-        }
-
-        private void ToggleMusicMute()
-        {
-            bool muted = !_settingsPrefManager.MusicMuted;
-
-            if (AudioManager.Instance != null)
-            {
-                AudioManager.Instance.SetMusicMuted(muted);
-            }
-            else
-            {
-                _settingsPrefManager.SetMusicMuted(muted);
-            }
-
-            UpdateVolumeControls();
-        }
-
-        private void ToggleSFXMute()
-        {
-            bool muted = !_settingsPrefManager.SFXMuted;
-
-            if (AudioManager.Instance != null)
-            {
-                AudioManager.Instance.SetSFXMuted(muted);
-            }
-            else
-            {
-                _settingsPrefManager.SetSFXMuted(muted);
-            }
-
-            UpdateVolumeControls();
-        }
-
-        private void UpdateVolumeControls()
-        {
-            UpdateVolumeLabels();
-            UpdateVolumeIcons();
-        }
-
-        private void UpdateVolumeIcons()
-        {
-            UpdateVolumeIcon(_musicMuteButton, _settingsPrefManager.MusicMuted, _musicSlider);
-            UpdateVolumeIcon(_sfxMuteButton, _settingsPrefManager.SFXMuted, _sfxSlider);
-        }
-
-        private static void UpdateVolumeIcon(Button button, bool muted, Slider slider)
-        {
-            if (button == null)
-            {
-                return;
-            }
-
-            float value = slider != null ? slider.value : 0f;
-            string stateClass = GetVolumeStateClass(muted, value);
-
-            button.EnableInClassList("muted", stateClass == "muted");
-            button.EnableInClassList("volume-low", stateClass == "volume-low");
-            button.EnableInClassList("volume-medium", stateClass == "volume-medium");
-            button.EnableInClassList("volume-high", stateClass == "volume-high");
-        }
-
-        private static string GetVolumeStateClass(bool muted, float value)
-        {
-            if (muted || value <= 0f) return "muted";
-            if (value < 34f) return "volume-low";
-            if (value < 67f) return "volume-medium";
-
-            return "volume-high";
+            SettingsUIController.Open(_settingsButton);
         }
 
         public void Quit()

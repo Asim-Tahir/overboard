@@ -1,0 +1,99 @@
+.settings-root {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  -unity-font-definition: var(--font-glock);
+}
+
+.settings-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-scrim-strong);
+}
+
+.settings-dialog {
+  width: 900px;
+  padding: var(--spacing-24) var(--spacing-28);
+  align-items: stretch;
+  background-color: var(--color-panel-bg-solid);
+  border-width: var(--spacing-1);
+  border-color: var(--color-panel-border);
+  border-radius: var(--spacing-8);
+}
+
+.settings-title {
+  font-size: var(--text-6xl);
+  letter-spacing: var(--spacing-2);
+  color: var(--color-accent);
+  margin-bottom: var(--spacing-16);
+}
+
+.settings-row {
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: var(--spacing-12);
+}
+
+.settings-label {
+  width: 260px;
+  max-width: 260px;
+  font-size: var(--text-4xl);
+  color: var(--color-text);
+}
+
+.settings-value {
+  width: 96px;
+  font-size: var(--text-3xl);
+  color: var(--color-accent);
+  -unity-text-align: middle-center;
+}
+
+.settings-slider {
+  flex-grow: 1;
+  height: var(--spacing-16);
+  margin-left: var(--spacing-16);
+  margin-right: var(--spacing-8);
+}
+
+.settings-mute-button {
+  width: var(--spacing-24);
+  height: var(--spacing-24);
+  padding: 0;
+  background-color: transparent;
+  border-width: 0;
+  -unity-background-scale-mode: scale-to-fit;
+  -unity-background-image-tint-color: var(--color-text);
+}
+
+.settings-mute-button:hover {
+  -unity-background-image-tint-color: var(--color-accent);
+}
+
+.settings-mute-button.volume-low {
+  background-image: url("project://database/Assets/UI/Common/Icons/speaker-low.svg");
+}
+
+.settings-mute-button.volume-medium {
+  background-image: url("project://database/Assets/UI/Common/Icons/speaker-medium.svg");
+}
+
+.settings-mute-button.volume-high {
+  background-image: url("project://database/Assets/UI/Common/Icons/speaker-high.svg");
+}
+
+.settings-mute-button.muted {
+  background-image: url("project://database/Assets/UI/Common/Icons/speaker-muted.svg");
+  -unity-background-image-tint-color: var(--color-text-dim);
+}
+
+.settings-dialog-button {
+  margin-top: var(--spacing-12);
+  margin-bottom: 0;
+}

@@ -5,6 +5,7 @@ using UnityEngine.UIElements;
 using Overboard.Localization;
 using Overboard.Player;
 using Overboard.Race;
+using Overboard.UI.Settings;
 
 namespace Overboard.UI.HUD
 {
@@ -44,6 +45,8 @@ namespace Overboard.UI.HUD
             public IVisualElementScheduledItem FlashSchedule;
         }
 
+        public VisualElement Root { get; private set; }
+
         private PanelRenderer _panelRenderer;
         private Label _lapLabel;
         private Label _speedTitleLabel;
@@ -51,7 +54,9 @@ namespace Overboard.UI.HUD
         private VisualElement _lapPips;
         private VisualElement _progressFill;
         private Label _speedLabel;
+        private Button _settingsButton;
         private PlayerSkateboardController _playerSkateboard;
+        private int _lastUIVersion = -1;
         private int _displayedLap;
         private int _displayedTotal;
         private int _displayedSpeed;
@@ -86,10 +91,13 @@ namespace Overboard.UI.HUD
                 _panelRenderer.UnregisterUIReloadCallback(OnUIReload);
             }
 
+            Root = null;
+            _lastUIVersion = -1;
             _lapLabel = null;
             _lapPips = null;
             _progressFill = null;
             _speedLabel = null;
+            UnwireSettingsButton();
             _playerSkateboard = null;
             _rankingRows = null;
             _rankingRowElements.Clear();
@@ -102,6 +110,22 @@ namespace Overboard.UI.HUD
 
         private void OnUIReload(PanelRenderer panelRenderer, VisualElement root, int version)
         {
+            if (version == _lastUIVersion && Root != null)
+            {
+                return;
+            }
+
+            _lastUIVersion = version;
+
+            Root = root;
+            UnwireSettingsButton();
+
+            _settingsButton = root.Q<Button>("settingsButton");
+            if (_settingsButton != null)
+            {
+                _settingsButton.clicked += OpenSettings;
+            }
+
             _lapLabel = root.Q<Label>("lapLabel");
             _speedTitleLabel = root.Q<Label>("speedTitleLabel");
             _rankingsTitleLabel = root.Q<Label>("rankingsTitleLabel");
@@ -118,6 +142,23 @@ namespace Overboard.UI.HUD
 
             ApplyLocalization();
             Refresh();
+        }
+
+        private void UnwireSettingsButton()
+        {
+            if (_settingsButton == null)
+            {
+                return;
+            }
+
+            _settingsButton.clicked -= OpenSettings;
+            _settingsButton = null;
+        }
+
+        /// <summary>Opens the shared settings overlay and pauses the race while it is visible.</summary>
+        public void OpenSettings()
+        {
+            SettingsUIController.Open(_settingsButton, true);
         }
 
         private void OnLocaleChanged()
@@ -148,6 +189,11 @@ namespace Overboard.UI.HUD
             if (_rankingsTitleLabel != null)
             {
                 _rankingsTitleLabel.text = L10n.Get("hud.rankings");
+            }
+
+            if (_settingsButton != null)
+            {
+                _settingsButton.tooltip = L10n.Get("menu.settings");
             }
         }
 

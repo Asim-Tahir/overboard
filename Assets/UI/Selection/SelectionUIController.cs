@@ -5,6 +5,7 @@ using UnityEngine.UIElements;
 using Overboard.Localization;
 using Overboard.Skateboard;
 using Overboard.UI.Common.Animation;
+using Overboard.UI.Settings;
 
 namespace Overboard.UI.Selection
 {
@@ -44,6 +45,8 @@ namespace Overboard.UI.Selection
         private Button _skateboardNextButton;
         private Button _skateboardStartButton;
         private Button _skateboardBackButton;
+
+        private Button _settingsButton;
 
         private void Awake()
         {
@@ -176,6 +179,9 @@ namespace Overboard.UI.Selection
             _skateboardNextButton = root.Q<Button>("skateboardNextButton");
             _skateboardStartButton = root.Q<Button>("skateboardStartButton");
             _skateboardBackButton = root.Q<Button>("skateboardBackButton");
+            _settingsButton = root.Q<Button>("settingsButton");
+
+            if (_settingsButton != null) _settingsButton.clicked += OpenSettings;
 
             if (_characterPrevButton != null && _characterManager != null) _characterPrevButton.clicked += _characterManager.PrevCharacter;
             if (_characterNextButton != null && _characterManager != null) _characterNextButton.clicked += _characterManager.NextCharacter;
@@ -193,6 +199,8 @@ namespace Overboard.UI.Selection
 
         private void Unwire()
         {
+            if (_settingsButton != null) _settingsButton.clicked -= OpenSettings;
+
             if (_characterPrevButton != null && _characterManager != null) _characterPrevButton.clicked -= _characterManager.PrevCharacter;
             if (_characterNextButton != null && _characterManager != null) _characterNextButton.clicked -= _characterManager.NextCharacter;
             if (_characterConfirmButton != null && _characterManager != null) _characterConfirmButton.clicked -= _characterManager.ConfirmCharacter;
@@ -221,6 +229,12 @@ namespace Overboard.UI.Selection
             _skateboardNextButton = null;
             _skateboardStartButton = null;
             _skateboardBackButton = null;
+            _settingsButton = null;
+        }
+
+        public void OpenSettings()
+        {
+            SettingsUIController.Open(_settingsButton);
         }
 
         private void RefreshCharacterUI()
@@ -262,6 +276,10 @@ namespace Overboard.UI.Selection
             SetText(_skateboardPrevButton, L10n.Get("selection.prev"));
             SetText(_skateboardStartButton, L10n.Get("selection.start"));
             SetText(_skateboardNextButton, L10n.Get("selection.next"));
+            if (_settingsButton != null)
+            {
+                _settingsButton.tooltip = L10n.Get("menu.settings");
+            }
 
             RefreshSkateboardUI();
         }

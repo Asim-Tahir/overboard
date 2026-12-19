@@ -152,68 +152,6 @@
   margin-bottom: 0;
 }
 
-#settingsDialog {
-  width: 900px;
-}
-
-.settings-row {
-  flex-direction: row;
-  align-items: center;
-  margin-bottom: var(--spacing-12);
-}
-
-.settings-label {
-  width: 260px;
-  max-width: 260px;
-  font-size: var(--text-4xl);
-  color: var(--color-text);
-}
-
-.settings-value {
-  width: 96px;
-  font-size: var(--text-3xl);
-  color: var(--color-accent);
-  -unity-text-align: middle-center;
-}
-
-.settings-slider {
-  flex-grow: 1;
-  height: 32px;
-  margin-left: var(--spacing-16);
-  margin-right: var(--spacing-8);
-}
-
-.mute-button {
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  background-color: transparent;
-  border-width: 0;
-  -unity-background-scale-mode: scale-to-fit;
-  -unity-background-image-tint-color: var(--color-text);
-}
-
-.mute-button:hover {
-  -unity-background-image-tint-color: var(--color-accent);
-}
-
-.mute-button.volume-low {
-  background-image: url("project://database/Assets/UI/Common/Icons/speaker-low.svg");
-}
-
-.mute-button.volume-medium {
-  background-image: url("project://database/Assets/UI/Common/Icons/speaker-medium.svg");
-}
-
-.mute-button.volume-high {
-  background-image: url("project://database/Assets/UI/Common/Icons/speaker-high.svg");
-}
-
-.mute-button.muted {
-  background-image: url("project://database/Assets/UI/Common/Icons/speaker-muted.svg");
-  -unity-background-image-tint-color: var(--color-text-dim);
-}
-
 .credits-dialog {
   max-height: 85%;
 }
