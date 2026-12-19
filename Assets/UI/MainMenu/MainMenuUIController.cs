@@ -5,6 +5,7 @@ using Unity.Scripting.LifecycleManagement;
 
 using Overboard.Localization;
 using Overboard.SceneManagement;
+using Overboard.UI.Common;
 using Overboard.UI.Common.Animation;
 using Overboard.UI.Settings;
 
@@ -425,35 +426,27 @@ namespace Overboard.UI.MainMenu
                 return;
             }
 
-            SetText(_playButton, L10n.Get("menu.play"));
-            SetText(_howToPlayButton, L10n.Get("menu.howToPlay"));
-            SetText(_settingsButton, L10n.Get("menu.settings"));
-            SetText(_creditsButton, L10n.Get("menu.credits"));
-            SetText(_quitButton, L10n.Get("menu.quit"));
-            SetText(_taglineLabel, L10n.Get("menu.tagline"));
+            UITextUtility.SetText(_playButton, L10n.Get("menu.play"));
+            UITextUtility.SetText(_howToPlayButton, L10n.Get("menu.howToPlay"));
+            UITextUtility.SetText(_settingsButton, L10n.Get("menu.settings"));
+            UITextUtility.SetText(_creditsButton, L10n.Get("menu.credits"));
+            UITextUtility.SetText(_quitButton, L10n.Get("menu.quit"));
+            UITextUtility.SetText(_taglineLabel, L10n.Get("menu.tagline"));
 
-            SetText(_howToPlayTitle, L10n.Get("menu.howToPlay"));
-            SetText(_pushDescLabel, L10n.Get("howToPlay.push"));
-            SetText(_brakeDescLabel, L10n.Get("howToPlay.brake"));
-            SetText(_leanDescLabel, L10n.Get("howToPlay.lean"));
-            SetText(_ollieDescLabel, L10n.Get("howToPlay.ollie"));
-            SetText(_respawnDescLabel, L10n.Get("howToPlay.respawn"));
-            SetText(_lookDescLabel, L10n.Get("howToPlay.look"));
-            SetText(_howToPlayNoteLabel, L10n.Get("howToPlay.note"));
-            SetText(_closeHowToPlayButton, L10n.Get("common.back"));
+            UITextUtility.SetText(_howToPlayTitle, L10n.Get("menu.howToPlay"));
+            UITextUtility.SetText(_pushDescLabel, L10n.Get("howToPlay.push"));
+            UITextUtility.SetText(_brakeDescLabel, L10n.Get("howToPlay.brake"));
+            UITextUtility.SetText(_leanDescLabel, L10n.Get("howToPlay.lean"));
+            UITextUtility.SetText(_ollieDescLabel, L10n.Get("howToPlay.ollie"));
+            UITextUtility.SetText(_respawnDescLabel, L10n.Get("howToPlay.respawn"));
+            UITextUtility.SetText(_lookDescLabel, L10n.Get("howToPlay.look"));
+            UITextUtility.SetText(_howToPlayNoteLabel, L10n.Get("howToPlay.note"));
+            UITextUtility.SetText(_closeHowToPlayButton, L10n.Get("common.back"));
 
-            SetText(_creditsTitle, L10n.Get("credits.title"));
-            SetText(_closeCreditsButton, L10n.Get("common.back"));
+            UITextUtility.SetText(_creditsTitle, L10n.Get("credits.title"));
+            UITextUtility.SetText(_closeCreditsButton, L10n.Get("common.back"));
 
             BuildCredits();
-        }
-
-        private static void SetText(TextElement element, string text)
-        {
-            if (element != null && !string.IsNullOrEmpty(text))
-            {
-                element.text = text;
-            }
         }
 
         public void Play()

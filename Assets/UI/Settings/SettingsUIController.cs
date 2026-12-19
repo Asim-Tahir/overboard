@@ -9,6 +9,7 @@ using Unity.Scripting.LifecycleManagement;
 using Overboard.Audio;
 using Overboard.Localization;
 using Overboard.Settings;
+using Overboard.UI.Common;
 using Overboard.UI.Common.Animation;
 
 namespace Overboard.UI.Settings
@@ -403,11 +404,11 @@ namespace Overboard.UI.Settings
                 return;
             }
 
-            SetText(_title, L10n.Get("settings.title"));
-            SetText(_musicLabel, L10n.Get("settings.music"));
-            SetText(_sfxLabel, L10n.Get("settings.soundEffects"));
-            SetText(_languageLabel, L10n.Get("settings.language"));
-            SetText(_closeButton, L10n.Get("common.back"));
+            UITextUtility.SetText(_title, L10n.Get("settings.title"));
+            UITextUtility.SetText(_musicLabel, L10n.Get("settings.music"));
+            UITextUtility.SetText(_sfxLabel, L10n.Get("settings.soundEffects"));
+            UITextUtility.SetText(_languageLabel, L10n.Get("settings.language"));
+            UITextUtility.SetText(_closeButton, L10n.Get("common.back"));
             RefreshLanguageDropdown();
         }
 
@@ -496,14 +497,6 @@ namespace Overboard.UI.Settings
             _languageDropdown.SetValueWithoutNotify(current != null ? current.Identifier.Code : null);
 
             _refreshingLanguage = false;
-        }
-
-        private static void SetText(TextElement element, string text)
-        {
-            if (element != null && !string.IsNullOrEmpty(text))
-            {
-                element.text = text;
-            }
         }
 
         private void RefreshSettingsControls()

@@ -4,6 +4,7 @@ using UnityEngine.UIElements;
 
 using Overboard.Localization;
 using Overboard.Skateboard;
+using Overboard.UI.Common;
 using Overboard.UI.Common.Animation;
 using Overboard.UI.Settings;
 
@@ -264,32 +265,24 @@ namespace Overboard.UI.Selection
 
         private void ApplyLocalization()
         {
-            SetText(_characterSpeedLabel, L10n.Get("selection.speed"));
-            SetText(_characterHandlingLabel, L10n.Get("selection.handling"));
-            SetText(_characterPrevButton, L10n.Get("selection.prev"));
-            SetText(_characterConfirmButton, L10n.Get("selection.select"));
-            SetText(_characterNextButton, L10n.Get("selection.next"));
+            UITextUtility.SetText(_characterSpeedLabel, L10n.Get("selection.speed"));
+            UITextUtility.SetText(_characterHandlingLabel, L10n.Get("selection.handling"));
+            UITextUtility.SetText(_characterPrevButton, L10n.Get("selection.prev"));
+            UITextUtility.SetText(_characterConfirmButton, L10n.Get("selection.select"));
+            UITextUtility.SetText(_characterNextButton, L10n.Get("selection.next"));
 
-            SetText(_skateboardSpeedLabel, L10n.Get("selection.speed"));
-            SetText(_skateboardHandlingLabel, L10n.Get("selection.handling"));
-            SetText(_skateboardBackButton, L10n.Get("common.back"));
-            SetText(_skateboardPrevButton, L10n.Get("selection.prev"));
-            SetText(_skateboardStartButton, L10n.Get("selection.start"));
-            SetText(_skateboardNextButton, L10n.Get("selection.next"));
+            UITextUtility.SetText(_skateboardSpeedLabel, L10n.Get("selection.speed"));
+            UITextUtility.SetText(_skateboardHandlingLabel, L10n.Get("selection.handling"));
+            UITextUtility.SetText(_skateboardBackButton, L10n.Get("common.back"));
+            UITextUtility.SetText(_skateboardPrevButton, L10n.Get("selection.prev"));
+            UITextUtility.SetText(_skateboardStartButton, L10n.Get("selection.start"));
+            UITextUtility.SetText(_skateboardNextButton, L10n.Get("selection.next"));
             if (_settingsButton != null)
             {
                 _settingsButton.tooltip = L10n.Get("menu.settings");
             }
 
             RefreshSkateboardUI();
-        }
-
-        private static void SetText(TextElement element, string text)
-        {
-            if (element != null && !string.IsNullOrEmpty(text))
-            {
-                element.text = text;
-            }
         }
 
         private void Start()
