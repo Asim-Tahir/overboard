@@ -11,6 +11,7 @@
   --spacing-28: 56px;
   --spacing-32: 64px;
   --spacing-44: 88px;
+  --spacing-55: 110px;
   --spacing-216: 432px;
   --spacing-360: 720px;
 
