@@ -61,10 +61,6 @@ namespace Overboard.UI.Settings
         private bool _refreshingLanguage;
 
         private bool _openRequested;
-        private bool _pauseGame;
-        private bool _paused;
-        private float _timeScale = 1f;
-        private bool _audioPause;
         private Focusable _opener;
 
         private readonly SettingsPrefManager _settingsPrefManager = SettingsPrefManager.GetInstance();
@@ -158,7 +154,7 @@ namespace Overboard.UI.Settings
                 Instance = null;
             }
 
-            ResumeGame();
+            GameState.Resume();
         }
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -309,10 +305,12 @@ namespace Overboard.UI.Settings
                 _opener = opener;
             }
 
-            _pauseGame |= pauseGame;
             _openRequested = true;
 
-            PauseGame();
+            if (pauseGame)
+            {
+                GameState.Pause();
+            }
 
             if (_panel != null)
             {
@@ -325,7 +323,7 @@ namespace Overboard.UI.Settings
             bool wasOpen = _openRequested;
             _openRequested = false;
 
-            ResumeGame();
+            GameState.Resume();
 
             if (_panel != null && !_panel.ClassListContains(HIDDEN_CLASS))
             {
@@ -346,48 +344,18 @@ namespace Overboard.UI.Settings
             _panel.RemoveFromClassList(HIDDEN_CLASS);
             UIShowAnimation.ShowWithPop(_dialog);
             _closeButton?.Focus();
-            PauseGame();
         }
 
         private void ShowImmediate()
         {
             _panel.RemoveFromClassList(HIDDEN_CLASS);
             _closeButton?.Focus();
-            PauseGame();
         }
 
         private void Hide()
         {
             var panel = _panel;
             UIShowAnimation.HideWithPop(_dialog, () => panel.AddToClassList(HIDDEN_CLASS));
-        }
-
-        private void PauseGame()
-        {
-            if (!_pauseGame || _paused)
-            {
-                return;
-            }
-
-            _timeScale = Time.timeScale;
-            _audioPause = AudioListener.pause;
-            Time.timeScale = 0f;
-            AudioListener.pause = true;
-            _paused = true;
-        }
-
-        private void ResumeGame()
-        {
-            _pauseGame = false;
-
-            if (!_paused)
-            {
-                return;
-            }
-
-            Time.timeScale = _timeScale;
-            AudioListener.pause = _audioPause;
-            _paused = false;
         }
 
         private void OnKeyDown(KeyDownEvent evt)
