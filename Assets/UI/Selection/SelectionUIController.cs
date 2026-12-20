@@ -1,8 +1,13 @@
 using System;
+
+using FluentValidation.Results;
+
 using UnityEngine;
 using UnityEngine.UIElements;
 
 using Overboard.Localization;
+using Overboard.Validation;
+using Overboard.Validation.Player;
 using Overboard.Skateboard;
 using Overboard.UI.Common;
 using Overboard.UI.Common.Animation;
@@ -18,6 +23,8 @@ namespace Overboard.UI.Selection
 
         public VisualElement Root { get; private set; }
 
+        public bool IsPlayerNameFocused => _playerNameField != null && _playerNameField.focusController?.focusedElement == _playerNameField;
+
         private PanelRenderer _panelRenderer;
         private VisualElement _characterPanel;
         private VisualElement _skateboardPanel;
@@ -26,8 +33,12 @@ namespace Overboard.UI.Selection
 
         private CharacterSelectionManager _characterManager;
         private SkateboardSelectionManager _skateboardManager;
+        private readonly PlayerNameValidator _playerNameValidator = new();
 
         private Label _characterNameLabel;
+        private Label _playerNameTitleLabel;
+        private TextField _playerNameField;
+        private Label _playerNameErrorLabel;
         private Label _characterSpeedLabel;
         private Label _characterHandlingLabel;
         private ProgressBar _characterSpeedBar;
@@ -162,6 +173,9 @@ namespace Overboard.UI.Selection
         private void Wire(VisualElement root)
         {
             _characterNameLabel = root.Q<Label>("characterNameLabel");
+            _playerNameTitleLabel = root.Q<Label>("playerNameTitleLabel");
+            _playerNameField = root.Q<TextField>("playerNameField");
+            _playerNameErrorLabel = root.Q<Label>("playerNameErrorLabel");
             _characterSpeedLabel = root.Q<Label>("characterSpeedLabel");
             _characterHandlingLabel = root.Q<Label>("characterHandlingLabel");
             _characterSpeedBar = root.Q<ProgressBar>("characterSpeedBar");
@@ -186,12 +200,14 @@ namespace Overboard.UI.Selection
 
             if (_characterPrevButton != null && _characterManager != null) _characterPrevButton.clicked += _characterManager.PrevCharacter;
             if (_characterNextButton != null && _characterManager != null) _characterNextButton.clicked += _characterManager.NextCharacter;
-            if (_characterConfirmButton != null && _characterManager != null) _characterConfirmButton.clicked += _characterManager.ConfirmCharacter;
+            if (_characterConfirmButton != null) _characterConfirmButton.clicked += OnCharacterConfirmClicked;
 
             if (_skateboardPrevButton != null && _skateboardManager != null) _skateboardPrevButton.clicked += _skateboardManager.PrevSkateboard;
             if (_skateboardNextButton != null && _skateboardManager != null) _skateboardNextButton.clicked += _skateboardManager.NextSkateboard;
             if (_skateboardStartButton != null && _skateboardManager != null) _skateboardStartButton.clicked += _skateboardManager.StartGame;
             if (_skateboardBackButton != null && _skateboardManager != null) _skateboardBackButton.clicked += _skateboardManager.BackToCharacterSelection;
+
+            if (_playerNameField != null) _playerNameField.RegisterValueChangedCallback(OnPlayerNameChanged);
 
             RefreshCharacterUI();
             RefreshSkateboardUI();
@@ -204,14 +220,19 @@ namespace Overboard.UI.Selection
 
             if (_characterPrevButton != null && _characterManager != null) _characterPrevButton.clicked -= _characterManager.PrevCharacter;
             if (_characterNextButton != null && _characterManager != null) _characterNextButton.clicked -= _characterManager.NextCharacter;
-            if (_characterConfirmButton != null && _characterManager != null) _characterConfirmButton.clicked -= _characterManager.ConfirmCharacter;
+            if (_characterConfirmButton != null) _characterConfirmButton.clicked -= OnCharacterConfirmClicked;
 
             if (_skateboardPrevButton != null && _skateboardManager != null) _skateboardPrevButton.clicked -= _skateboardManager.PrevSkateboard;
             if (_skateboardNextButton != null && _skateboardManager != null) _skateboardNextButton.clicked -= _skateboardManager.NextSkateboard;
             if (_skateboardStartButton != null && _skateboardManager != null) _skateboardStartButton.clicked -= _skateboardManager.StartGame;
             if (_skateboardBackButton != null && _skateboardManager != null) _skateboardBackButton.clicked -= _skateboardManager.BackToCharacterSelection;
 
+            if (_playerNameField != null) _playerNameField.UnregisterValueChangedCallback(OnPlayerNameChanged);
+
             _characterNameLabel = null;
+            _playerNameTitleLabel = null;
+            _playerNameField = null;
+            _playerNameErrorLabel = null;
             _characterSpeedLabel = null;
             _characterHandlingLabel = null;
             _characterSpeedBar = null;
@@ -244,6 +265,7 @@ namespace Overboard.UI.Selection
             if (selected == null) return;
 
             if (_characterNameLabel != null) _characterNameLabel.text = selected.Name;
+            if (_playerNameField != null && _characterManager != null) _playerNameField.SetValueWithoutNotify(_characterManager.PlayerName);
             if (_characterSpeedBar != null) _characterSpeedBar.value = Mathf.Clamp01((selected.Speed - 10f) / 8f) * 100f;
             if (_characterHandlingBar != null) _characterHandlingBar.value = Mathf.Clamp01((selected.Handling - 10f) / 15f) * 100f;
         }
@@ -257,14 +279,75 @@ namespace Overboard.UI.Selection
             if (_skateboardCharacterLabel != null)
             {
                 var selectedCharacter = CharacterSelectionManager.SelectedCharacter;
-                _skateboardCharacterLabel.text = selectedCharacter != null ? selectedCharacter.Name : L10n.Get("selection.noCharacter");
+                string playerName = _characterManager != null ? _characterManager.PlayerName : null;
+
+                if (!string.IsNullOrEmpty(playerName))
+                {
+                    _skateboardCharacterLabel.text = playerName;
+                }
+                else
+                {
+                    _skateboardCharacterLabel.text = selectedCharacter != null ? selectedCharacter.Name : L10n.Get("selection.noCharacter");
+                }
             }
             if (_skateboardSpeedBar != null) _skateboardSpeedBar.value = Mathf.Clamp01((selected.Speed - 10f) / 8f) * 100f;
             if (_skateboardHandlingBar != null) _skateboardHandlingBar.value = Mathf.Clamp01((selected.Handling - 10f) / 15f) * 100f;
         }
 
+        private void OnCharacterConfirmClicked()
+        {
+            string name = PlayerNameValidator.Sanitize(_playerNameField != null ? _playerNameField.value : null);
+
+            var result = _playerNameValidator.Validate(name);
+            if (!result.IsValid)
+            {
+                ShowPlayerNameError(result);
+                _playerNameField?.Focus();
+                return;
+            }
+
+            HidePlayerNameError();
+            _playerNameField?.SetValueWithoutNotify(name);
+            _characterManager?.SetPlayerName(name);
+            _characterManager?.ConfirmCharacter();
+        }
+
+        private void OnPlayerNameChanged(ChangeEvent<string> evt)
+        {
+            string sanitized = PlayerNameValidator.Sanitize(evt.newValue);
+
+            if (sanitized != evt.newValue)
+            {
+                _playerNameField.SetValueWithoutNotify(sanitized);
+            }
+
+            HidePlayerNameError();
+            _characterManager?.SetPlayerName(sanitized);
+        }
+
+        private void ShowPlayerNameError(ValidationResult result)
+        {
+            if (_playerNameErrorLabel == null)
+            {
+                return;
+            }
+
+            string fieldLabel = L10n.Get("selection.name");
+            UITextUtility.SetText(
+                _playerNameErrorLabel,
+                ValidationMessage.Get(fieldLabel, result, PlayerNameValidator.MinLength, PlayerNameValidator.MaxLength)
+            );
+            _playerNameErrorLabel.RemoveFromClassList("hidden");
+        }
+
+        private void HidePlayerNameError()
+        {
+            _playerNameErrorLabel?.AddToClassList("hidden");
+        }
+
         private void ApplyLocalization()
         {
+            UITextUtility.SetText(_playerNameTitleLabel, L10n.Get("selection.name"));
             UITextUtility.SetText(_characterSpeedLabel, L10n.Get("selection.speed"));
             UITextUtility.SetText(_characterHandlingLabel, L10n.Get("selection.handling"));
             UITextUtility.SetText(_characterPrevButton, L10n.Get("selection.prev"));

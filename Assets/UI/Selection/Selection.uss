@@ -75,6 +75,14 @@
   width: 168px;
 }
 
+.name-error {
+  margin-left: 168px;
+  margin-top: var(--spacing-2);
+  font-size: var(--text-2xl);
+  color: var(--color-error);
+  white-space: normal;
+}
+
 .stat-bar {
   flex-grow: 1;
   height: 20px;

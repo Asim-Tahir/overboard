@@ -9,6 +9,11 @@
     <ui:VisualElement name="characterPanel" class="selection-panel">
       <ui:Label name="characterNameLabel" text="Character Name" class="selection-title" />
       <ui:VisualElement class="stat-row">
+        <ui:Label name="playerNameTitleLabel" text="NAME" class="stat-label" />
+        <ui:TextField name="playerNameField" min-length="3" max-length="16" />
+      </ui:VisualElement>
+      <ui:Label name="playerNameErrorLabel" class="name-error hidden" />
+      <ui:VisualElement class="stat-row">
         <ui:Label name="characterSpeedLabel" text="SPEED" class="stat-label" />
         <ui:ProgressBar name="characterSpeedBar" class="stat-bar" />
       </ui:VisualElement>
