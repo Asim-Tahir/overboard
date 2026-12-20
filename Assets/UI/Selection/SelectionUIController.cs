@@ -23,7 +23,30 @@ namespace Overboard.UI.Selection
 
         public VisualElement Root { get; private set; }
 
-        public bool IsPlayerNameFocused => _playerNameField != null && _playerNameField.focusController?.focusedElement == _playerNameField;
+        public bool IsPlayerNameFocused
+        {
+            get
+            {
+                if (_playerNameField == null)
+                {
+                    return false;
+                }
+
+                var focused = _playerNameField.focusController?.focusedElement as VisualElement;
+
+                while (focused != null)
+                {
+                    if (focused == _playerNameField)
+                    {
+                        return true;
+                    }
+
+                    focused = focused.parent;
+                }
+
+                return false;
+            }
+        }
 
         private PanelRenderer _panelRenderer;
         private VisualElement _characterPanel;
