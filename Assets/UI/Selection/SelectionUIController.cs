@@ -9,7 +9,7 @@ using Overboard.Localization;
 using Overboard.Validation;
 using Overboard.Validation.Player;
 using Overboard.Skateboard;
-using Overboard.UI.Common;
+using Overboard.UI.Extensions;
 using Overboard.UI.Common.Animation;
 using Overboard.UI.Settings;
 
@@ -356,8 +356,7 @@ namespace Overboard.UI.Selection
             }
 
             string fieldLabel = L10n.Get("selection.name");
-            UITextUtility.SetText(
-                _playerNameErrorLabel,
+            _playerNameErrorLabel.SetText(
                 ValidationMessage.Get(fieldLabel, result, PlayerNameValidator.MinLength, PlayerNameValidator.MaxLength)
             );
             _playerNameErrorLabel.RemoveFromClassList("hidden");
@@ -370,19 +369,19 @@ namespace Overboard.UI.Selection
 
         private void ApplyLocalization()
         {
-            UITextUtility.SetText(_playerNameTitleLabel, L10n.Get("selection.name"));
-            UITextUtility.SetText(_characterSpeedLabel, L10n.Get("selection.speed"));
-            UITextUtility.SetText(_characterHandlingLabel, L10n.Get("selection.handling"));
-            UITextUtility.SetText(_characterPrevButton, L10n.Get("selection.prev"));
-            UITextUtility.SetText(_characterConfirmButton, L10n.Get("selection.select"));
-            UITextUtility.SetText(_characterNextButton, L10n.Get("selection.next"));
+            _playerNameTitleLabel.SetText(L10n.Get("selection.name"));
+            _characterSpeedLabel.SetText(L10n.Get("selection.speed"));
+            _characterHandlingLabel.SetText(L10n.Get("selection.handling"));
+            _characterPrevButton.SetText(L10n.Get("selection.prev"));
+            _characterConfirmButton.SetText(L10n.Get("selection.select"));
+            _characterNextButton.SetText(L10n.Get("selection.next"));
 
-            UITextUtility.SetText(_skateboardSpeedLabel, L10n.Get("selection.speed"));
-            UITextUtility.SetText(_skateboardHandlingLabel, L10n.Get("selection.handling"));
-            UITextUtility.SetText(_skateboardBackButton, L10n.Get("common.back"));
-            UITextUtility.SetText(_skateboardPrevButton, L10n.Get("selection.prev"));
-            UITextUtility.SetText(_skateboardStartButton, L10n.Get("selection.start"));
-            UITextUtility.SetText(_skateboardNextButton, L10n.Get("selection.next"));
+            _skateboardSpeedLabel.SetText(L10n.Get("selection.speed"));
+            _skateboardHandlingLabel.SetText(L10n.Get("selection.handling"));
+            _skateboardBackButton.SetText(L10n.Get("common.back"));
+            _skateboardPrevButton.SetText(L10n.Get("selection.prev"));
+            _skateboardStartButton.SetText(L10n.Get("selection.start"));
+            _skateboardNextButton.SetText(L10n.Get("selection.next"));
             if (_settingsButton != null)
             {
                 _settingsButton.tooltip = L10n.Get("menu.settings");

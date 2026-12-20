@@ -9,7 +9,7 @@ using Unity.Scripting.LifecycleManagement;
 using Overboard.Audio;
 using Overboard.Localization;
 using Overboard.Settings;
-using Overboard.UI.Common;
+using Overboard.UI.Extensions;
 using Overboard.UI.Common.Animation;
 
 namespace Overboard.UI.Settings
@@ -376,11 +376,11 @@ namespace Overboard.UI.Settings
                 return;
             }
 
-            UITextUtility.SetText(_title, L10n.Get("settings.title"));
-            UITextUtility.SetText(_musicLabel, L10n.Get("settings.music"));
-            UITextUtility.SetText(_sfxLabel, L10n.Get("settings.soundEffects"));
-            UITextUtility.SetText(_languageLabel, L10n.Get("settings.language"));
-            UITextUtility.SetText(_closeButton, L10n.Get("common.back"));
+            _title.SetText(L10n.Get("settings.title"));
+            _musicLabel.SetText(L10n.Get("settings.music"));
+            _sfxLabel.SetText(L10n.Get("settings.soundEffects"));
+            _languageLabel.SetText(L10n.Get("settings.language"));
+            _closeButton.SetText(L10n.Get("common.back"));
             RefreshLanguageDropdown();
         }
 
