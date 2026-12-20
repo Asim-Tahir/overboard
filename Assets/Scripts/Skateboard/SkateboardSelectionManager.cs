@@ -130,6 +130,11 @@ namespace Overboard.Skateboard
 
         private void OnNavigatePerformed(InputAction.CallbackContext context)
         {
+            if (_uiManager != null && _uiManager.IsPlayerNameFocused)
+            {
+                return;
+            }
+
             Vector2 input = context.ReadValue<Vector2>();
 
             if (input.x > 0.5f) NextSkateboard();
