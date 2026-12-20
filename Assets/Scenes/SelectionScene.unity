@@ -382,7 +382,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 16, y: 0.15, z: 16}
+  m_LocalScale: {x: 16, y: 0.15, z: 18.76}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1732968935}
@@ -724,9 +724,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e398aaa69745e4938b70179151fbdb4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectionUIManager
-  _panelRenderer: {fileID: 0}
-  _isCharacterPanelVisible: 1
-  _isSkateboardPanelVisible: 0
 --- !u!1931382934 &836830163
 PanelRenderer:
   m_ObjectHideFlags: 0
@@ -785,6 +782,10 @@ PanelRenderer:
   m_PivotReferenceSize: 0
   m_Pivot: 0
   m_Position: 0
+  m_GenerateAccessibilityHierarchy: 1
+  m_TrackScreenSpacePosition: 0
+  m_ScreenSpaceOffsetX: 0
+  m_ScreenSpaceOffsetY: 0
 --- !u!114 &836830164
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -828,7 +829,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5023995773703139780, guid: bbce1902497ae4601a3d9f99a88b1ded, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 3
+      value: 4.39
       objectReference: {fileID: 0}
     - target: {fileID: 5023995773703139780, guid: bbce1902497ae4601a3d9f99a88b1ded, type: 3}
       propertyPath: m_LocalRotation.w
@@ -937,6 +938,9 @@ MonoBehaviour:
   blendDistance: 0.25
   weight: 1
   sharedProfile: {fileID: 11400000, guid: ab09877e2e707104187f6f83e2f62510, type: 2}
+  m_SceneObjectReference:
+    m_OverrideState: 0
+    m_Value: {fileID: 0}
 --- !u!65 &995772647
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -987,7 +991,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 3.9, z: 0}
-  m_LocalScale: {x: 16, y: 0.15, z: 16}
+  m_LocalScale: {x: 16, y: 0.15, z: 18.76}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1732968935}
@@ -1240,7 +1244,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 0.7071068, w: 0.7071068}
   m_LocalPosition: {x: -8, y: 2, z: 0}
-  m_LocalScale: {x: 4, y: 0.5, z: 16}
+  m_LocalScale: {x: 4, y: 0.5, z: 18.76}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1732968935}
@@ -1426,7 +1430,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 0.7071068, w: 0.7071068}
   m_LocalPosition: {x: 8, y: 2, z: 0}
-  m_LocalScale: {x: 4, y: 0.5, z: 16}
+  m_LocalScale: {x: 4, y: 0.5, z: 18.76}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1732968935}
