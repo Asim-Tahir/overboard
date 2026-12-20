@@ -563,35 +563,58 @@ namespace Overboard.UI.MainMenu
                 var row = new VisualElement();
                 row.AddToClassList("credit-row");
 
-                var title = new Label(entry.Title);
-                title.AddToClassList("credit-title");
-                MakeLink(title, entry.AssetUrl);
-
-                var author = new Label(entry.Author);
-                author.AddToClassList("credit-author");
-                MakeLink(author, entry.AuthorUrl);
+                var titleGroup = CreateLinkGroup(entry.Title, "credit-title", entry.AssetUrl);
+                var authorGroup = CreateLinkGroup(entry.Author, "credit-author", entry.AuthorUrl);
 
                 var by = new Label(L10n.Get("credits.by"));
                 by.AddToClassList("credit-by");
 
-                row.Add(title);
+                row.Add(titleGroup);
                 row.Add(by);
-                row.Add(author);
+                row.Add(authorGroup);
                 _creditsScroll.Add(row);
             }
         }
 
-        /// <summary>Only labels with a URL become clickable links.</summary>
-        private static void MakeLink(Label label, string url)
+        /// <summary>Builds a link label with its external-link icon, if the URL exists.</summary>
+        private static VisualElement CreateLinkGroup(string text, string textClass, string url)
+        {
+            var label = new Label(text);
+            label.AddToClassList(textClass);
+
+            var group = new VisualElement();
+            group.AddToClassList("credit-link-group");
+            group.Add(label);
+            AddExternalLink(group, url);
+            MakeLink(group, url);
+
+            return group;
+        }
+
+        private static void AddExternalLink(VisualElement group, string url)
         {
             if (string.IsNullOrEmpty(url))
             {
                 return;
             }
 
-            label.AddToClassList("credit-link");
-            label.tooltip = url;
-            label.RegisterCallback<ClickEvent>(_ => Application.OpenURL(url));
+            var icon = new VisualElement();
+            icon.AddToClassList("credit-external-link");
+            icon.pickingMode = PickingMode.Ignore;
+            group.Add(icon);
+        }
+
+        /// <summary>Only elements with a URL become clickable links.</summary>
+        private static void MakeLink(VisualElement element, string url)
+        {
+            if (string.IsNullOrEmpty(url))
+            {
+                return;
+            }
+
+            element.AddToClassList("credit-link");
+            element.tooltip = url;
+            element.RegisterCallback<ClickEvent>(_ => Application.OpenURL(url));
         }
 
         public void OpenSettings()

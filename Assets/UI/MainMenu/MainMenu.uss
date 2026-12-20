@@ -153,6 +153,7 @@
 }
 
 .credits-dialog {
+  width: 900px;
   max-height: 85%;
 }
 
@@ -185,16 +186,39 @@
 
 .credit-author {
   font-size: var(--text-2xl);
-  color: var(--color-text-dim);
+  color: var(--color-text);
   max-width: 100%;
   white-space: normal;
 }
 
-.credit-link {
-  color: var(--color-accent-pale);
+.credit-link,
+.credit-link .credit-title,
+.credit-link .credit-author,
+.credit-link .credit-external-link {
   cursor: var(--cursor-pointer) 12 2;
 }
 
-.credit-link:hover {
+.credit-link:hover .credit-title,
+.credit-link:hover .credit-author {
   color: var(--color-accent);
+}
+
+.credit-link:hover .credit-external-link {
+  -unity-background-image-tint-color: var(--color-accent);
+}
+
+.credit-link-group {
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+.credit-external-link {
+  width: var(--spacing-16);
+  height: var(--spacing-16);
+  margin-left: var(--spacing-1);
+  margin-right: var(--spacing-1);
+  background-image: url("project://database/Assets/UI/Common/Icons/external-link.svg");
+  -unity-background-scale-mode: scale-to-fit;
+  -unity-background-image-tint-color: var(--color-text-dim);
 }
