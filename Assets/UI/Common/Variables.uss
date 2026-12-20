@@ -50,5 +50,6 @@
   --color-button-hover-bg: rgba(255, 179, 64, 0.22);
   --color-dim: rgba(0, 0, 0, 0.627);
   --color-track: rgba(255, 255, 255, 0.16);
+  --color-error: #ff6b6b;
   cursor: var(--cursor-arrow) 7 2;
 }
