@@ -156,7 +156,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 837804037
-    m_Key: validation.nameInvalid
+    m_Key: validation.invalid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 837804038
+    m_Key: validation.min
+    m_Metadata:
+      m_Items: []
+  - m_Id: 837804039
+    m_Key: validation.max
     m_Metadata:
       m_Items: []
   m_Metadata:

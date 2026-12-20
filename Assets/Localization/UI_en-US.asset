@@ -195,7 +195,17 @@ MonoBehaviour:
       m_Items:
       - rid: 2442578714836074803
   - m_Id: 837804037
-    m_Localized: Please enter a valid name.
+    m_Localized: "{field} is not valid."
+    m_Metadata:
+      m_Items:
+      - rid: 2442578714836074803
+  - m_Id: 837804038
+    m_Localized: "{field} must be at least {min} characters."
+    m_Metadata:
+      m_Items:
+      - rid: 2442578714836074803
+  - m_Id: 837804039
+    m_Localized: "{field} must be at most {max} characters."
     m_Metadata:
       m_Items:
       - rid: 2442578714836074803
@@ -243,3 +253,5 @@ MonoBehaviour:
         - id: 837804035
         - id: 837804036
         - id: 837804037
+        - id: 837804038
+        - id: 837804039

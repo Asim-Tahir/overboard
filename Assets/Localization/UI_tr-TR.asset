@@ -195,7 +195,17 @@ MonoBehaviour:
       m_Items:
       - rid: 2442578714836074804
   - m_Id: 837804037
-    m_Localized: "L\xFCtfen ge\xE7erli bir ad gir."
+    m_Localized: "{field} ge\u00E7erli de\u011Fil."
+    m_Metadata:
+      m_Items:
+      - rid: 2442578714836074804
+  - m_Id: 837804038
+    m_Localized: "{field} en az {min} karakter olmal\u0131."
+    m_Metadata:
+      m_Items:
+      - rid: 2442578714836074804
+  - m_Id: 837804039
+    m_Localized: "{field} en fazla {max} karakter olabilir."
     m_Metadata:
       m_Items:
       - rid: 2442578714836074804
@@ -243,3 +253,5 @@ MonoBehaviour:
         - id: 837804035
         - id: 837804036
         - id: 837804037
+        - id: 837804038
+        - id: 837804039
