@@ -585,7 +585,7 @@ namespace Overboard.UI.Settings
             float value = slider != null ? slider.value : 0f;
             string stateClass = GetVolumeStateClass(muted, value);
 
-            button.EnableInClassList("muted", stateClass == "muted");
+            button.EnableInClassList("volume-mute", stateClass == "volume-mute");
             button.EnableInClassList("volume-zero", stateClass == "volume-zero");
             button.EnableInClassList("volume-low", stateClass == "volume-low");
             button.EnableInClassList("volume-medium", stateClass == "volume-medium");
@@ -594,7 +594,7 @@ namespace Overboard.UI.Settings
 
         private static string GetVolumeStateClass(bool muted, float value)
         {
-            if (muted) return "muted";
+            if (muted) return "volume-mute";
             if (value <= 0f) return "volume-zero";
             if (value < 34f) return "volume-low";
             if (value < 67f) return "volume-medium";

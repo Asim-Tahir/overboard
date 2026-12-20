@@ -92,7 +92,7 @@
   background-image: url("project://database/Assets/UI/Common/Icons/speaker/speaker-high.svg");
 }
 
-.settings-mute-button.muted {
+.settings-mute-button.volume-mute {
   background-image: url("project://database/Assets/UI/Common/Icons/speaker/speaker-mute.svg");
   -unity-background-image-tint-color: var(--color-text-dim);
 }
