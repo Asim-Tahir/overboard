@@ -18,5 +18,5 @@ MonoBehaviour:
   SpotlightPresets:
   - {fileID: 11400000, guid: 43ca5ad042bcb4c698c4b30b0b701d4a, type: 2}
   - {fileID: 11400000, guid: 6afa3685318884fb99e2e6e48dd080e6, type: 2}
-  - {fileID: 11400000, guid: 6afa3685318884fb99e2e6e48dd080e6, type: 2}
+  - {fileID: 11400000, guid: a6f5f7d7de4e7422080ec7f96fb55c32, type: 2}
   - {fileID: 11400000, guid: fa18b14e40b264071ae6b243de8db068, type: 2}

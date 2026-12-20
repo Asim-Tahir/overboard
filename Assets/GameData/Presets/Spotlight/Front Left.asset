@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: Front Left
   m_EditorClassIdentifier: Assembly-CSharp::SpotlightPresetSO
   Name: Front Left Spotlight
-  SpotAngle: {x: 30, y: 60}
+  SpotAngle: {x: 0, y: 90}
   LightAppearance: 2
   Color: {r: 1, g: 1, b: 1, a: 1}
   ColorTemperature: 6000
   Filter: {r: 1, g: 1, b: 1, a: 1}
-  Intensity: 20.27
+  Intensity: 30
   Range: 7.31
-  Orbit: 170
-  Elevation: 60
+  Orbit: 70
+  Elevation: 70
   Roll: 0
