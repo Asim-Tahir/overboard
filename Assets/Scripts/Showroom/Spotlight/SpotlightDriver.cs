@@ -77,5 +77,27 @@ namespace Overboard.Showroom.Spotlight
 
       _light.useColorTemperature = useColorTemperature;
     }
+
+    private void OnDrawGizmosSelected()
+    {
+      var light = _light != null ? _light : GetComponentInChildren<Light>(true);
+
+      if (_preset != null)
+      {
+        var position = light != null ? light.transform.position : transform.position;
+        var parentRotation = light != null && light.transform.parent != null
+          ? light.transform.parent.rotation
+          : transform.rotation;
+
+        var rotation = parentRotation * Quaternion.Euler(_preset.Elevation, _preset.Orbit, _preset.Roll);
+
+        SpotlightGizmo.Draw(position, rotation, _preset.SpotAngle.y, _preset.Range);
+        return;
+      }
+
+      if (light == null || light.type != LightType.Spot) return;
+
+      SpotlightGizmo.Draw(light.transform.position, light.transform.rotation, light.spotAngle, light.range);
+    }
   }
 }
