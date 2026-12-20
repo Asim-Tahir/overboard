@@ -204,14 +204,38 @@ namespace Overboard.UI.MainMenu
             ),
             new(
                 title: "biskit Settings Icon",
-                author: "alekseevnn",
+                author: "Nikita Alekseiev",
                 assetUrl: "https://github.com/alekseevnn/biskit-icons/blob/main/icons/settings.svg",
                 authorUrl: "https://github.com/alekseevnn"
             ),
             new(
                 title: "biskit Pause Icon",
-                author: "alekseevnn",
+                author: "Nikita Alekseiev",
                 assetUrl: "https://github.com/alekseevnn/biskit-icons/blob/main/icons/pause.svg",
+                authorUrl: "https://github.com/alekseevnn"
+            ),
+            new(
+                title: "biskit Volume High Icon",
+                author: "Nikita Alekseiev",
+                assetUrl: "https://github.com/alekseevnn/biskit-icons/blob/main/icons/volume-high.svg",
+                authorUrl: "https://github.com/alekseevnn"
+            ),
+            new(
+                title: "biskit Volume Low Icon",
+                author: "Nikita Alekseiev",
+                assetUrl: "https://github.com/alekseevnn/biskit-icons/blob/main/icons/volume-low.svg",
+                authorUrl: "https://github.com/alekseevnn"
+            ),
+            new(
+                title: "biskit Volume Mute Icon",
+                author: "Nikita Alekseiev",
+                assetUrl: "https://github.com/alekseevnn/biskit-icons/blob/main/icons/volume-mute.svg",
+                authorUrl: "https://github.com/alekseevnn"
+            ),
+            new(
+                title: "biskit Volume Off Icon",
+                author: "Nikita Alekseiev",
+                assetUrl: "https://github.com/alekseevnn/biskit-icons/blob/main/icons/volume-off.svg",
                 authorUrl: "https://github.com/alekseevnn"
             )
         };
