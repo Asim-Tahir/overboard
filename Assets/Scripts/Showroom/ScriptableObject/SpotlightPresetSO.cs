@@ -1,5 +1,8 @@
 using NaughtyAttributes;
 using UnityEngine;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 using Overboard.Attributes;
 
@@ -92,5 +95,20 @@ namespace Overboard.Showroom.Spotlight
       Angle(-180, 179f, start: 0f)
     ]
     public int Roll = 0;
+
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+      SceneView.RepaintAll();
+
+      if (!Application.isPlaying) return;
+
+      foreach (var spotlightDriver in Object.FindObjectsByType<SpotlightDriver>(FindObjectsInactive.Include))
+      {
+        if (spotlightDriver.Preset == this)
+          spotlightDriver.ApplyPreset(this);
+      }
+    }
+#endif
   }
 }
