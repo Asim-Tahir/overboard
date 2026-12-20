@@ -18,8 +18,8 @@
     </ui:VisualElement>
   </ui:VisualElement>
   <ui:VisualElement name="settingsButtonRoot" class="hud-settings-open-root">
-    <ui:Button name="settingsButton" tooltip="SETTINGS" class="menu-button settings-icon-button">
-      <ui:VisualElement class="settings-icon" picking-mode="Ignore" />
+    <ui:Button name="settingsButton" tooltip="SETTINGS" class="menu-button icon-button">
+      <ui:VisualElement class="icon-button__icon pause-icon" picking-mode="Ignore" />
     </ui:Button>
   </ui:VisualElement>
 </ui:UXML>

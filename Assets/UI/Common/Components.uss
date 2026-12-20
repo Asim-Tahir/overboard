@@ -52,7 +52,7 @@
   border-color: var(--color-highlight);
 }
 
-.settings-icon-button {
+.icon-button {
   width: var(--spacing-32);
   height: var(--spacing-32);
   padding: var(--spacing-2);
@@ -63,20 +63,27 @@
   transition-duration: 0.15s;
 }
 
-.settings-icon {
+.icon-button__icon {
   width: var(--spacing-24);
   height: var(--spacing-24);
-  background-image: url("project://database/Assets/UI/Common/Icons/settings.svg");
   -unity-background-scale-mode: scale-to-fit;
   -unity-background-image-tint-color: var(--color-text);
   transition-duration: 0.15s;
 }
 
-.settings-icon-button:hover:enabled .settings-icon,
-.settings-icon-button:focus:enabled .settings-icon {
+.icon-button:hover:enabled .icon-button__icon,
+.icon-button:focus:enabled .icon-button__icon {
   -unity-background-image-tint-color: var(--color-accent);
 }
 
-.settings-icon-button:active:enabled .settings-icon {
+.icon-button:active:enabled .icon-button__icon {
   -unity-background-image-tint-color: var(--color-on-accent);
+}
+
+.icon-settings {
+  background-image: url("project://database/Assets/UI/Common/Icons/settings.svg");
+}
+
+.icon-pause {
+  background-image: url("project://database/Assets/UI/Common/Icons/pause.svg");
 }

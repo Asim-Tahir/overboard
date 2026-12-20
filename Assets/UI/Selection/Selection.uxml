@@ -2,8 +2,8 @@
   <ui:Style src="Selection.uss" />
   <ui:VisualElement name="root" class="selection-root">
     <ui:VisualElement name="settingsButtonRoot" class="settings-open-root">
-      <ui:Button name="settingsButton" tooltip="SETTINGS" class="menu-button settings-icon-button">
-        <ui:VisualElement class="settings-icon" picking-mode="Ignore" />
+      <ui:Button name="settingsButton" tooltip="SETTINGS" class="menu-button icon-button">
+        <ui:VisualElement class="icon-button__icon icon-settings" picking-mode="Ignore" />
       </ui:Button>
     </ui:VisualElement>
     <ui:VisualElement name="characterPanel" class="selection-panel">
