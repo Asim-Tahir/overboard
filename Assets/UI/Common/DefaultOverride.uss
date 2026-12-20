@@ -122,6 +122,27 @@
 }
 /* #endregion */
 
+/* #region Text Field */
+.unity-base-field__label {
+  display: none;
+}
+
+.unity-text-field {
+  flex-grow: 1;
+  -unity-font-definition: var(--font-glock);
+  font-size: var(--text-2xl);
+}
+
+.unity-text-field__input {
+  background-color: var(--color-button-bg);
+  border-width: var(--spacing-1);
+  border-color: var(--color-button-border);
+  border-radius: var(--spacing-5);
+  color: var(--color-text);
+  padding: var(--spacing-4) var(--spacing-8);
+}
+/* #endregion */
+
 /* #region Progress Bar */
 .unity-progress-bar__container {
   min-height: 0;
