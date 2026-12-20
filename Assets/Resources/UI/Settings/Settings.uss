@@ -76,20 +76,24 @@
   -unity-background-image-tint-color: var(--color-accent);
 }
 
+.settings-mute-button.volume-zero {
+  background-image: url("project://database/Assets/UI/Common/Icons/speaker/speaker-zero.svg");
+}
+
 .settings-mute-button.volume-low {
-  background-image: url("project://database/Assets/UI/Common/Icons/speaker-low.svg");
+  background-image: url("project://database/Assets/UI/Common/Icons/speaker/speaker-low.svg");
 }
 
 .settings-mute-button.volume-medium {
-  background-image: url("project://database/Assets/UI/Common/Icons/speaker-medium.svg");
+  background-image: url("project://database/Assets/UI/Common/Icons/speaker/speaker-mid.svg");
 }
 
 .settings-mute-button.volume-high {
-  background-image: url("project://database/Assets/UI/Common/Icons/speaker-high.svg");
+  background-image: url("project://database/Assets/UI/Common/Icons/speaker/speaker-high.svg");
 }
 
 .settings-mute-button.muted {
-  background-image: url("project://database/Assets/UI/Common/Icons/speaker-muted.svg");
+  background-image: url("project://database/Assets/UI/Common/Icons/speaker/speaker-mute.svg");
   -unity-background-image-tint-color: var(--color-text-dim);
 }
 
