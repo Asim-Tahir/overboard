@@ -103,7 +103,7 @@
   font-size: var(--text-4xl);
   padding-left: var(--spacing-8);
   padding-right: var(--spacing-8);
-  margin-left: 10px;
-  margin-right: 10px;
-  flex-shrink: 1;
+  margin-left: var(--spacing-8);
+  margin-right: var(--spacing-8);
+  flex-grow: 1;
 }
