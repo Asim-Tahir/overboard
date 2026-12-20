@@ -237,6 +237,12 @@ namespace Overboard.UI.MainMenu
                 author: "Nikita Alekseiev",
                 assetUrl: "https://github.com/alekseevnn/biskit-icons/blob/main/icons/volume-off.svg",
                 authorUrl: "https://github.com/alekseevnn"
+            ),
+            new(
+                title: "coolicons External Link Icon",
+                author: "Kryston Schwarze",
+                assetUrl: "https://github.com/krystonschwarze/coolicons/blob/main/icons/svg/fill/round/external-link.svg",
+                authorUrl: "https://github.com/krystonschwarze"
             )
         };
 
