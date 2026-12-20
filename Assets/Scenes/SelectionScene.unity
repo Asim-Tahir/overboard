@@ -172,7 +172,7 @@ MonoBehaviour:
   _rotationSpeed: 25
   _rotationResetSmoothing: 2
   _uiManager: {fileID: 836830164}
-  _gameSceneName: GameScene
+  _nextSceneName: GameScene
   _navigateAction: {fileID: -8784545083839296357, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _submitAction: {fileID: 392368643174621059, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!4 &173599446
