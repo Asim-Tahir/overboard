@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using Unity.Scripting.LifecycleManagement;
 
+using Overboard.Validation.Player;
 using Overboard.UI.Selection;
 
 [NoAutoStaticsCleanup]
@@ -30,6 +31,10 @@ public class CharacterSelectionManager : MonoBehaviour
     private GamePrefManager _gamePrefManager = GamePrefManager.GetInstance();
 
     private bool _characterPanelVisible = true;
+
+    private string _playerName;
+    public string PlayerName => _playerName;
+    private bool _playerNameEdited;
 
     public static CharacterSO SelectedCharacter { get; private set; }
 
@@ -95,6 +100,10 @@ public class CharacterSelectionManager : MonoBehaviour
             _currentIndex = 0;
         }
 
+        string sanitizedPlayerName = PlayerNameValidator.Sanitize(_gamePrefManager.PlayerName);
+        _playerNameEdited = !string.IsNullOrEmpty(sanitizedPlayerName);
+        _playerName = _playerNameEdited ? sanitizedPlayerName : _characters[_currentIndex].Name;
+
         _verticalRotation = _previewSpawnPoint.rotation;
 
         UpdateCharacterDisplay();
@@ -125,6 +134,11 @@ public class CharacterSelectionManager : MonoBehaviour
 
     private void OnNavigatePerformed(InputAction.CallbackContext context)
     {
+        if (_uiManager != null && _uiManager.IsPlayerNameFocused)
+        {
+            return;
+        }
+
         var input = context.ReadValue<Vector2>();
 
         if (input.x > 0.5f) NextCharacter();
@@ -170,6 +184,11 @@ public class CharacterSelectionManager : MonoBehaviour
         var currentCharacter = _characters[_currentIndex];
         SelectedCharacter = currentCharacter;
 
+        if (!_playerNameEdited)
+        {
+            _playerName = currentCharacter.Name;
+        }
+
         InitializePreview();
         OnDisplayChanged?.Invoke();
     }
@@ -192,9 +211,26 @@ public class CharacterSelectionManager : MonoBehaviour
         _currentPreviewInstance.transform.localScale *= 1.5f;
     }
 
+    public void SetPlayerName(string playerName)
+    {
+        _playerNameEdited = true;
+        _playerName = PlayerNameValidator.Sanitize(playerName);
+    }
+
     public void ConfirmCharacter()
     {
+        _playerName = PlayerNameValidator.Sanitize(_playerName);
+
+        if (string.IsNullOrEmpty(_playerName))
+        {
+            _playerName = SelectedCharacter != null ? SelectedCharacter.Name : string.Empty;
+            _playerNameEdited = false;
+        }
+
         _gamePrefManager.SetSelectedCharacterIndex(_currentIndex);
+        _gamePrefManager.SetPlayerName(_playerName);
+
+        OnDisplayChanged?.Invoke();
 
         _characterPanelVisible = false;
 
