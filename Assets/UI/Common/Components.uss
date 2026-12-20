@@ -54,6 +54,7 @@
 }
 /* #endregion */
 
+/* #region Icon Button */
 .icon-button {
   width: var(--spacing-32);
   height: var(--spacing-32);
@@ -89,3 +90,4 @@
 .icon-pause {
   background-image: url("project://database/Assets/UI/Common/Icons/pause.svg");
 }
+/* #endregion */
