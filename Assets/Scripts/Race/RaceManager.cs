@@ -82,7 +82,7 @@ namespace Overboard.Race
     #endregion
 
     #region Rankings
-    private const string PlayerDisplayName = "YOU";
+    private string _playerDisplayName = "YOU";
     private readonly List<RaceRanking> _rankings = new();
     private static readonly Comparison<RaceRanking> RankingsComparison = CompareRankings;
     private static readonly Comparison<RaceRanking> GridComparison = CompareGrid;
@@ -115,6 +115,12 @@ namespace Overboard.Race
 
       _raceRouteManager = GetComponent<RaceRouteManager>();
       _raceCountdownManager = GetComponent<RaceCountdownManager>();
+
+      var gamePrefManager = GamePrefManager.GetInstance();
+      gamePrefManager.Load();
+
+      if (!string.IsNullOrEmpty(gamePrefManager.PlayerName))
+        _playerDisplayName = gamePrefManager.PlayerName;
     }
 
     private void OnEnable()
@@ -197,7 +203,7 @@ namespace Overboard.Race
 
       if (_playerTransform != null)
         _rankings.Add(new RaceRanking(
-          PlayerDisplayName,
+          _playerDisplayName,
           true,
           _playerLaps, _playerProgress,
           IsRacerFinished(_playerLaps),
