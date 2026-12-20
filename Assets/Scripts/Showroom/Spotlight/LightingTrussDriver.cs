@@ -23,15 +23,50 @@ namespace Overboard.Showroom.Spotlight
 
         private void SpawnSpotlights()
         {
-            var spotlightPresets = _lightingTrussPreset != null ? _lightingTrussPreset.SpotlightPresets : null;
+            if (_spotlightPrefab == null) return;
+
+            var spotlightPresets = GetSpotlightPresets();
+            if (spotlightPresets == null || spotlightPresets.Length == 0) return;
+
+            if (!TryGetSpotlightLocalPositions(out var localPositions, logWarnings: true)) return;
+
+            for (var i = 0; i < localPositions.Length; i++)
+            {
+                var spotlightInstance = Instantiate(_spotlightPrefab, transform);
+                spotlightInstance.name = $"Spotlight_{i + 1}";
+                spotlightInstance.transform.localPosition = localPositions[i];
+
+                var spotlightPreset = spotlightPresets[i];
+
+                if (spotlightInstance.TryGetComponent<SpotlightDriver>(out var spotlightDriver) && spotlightPreset != null)
+                {
+                    spotlightDriver.ApplyPreset(spotlightPreset);
+                }
+            }
+        }
+
+        private SpotlightPresetSO[] GetSpotlightPresets()
+        {
+            return _lightingTrussPreset != null ? _lightingTrussPreset.SpotlightPresets : null;
+        }
+
+        private bool TryGetSpotlightLocalPositions(out Vector3[] localPositions, bool logWarnings)
+        {
+            localPositions = null;
+
+            var spotlightPresets = GetSpotlightPresets();
             var spotlightCount = spotlightPresets != null ? spotlightPresets.Length : 0;
 
-            if (_spotlightPrefab == null || spotlightCount <= 0) return;
+            if (spotlightCount <= 0) return false;
 
             if (!TryGetTrussLocalBounds(out var trussBounds))
             {
-                Debug.LogWarning($"{nameof(LightingTrussDriver)}: no renderer found to calculate the truss bounds.", this);
-                return;
+                if (logWarnings)
+                {
+                    Debug.LogWarning($"{nameof(LightingTrussDriver)}: no renderer found to calculate the truss bounds.", this);
+                }
+
+                return false;
             }
 
             var trussLength = trussBounds.max.x - trussBounds.min.x;
@@ -41,7 +76,11 @@ namespace Overboard.Showroom.Spotlight
             var offsetTotal = startOffset + endOffset;
             if (offsetTotal > trussLength && offsetTotal > 0f)
             {
-                Debug.LogWarning($"{nameof(LightingTrussDriver)}: spotlight offsets ({offsetTotal}) are larger than the truss ({trussLength}); clamping them proportionally.", this);
+                if (logWarnings)
+                {
+                    Debug.LogWarning($"{nameof(LightingTrussDriver)}: spotlight offsets ({offsetTotal}) are larger than the truss ({trussLength}); clamping them proportionally.", this);
+                }
+
                 var offsetScale = trussLength / offsetTotal;
                 startOffset *= offsetScale;
                 endOffset *= offsetScale;
@@ -50,25 +89,14 @@ namespace Overboard.Showroom.Spotlight
             var startX = trussBounds.min.x + startOffset;
             var endX = trussBounds.max.x - endOffset;
 
+            localPositions = new Vector3[spotlightCount];
             for (var i = 0; i < spotlightCount; i++)
             {
                 var t = spotlightCount == 1 ? 0.5f : (float)i / (spotlightCount - 1);
-
-                var spotlightInstance = Instantiate(_spotlightPrefab, transform);
-                spotlightInstance.name = $"Spotlight_{i + 1}";
-                spotlightInstance.transform.localPosition = new Vector3(
-                    Mathf.Lerp(startX, endX, t),
-                    trussBounds.min.y,
-                    trussBounds.center.z
-                );
-
-                var spotlightPreset = spotlightPresets[i];
-
-                if (spotlightInstance.TryGetComponent<SpotlightDriver>(out var spotlightDriver) && spotlightPreset != null)
-                {
-                    spotlightDriver.ApplyPreset(spotlightPreset);
-                }
+                localPositions[i] = new Vector3(Mathf.Lerp(startX, endX, t), trussBounds.min.y, trussBounds.center.z);
             }
+
+            return true;
         }
 
         private bool TryGetTrussLocalBounds(out Bounds bounds)
@@ -111,6 +139,34 @@ namespace Overboard.Showroom.Spotlight
             }
 
             return hasBounds;
+        }
+
+        private void OnDrawGizmosSelected()
+        {
+            if (TryGetTrussLocalBounds(out var trussBounds))
+            {
+                var previousMatrix = Gizmos.matrix;
+                Gizmos.matrix = transform.localToWorldMatrix;
+                Gizmos.color = new Color(0.4f, 0.9f, 1f, 0.6f);
+                Gizmos.DrawWireCube(trussBounds.center, trussBounds.size);
+                Gizmos.matrix = previousMatrix;
+            }
+
+            if (Application.isPlaying) return;
+
+            if (!TryGetSpotlightLocalPositions(out var localPositions, logWarnings: false)) return;
+
+            var spotlightPresets = GetSpotlightPresets();
+            for (var i = 0; i < localPositions.Length; i++)
+            {
+                var spotlightPreset = spotlightPresets[i];
+                if (spotlightPreset == null) continue;
+
+                var position = transform.TransformPoint(localPositions[i]);
+                var rotation = transform.rotation * Quaternion.Euler(spotlightPreset.Elevation, spotlightPreset.Orbit, spotlightPreset.Roll);
+
+                SpotlightGizmo.Draw(position, rotation, spotlightPreset.SpotAngle.y, spotlightPreset.Range);
+            }
         }
 
         /// <summary>
