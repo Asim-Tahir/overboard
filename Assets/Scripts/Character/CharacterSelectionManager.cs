@@ -134,7 +134,7 @@ public class CharacterSelectionManager : MonoBehaviour
 
     private void OnNavigatePerformed(InputAction.CallbackContext context)
     {
-        if (_uiManager != null && _uiManager.IsPlayerNameFocused)
+        if (!_characterPanelVisible || (_uiManager != null && _uiManager.IsPlayerNameFocused))
         {
             return;
         }
@@ -147,6 +147,11 @@ public class CharacterSelectionManager : MonoBehaviour
 
     private void OnSubmitPerformed(InputAction.CallbackContext context)
     {
+        if (!_characterPanelVisible)
+        {
+            return;
+        }
+
         ConfirmCharacter();
     }
 
