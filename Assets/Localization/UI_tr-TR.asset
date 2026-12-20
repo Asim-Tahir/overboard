@@ -194,6 +194,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 2442578714836074804
+  - m_Id: 837804037
+    m_Localized: "L\xFCtfen ge\xE7erli bir ad gir."
+    m_Metadata:
+      m_Items:
+      - rid: 2442578714836074804
   references:
     version: 2
     RefIds:
@@ -237,3 +242,4 @@ MonoBehaviour:
         - id: 837804034
         - id: 837804035
         - id: 837804036
+        - id: 837804037

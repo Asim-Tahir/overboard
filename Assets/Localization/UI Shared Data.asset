@@ -155,6 +155,10 @@ MonoBehaviour:
     m_Key: selection.name
     m_Metadata:
       m_Items: []
+  - m_Id: 837804037
+    m_Key: validation.nameInvalid
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
