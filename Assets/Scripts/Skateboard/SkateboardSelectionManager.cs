@@ -130,7 +130,7 @@ namespace Overboard.Skateboard
 
         private void OnNavigatePerformed(InputAction.CallbackContext context)
         {
-            if (_uiManager != null && _uiManager.IsPlayerNameFocused)
+            if (!_skateboardPanelVisible || (_uiManager != null && _uiManager.IsPlayerNameFocused))
             {
                 return;
             }
@@ -143,6 +143,11 @@ namespace Overboard.Skateboard
 
         private void OnSubmitPerformed(InputAction.CallbackContext context)
         {
+            if (!_skateboardPanelVisible)
+            {
+                return;
+            }
+
             StartGame();
         }
 
