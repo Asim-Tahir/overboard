@@ -27,7 +27,8 @@
       "name": "package.openupm.com",
       "url": "https://package.openupm.com",
       "scopes": [
-        "com.dbrizov.naughtyattributes"
+        "com.dbrizov.naughtyattributes",
+        "org.nuget"
       ]
     }
   ]
