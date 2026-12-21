@@ -222,7 +222,7 @@
                     "type": "Value",
                     "id": "0a09925f-d241-4bb1-bd36-6b924e5ee356",
                     "expectedControlType": "Axis",
-                    "processors": "",
+                    "processors": "AxisDeadzone(min=0.15,max=0.925)",
                     "interactions": "",
                     "initialStateCheck": true,
                     "priority": 0
