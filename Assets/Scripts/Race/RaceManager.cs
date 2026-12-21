@@ -41,7 +41,7 @@ namespace Overboard.Race
       SerializeField,
       Tooltip("Sequence item index that shows the green light.")
     ]
-    private int _greenLightIndex = 2;
+    private int _greenLightIndex = 3;
     private int _currentLightIndex = 0;
 
     [Header("Route")]
