@@ -2,6 +2,7 @@ using UnityEngine;
 
 namespace Overboard.Skateboard
 {
+    /// <summary>Checks whether a wheel touches the ground.</summary>
     [RequireComponent(typeof(SphereCollider))]
     public class SkateboardWheelController : MonoBehaviour
     {
