@@ -251,15 +251,15 @@ namespace Overboard.UI.HUD
                 _playerSkateboard = FindAnyObjectByType<PlayerSkateboardController>();
             }
 
-            int speedKmh = _playerSkateboard != null ? Mathf.RoundToInt(_playerSkateboard.Speed * 3.6f) : 0;
+            int speed = _playerSkateboard != null ? Mathf.RoundToInt(_playerSkateboard.Speed) : 0;
 
-            if (speedKmh == _displayedSpeed)
+            if (speed == _displayedSpeed)
             {
                 return;
             }
 
-            _displayedSpeed = speedKmh;
-            _speedLabel.text = L10n.Get("hud.speedUnit", new { speed = speedKmh });
+            _displayedSpeed = speed;
+            _speedLabel.text = L10n.Get("hud.speedUnit", new { speed });
         }
 
         /// <summary>
