@@ -113,9 +113,7 @@ namespace Overboard.Player
 
       if (context.performed && Mathf.Abs(_pumpInput) > 0f)
       {
-        _pendingPushDirection = Mathf.Sign(_pumpInput);
-
-        if (_pendingPushDirection > 0f)
+        if (_pumpInput > 0f)
         {
           _isPushing = true;
           _isBraking = false;
