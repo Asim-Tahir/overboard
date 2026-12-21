@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.AI;
 
 using Overboard.Race;
+using Overboard.Units;
 
 namespace Overboard.Rival
 {
@@ -447,9 +448,9 @@ namespace Overboard.Rival
 
       float forwardSpeed = SkateboardControl != null ? SkateboardControl.ForwardSpeed : 0f;
       float steerAmount = Mathf.Clamp01(Mathf.Abs(steerAngle) / 90f);
-      float cornerTarget = targetSpeed * (1f - 0.65f * steerAmount);
-      bool braking = forwardSpeed > cornerTarget + 1f;
-      bool pumping = !braking && forwardSpeed < cornerTarget - 0.3f;
+      float cornerTarget = SpeedConversions.ToKilometersPerHour(targetSpeed * (1f - 0.65f * steerAmount));
+      bool braking = forwardSpeed > cornerTarget + SpeedConversions.ToKilometersPerHour(1f);
+      bool pumping = !braking && forwardSpeed < cornerTarget - SpeedConversions.ToKilometersPerHour(0.3f);
 
       float desiredPump = braking ? -1f : pumping ? 1f : 0f;
       if (desiredPump != _lastPumpInput)

@@ -1,6 +1,7 @@
 using UnityEngine;
 
 using Overboard.Skateboard;
+using Overboard.Units;
 
 namespace Overboard.Rival
 {
@@ -23,8 +24,9 @@ namespace Overboard.Rival
       ? Vector3.ProjectOnPlane(_deckRigidBody.transform.forward, Vector3.up).normalized
       : Vector3.forward;
 
+    /// <summary>Forward speed in km/h.</summary>
     public float ForwardSpeed => _deckRigidBody != null
-      ? Vector3.Dot(_deckRigidBody.linearVelocity, DeckForward)
+      ? SpeedConversions.ToKilometersPerHour(Vector3.Dot(_deckRigidBody.linearVelocity, DeckForward))
       : 0f;
 
     protected override void FixedUpdate()
