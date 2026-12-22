@@ -2,6 +2,8 @@ using System;
 using System.Collections;
 using UnityEngine;
 
+using Overboard.Units;
+
 namespace Overboard.Skateboard
 {
     [RequireComponent(typeof(Animator))]
@@ -26,6 +28,8 @@ namespace Overboard.Skateboard
         [SerializeField] protected Rigidbody _deckRigidBody;
         [SerializeField] protected SkateboardTruckEntry[] _truckEntries = new SkateboardTruckEntry[2];
         [SerializeField] protected SkateboardWheelController[] _wheelControls;
+        protected Rigidbody[] _rigidbodies;
+        protected WheelCollider[] _wheelColliders;
 
         [Header("Inputs")]
         protected bool _isPushing = false;
@@ -35,56 +39,125 @@ namespace Overboard.Skateboard
         protected float _leanInput = 0f;
 
         [Header("Push")]
-        /// <summary>Speed gained per push, in m/s (about 18 km/h per push with each hold of W or Up arrow key).</summary>
-        [SerializeField] protected float _pushDelta = 5f;
-        /// <summary>Top speed, in m/s (about 50 km/h).</summary>
-        [SerializeField] protected float _maxSpeed = 14f;
-        protected float _pendingPushDirection;
+        /// <summary>Speed gained per push, as a share of top speed (0.25 = four pushes to top speed).</summary>
+        [SerializeField, Range(0.05f, 1f)] protected float _pushSpeedShare = 0.25f;
+        /// <summary>Minimum seconds between pushes while holding the push input.</summary>
+        [SerializeField] protected float _pushInterval = 0.4f;
+        /// <summary>Motor torque per wheel while pushing, in N·m.</summary>
+        [SerializeField] protected float _wheelMotorTorque = 7f;
+        /// <summary>Brake torque per wheel while braking, in N·m.</summary>
+        [SerializeField] protected float _wheelBrakeTorque = 0.5f;
+        /// <summary>Wheel friction stiffness while pushing or braking; high so the wheels grip.</summary>
+        [SerializeField] protected float _driveFrictionStiffness = 2f;
+        /// <summary>Wheel friction stiffness while coasting; low so the board keeps rolling.</summary>
+        [SerializeField] protected float _rollingFrictionStiffness = 0.1f;
+        /// <summary>Share of top speed available in reverse.</summary>
+        [Range(0f, 1f)]
+        [SerializeField] protected float _reverseSpeedFactor = 0.35f;
+        /// <summary>Reverse torque as a share of push torque.</summary>
+        [Range(0f, 1f)]
+        [SerializeField] protected float _reverseTorqueFactor = 0.5f;
+        /// <summary>Top speed, in km/h.</summary>
+        [SerializeField] protected float _maxSpeed = 20f;
+        private float _pushSpeedTarget;
+        private float _pushCooldown;
 
-        [Header("Lean")]
+        /// <summary>Top speed in km/h.</summary>
+        protected float MaxSpeed => _maxSpeed;
+
+        [Header("Momentum")]
+        /// <summary>Rolling resistance, in km/h per second.</summary>
+        [SerializeField] protected float _rollingResistance = 0.18f;
+        /// <summary>Speed-proportional drag, per second.</summary>
+        [SerializeField] protected float _speedDrag = 0f;
+
+        [Header("Lean / Rider Weight")]
         /// <summary>Maximum lean angle, in degrees.</summary>
-        [Range(3f, 10f)]
-        [SerializeField] protected float _maxLeanAngle = 8f;
-        /// <summary>Lean torque strength, in rad/s².</summary>
-        [SerializeField] protected float _leanTorqueStrength = 30f;
-        /// <summary>Lean damping; resists roll spin so the deck doesn't wobble.</summary>
-        [SerializeField] protected float _leanDamping = 7f;
-        /// <summary>Lean input smoothing; higher = snappier input response.</summary>
-        [SerializeField] protected float _leanSmoothing = 4f;
+        [Range(3f, 30f)]
+        [SerializeField] protected float _maxLeanAngle = 15f;
+        /// <summary>Roll torque from the rider's weight shift, in rad/s².</summary>
+        [SerializeField] protected float _leanTorqueStrength = 60f;
+        /// <summary>Roll damping (rider balance).</summary>
+        [SerializeField] protected float _leanDamping = 10f;
+        /// <summary>How hard the rider resists leaning past the maximum angle.</summary>
+        [SerializeField] protected float _leanLimitStrength = 300f;
+        /// <summary>Damping right at the lean limit, so the board cannot swing past it.</summary>
+        [SerializeField] protected float _leanLimitDamping = 10f;
+        /// <summary>Lean input smoothing; higher = snappier.</summary>
+        [SerializeField] protected float _leanSmoothing = 6f;
+        /// <summary>How far the deck and rider visually roll at full lean, in degrees.</summary>
+        [SerializeField] protected float _visualLeanAngle = 10f;
         protected float _smoothedLean;
+        /// <summary>Visual transform that rolls with lean; the rider follows it.</summary>
+        [SerializeField] protected Transform _leanPivot;
+
+        [Header("Pitch / Rider Balance")]
+        /// <summary>Pitch torque that keeps the deck level under acceleration, in rad/s² per radian.</summary>
+        [SerializeField] protected float _pitchTorqueStrength = 120f;
+        /// <summary>Pitch damping (rider balance).</summary>
+        [SerializeField] protected float _pitchDamping = 30f;
 
         [Space(16)]
 
-        [Tooltip("Maximum yaw in degrees at full lean")]
-        [Range(8f, 15f)]
+        [Tooltip("Maximum truck yaw at full deck roll")]
+        [Range(8f, 25f)]
         [SerializeField] protected float _truckMaxAngle = 15f;
-        /// <summary>Truck torque strength, in rad/s².</summary>
-        [SerializeField] protected float _truckTorqueStrength = 30f;
-        [SerializeField] protected float _truckTorqueDamping = 20f;
+        /// <summary>How quickly the trucks follow the lean input, per second.</summary>
+        [SerializeField] protected float _truckSteerSmoothing = 15f;
+        /// <summary>How much of the deck roll the trucks cancel so the wheels stay flat (0-1).</summary>
+        [Range(0f, 1f)]
+        [SerializeField] protected float _truckCamberCompensation = 1f;
+
+        [Header("Cornering")]
+        /// <summary>Yaw acceleration per unit lean per m/s; a board only turns while rolling.</summary>
+        [SerializeField] protected float _cornerStiffness = 6f;
+        /// <summary>Yaw damping; prevents spin-out.</summary>
+        [SerializeField] protected float _cornerDamping = 4f;
 
         [Header("Ollie")]
-        /// <summary>Ollie tail pop impulse, in Kg·m²/s.</summary>
-        [SerializeField] protected float _ollieTailPopImpulse = 50f;
-        /// <summary>Ollie nose stabilize impulse, in Kg·m²/s.</summary>
-        [SerializeField] protected float _ollieNoseStabilizeImpulse = 5f;
+        /// <summary>Downward impulse at the tail when popping, in kg·m/s.</summary>
+        [SerializeField] protected float _ollieTailPopImpulse = 1f;
+        /// <summary>Downward impulse at the nose that levels the deck after the pop, in kg·m/s.</summary>
+        [SerializeField] protected float _ollieNoseStabilizeImpulse = 0.5f;
+        /// <summary>Delay before the front foot levels the deck, in seconds.</summary>
         [SerializeField] protected float _ollieNoseStabilizeDelay = 0.2f;
-        /// <summary>Almost edge of the deck's tail.</summary>
+        /// <summary>Leveling strength, in rad/s² per radian.</summary>
+        [SerializeField] protected float _ollieLevelStrength = 30f;
+        /// <summary>Leveling damping, in rad/s² per rad/s.</summary>
+        [SerializeField] protected float _ollieLevelDamping = 12f;
+        /// <summary>Upward speed of the rider's jump, in km/h.</summary>
+        [SerializeField] protected float _ollieJumpImpulse = 25f;
+        /// <summary>Share of the jump available at a standstill; it grows to full with speed (0-1).</summary>
+        [SerializeField, Range(0f, 1f)] protected float _ollieMinSpeedFactor = 0.3f;
+        /// <summary>Share of the landing impact absorbed by the knees (0-1).</summary>
+        [SerializeField, Range(0f, 1f)] protected float _ollieLandingAbsorb = 0.6f;
+        /// <summary>How long the landing takes to settle flat, in seconds.</summary>
+        [SerializeField] protected float _ollieLandingLevelDuration = 0.25f;
+        /// <summary>How sharply the landing settles flat, per second.</summary>
+        [SerializeField] protected float _ollieLandingLevelSharpness = 25f;
+        /// <summary>Tail contact point for the pop.</summary>
         [SerializeField] protected Vector3 _ollieTailOffset = new(0f, 0.3f, -0.5f);
-        /// <summary>Near center of the mess of the deck.</summary>
+        /// <summary>Front-foot contact point.</summary>
         [SerializeField] protected Vector3 _ollieNoseOffset = new(0f, 0f, 0.35f);
         protected bool _ollieActive;
+        protected bool _ollieAirborne;
+        protected bool _ollieLanded;
+        protected float _ollieLandTimer;
         protected bool _ollieNoseStabilizeDone;
         protected float _ollieTimer;
 
         [Header("Respawn")]
         [SerializeField] protected float _respawnSmoothDuration = 0.7f;
-        /// <summary>Respawn height offset, in Unity distance units (each unit about a meter).</summary>
+        /// <summary>Respawn height above the board, in meters.</summary>
         [SerializeField] protected float _respawnHeightOffset = 2f;
 
         protected bool _isGrounded
         {
             get
             {
+                if (_wheelControls == null)
+                    return false;
+
                 foreach (var wheel in _wheelControls)
                 {
                     if (wheel != null && wheel.IsGrounded)
@@ -95,12 +168,16 @@ namespace Overboard.Skateboard
             }
         }
 
-        /// <summary>Current board speed in m/s.</summary>
-        public float Speed => _deckRigidBody != null ? _deckRigidBody.linearVelocity.magnitude : 0f;
+        /// <summary>Current board speed in km/h.</summary>
+        public float Speed => _deckRigidBody != null ? SpeedConversions.ToKilometersPerHour(_deckRigidBody.linearVelocity.magnitude) : 0f;
+
+        /// <summary>Transform the rider follows so its lean matches the deck's visual lean.</summary>
+        public Transform LeanTransform => _leanPivot != null ? _leanPivot : (_deckRigidBody != null ? _deckRigidBody.transform : transform);
 
         protected virtual void Awake()
         {
             _animator = GetComponent<Animator>();
+            _rigidbodies = GetComponentsInChildren<Rigidbody>(true);
 
             for (int i = 0; _truckEntries != null && i < _truckEntries.Length; i++)
             {
@@ -123,6 +200,8 @@ namespace Overboard.Skateboard
         {
             _pumpInput = 0;
             _leanInput = 0;
+            _pushSpeedTarget = 0f;
+            _pushCooldown = 0f;
             _isOllieing = false;
             _isBraking = false;
             _isPushing = false;
@@ -130,10 +209,22 @@ namespace Overboard.Skateboard
 
         protected virtual void FixedUpdate()
         {
-            DoPump();
+            DoPush();
+            DoResistance();
             DoLean();
+            DoPitch();
             SteerTrucks();
+            DoCorner();
             DoOllie();
+            UpdateLeanVisual();
+        }
+
+        private void UpdateLeanVisual()
+        {
+            if (_leanPivot == null || (_deckRigidBody != null && _leanPivot == _deckRigidBody.transform))
+                return;
+
+            _leanPivot.localRotation = Quaternion.AngleAxis(-_smoothedLean * _visualLeanAngle, Vector3.forward);
         }
 
         protected virtual void OnDrawGizmosSelected()
@@ -166,43 +257,139 @@ namespace Overboard.Skateboard
             return _deckRigidBody.worldCenterOfMass + _deckRigidBody.transform.TransformDirection(offset);
         }
 
-        public void OnPushFootLeaveGround()
+        public void OnPushFootLeaveGround() { }
+
+        /// <summary>Push and brake torque the wheels, up to the top speed.</summary>
+        public void DoPush()
         {
-            if (_deckRigidBody == null || !_isGrounded || _pendingPushDirection <= 0f || (_pumpInput <= 0f))
+            if (_deckRigidBody == null)
                 return;
 
-            ApplyPushForce(_pendingPushDirection);
+            RefreshWheelColliders();
+
+            var forward = GetHorizontalForward();
+            float forwardSpeed = SpeedConversions.ToKilometersPerHour(Vector3.Dot(_deckRigidBody.linearVelocity, forward));
+
+            float motorTorque = 0f;
+            float brakeTorque = 0f;
+
+            if (_isGrounded)
+            {
+                if (_pumpInput > 0f)
+                {
+                    _pushCooldown -= Time.fixedDeltaTime;
+
+                    if (_pushCooldown <= 0f)
+                    {
+                        _pushSpeedTarget = Mathf.Min(MaxSpeed, forwardSpeed + MaxSpeed * _pushSpeedShare);
+                        _pushCooldown = _pushInterval;
+                    }
+
+                    if (forwardSpeed < _pushSpeedTarget)
+                    {
+                        motorTorque = _wheelMotorTorque * _pumpInput;
+                    }
+                }
+                else if (_pumpInput < 0f)
+                {
+                    _pushSpeedTarget = forwardSpeed;
+                    _pushCooldown = 0f;
+
+                    if (forwardSpeed > SpeedConversions.ToKilometersPerHour(0.5f))
+                        brakeTorque = _wheelBrakeTorque * Mathf.Abs(_pumpInput);
+                    else if (forwardSpeed > -MaxSpeed * _reverseSpeedFactor)
+                        motorTorque = _wheelMotorTorque * _pumpInput * _reverseTorqueFactor;
+                }
+                else
+                {
+                    _pushSpeedTarget = forwardSpeed;
+                    _pushCooldown = 0f;
+                }
+            }
+
+            bool driving = motorTorque != 0f || brakeTorque != 0f;
+            float stiffness = driving ? _driveFrictionStiffness : _rollingFrictionStiffness;
+
+            for (int i = 0; _wheelColliders != null && i < _wheelColliders.Length; i++)
+            {
+                var wheelCollider = _wheelColliders[i];
+                if (wheelCollider == null)
+                    continue;
+
+                wheelCollider.motorTorque = motorTorque;
+                wheelCollider.brakeTorque = brakeTorque;
+
+                var forwardFriction = wheelCollider.forwardFriction;
+                forwardFriction.stiffness = stiffness;
+                wheelCollider.forwardFriction = forwardFriction;
+            }
         }
 
-        public void DoPump()
+        private void RefreshWheelColliders()
+        {
+            if (_wheelControls == null)
+                return;
+
+            bool upToDate = _wheelColliders != null && _wheelColliders.Length == _wheelControls.Length;
+
+            for (int i = 0; upToDate && i < _wheelControls.Length; i++)
+            {
+                var control = _wheelControls[i];
+
+                if (control != null)
+                    upToDate = _wheelColliders[i] == control.GetComponent<WheelCollider>();
+            }
+
+            if (upToDate && _wheelColliders != null)
+                return;
+
+            _wheelColliders = new WheelCollider[_wheelControls.Length];
+
+            for (int i = 0; i < _wheelControls.Length; i++)
+            {
+                if (_wheelControls[i] != null)
+                    _wheelColliders[i] = _wheelControls[i].GetComponent<WheelCollider>();
+            }
+        }
+
+        /// <summary>Bleeds speed through rolling resistance and drag; braking bleeds it faster.</summary>
+        private void DoResistance()
         {
             if (_deckRigidBody == null || !_isGrounded)
                 return;
 
-            if (_pendingPushDirection > 0f)
+            var horizontalVelocity = Vector3.ProjectOnPlane(_deckRigidBody.linearVelocity, Vector3.up);
+            float speed = horizontalVelocity.magnitude;
+
+            if (speed < 0.0001f)
                 return;
 
-            ApplyPushForce(_pendingPushDirection);
+            float deceleration = SpeedConversions.ToMetersPerSecond(_rollingResistance) + _speedDrag * speed;
+
+            float deltaSpeed = Mathf.Min(deceleration * Time.fixedDeltaTime, speed);
+
+            _deckRigidBody.AddForce(horizontalVelocity / speed * -deltaSpeed, ForceMode.VelocityChange);
         }
 
-        private void ApplyPushForce(float direction)
+        private void AddVelocityChangeToBoard(Vector3 velocityChange)
         {
-            var forward = Vector3.ProjectOnPlane(
-                _deckRigidBody.transform.forward,
-                Vector3.up
-            ).normalized;
-
-            float speedInPushDirection = Vector3.Dot(_deckRigidBody.linearVelocity, forward) * direction;
-
-            if (speedInPushDirection >= _maxSpeed)
+            if (_rigidbodies == null)
                 return;
 
-            float dv = Mathf.Min(_pushDelta, _maxSpeed - speedInPushDirection);
+            foreach (var rigidbody in _rigidbodies)
+            {
+                if (rigidbody == null || rigidbody.isKinematic)
+                    continue;
 
-            _deckRigidBody.AddForce(
-                direction * dv * forward,
-                ForceMode.VelocityChange
-            );
+                rigidbody.AddForce(velocityChange, ForceMode.VelocityChange);
+            }
+        }
+
+        private Vector3 GetHorizontalForward()
+        {
+            var forward = Vector3.ProjectOnPlane(_deckRigidBody.transform.forward, Vector3.up);
+
+            return forward.sqrMagnitude > 0.0001f ? forward.normalized : Vector3.forward;
         }
 
         public static float GetSpeedMultiplier(CharacterSO character)
@@ -217,8 +404,8 @@ namespace Overboard.Skateboard
 
             float handlingMultiplier = character != null ? 0.85f + (character.Handling - 10f) * 0.02f : 1f;
 
-            _maxSpeed = skateboard.Speed * GetSpeedMultiplier(character);
-            _truckMaxAngle = skateboard.Handling * handlingMultiplier;
+            _maxSpeed = Mathf.Min(_maxSpeed, SpeedConversions.ToKilometersPerHour(skateboard.Speed * GetSpeedMultiplier(character)));
+            _truckMaxAngle = Mathf.Clamp(skateboard.Handling * handlingMultiplier * 0.5f, 6f, 12f);
         }
 
         public void DoLean()
@@ -241,27 +428,66 @@ namespace Overboard.Skateboard
             var rollSpin = Vector3.Project(_deckRigidBody.angularVelocity, rollAxis);
             torque -= rollSpin * _leanDamping;
 
+            float rollAngle = Mathf.Asin(Mathf.Clamp(currentTilt, -1f, 1f)) * Mathf.Rad2Deg;
+            float overshoot = Mathf.Abs(rollAngle) - _maxLeanAngle;
+
+            if (overshoot > 0f)
+            {
+                float limitTorque = overshoot * _leanLimitStrength * Mathf.Deg2Rad;
+                float outwardSpin = Vector3.Dot(rollSpin, rollAxis) * Mathf.Sign(rollAngle);
+
+                if (outwardSpin > 0f)
+                    limitTorque += outwardSpin * _leanLimitDamping;
+
+                torque -= rollAxis * (Mathf.Sign(rollAngle) * limitTorque);
+            }
+
             _deckRigidBody.AddTorque(torque, ForceMode.Acceleration);
         }
 
-        public void DoOllie()
+        /// <summary>Keeps the deck level under acceleration so the board cannot wheelie and bounce.</summary>
+        public void DoPitch()
         {
             if (_deckRigidBody == null || !_isGrounded)
                 return;
 
-            if (_isOllieing && !_ollieActive)
+            float pitch = Mathf.Asin(Mathf.Clamp(_deckRigidBody.transform.forward.y, -1f, 1f));
+            float pitchRate = Vector3.Dot(_deckRigidBody.angularVelocity, _deckRigidBody.transform.right);
+
+            ApplyPitchTorque(pitch, pitchRate, -_pitchTorqueStrength, _pitchDamping);
+        }
+
+        /// <summary>Torque about the deck's right axis that drives the pitch angle to zero.</summary>
+        private void ApplyPitchTorque(float pitch, float pitchRate, float strength, float damping)
+        {
+            var axis = _deckRigidBody.transform.right;
+            _deckRigidBody.AddTorque(axis * (pitch * strength - pitchRate * damping), ForceMode.Acceleration);
+        }
+
+        /// <summary>Tail pop, front-foot leveling, jump and landing absorb.</summary>
+        public void DoOllie()
+        {
+            if (_deckRigidBody == null)
+                return;
+
+            if (_isOllieing && !_ollieActive && _isGrounded)
             {
                 _ollieActive = true;
+                _ollieAirborne = false;
                 _ollieNoseStabilizeDone = false;
                 _ollieTimer = 0f;
 
-                var tailPopPosition = GetDeckCenterOfMassOffsetPosition(_ollieTailOffset);
-
                 _deckRigidBody.AddForceAtPosition(
                     Vector3.down * _ollieTailPopImpulse,
-                    tailPopPosition,
+                    GetDeckCenterOfMassOffsetPosition(_ollieTailOffset),
                     ForceMode.Impulse
                 );
+
+                float forwardSpeed = SpeedConversions.ToKilometersPerHour(Vector3.Dot(_deckRigidBody.linearVelocity, GetHorizontalForward()));
+                float speedRatio = MaxSpeed > 0f ? Mathf.Clamp01(forwardSpeed / MaxSpeed) : 0f;
+                float jumpScale = Mathf.Lerp(_ollieMinSpeedFactor, 1f, speedRatio);
+
+                AddVelocityChangeToBoard(Vector3.up * SpeedConversions.ToMetersPerSecond(_ollieJumpImpulse * jumpScale));
             }
 
             if (!_ollieActive)
@@ -269,60 +495,118 @@ namespace Overboard.Skateboard
 
             _ollieTimer += Time.fixedDeltaTime;
 
+            if (!_isGrounded)
+                _ollieAirborne = true;
+
             if (!_ollieNoseStabilizeDone && _ollieTimer >= _ollieNoseStabilizeDelay)
             {
-                Vector3 noseStabilizePosition = GetDeckCenterOfMassOffsetPosition(_ollieNoseOffset);
-
                 _deckRigidBody.AddForceAtPosition(
                     Vector3.down * _ollieNoseStabilizeImpulse,
-                    noseStabilizePosition,
+                    GetDeckCenterOfMassOffsetPosition(_ollieNoseOffset),
                     ForceMode.Impulse
                 );
 
                 _ollieNoseStabilizeDone = true;
             }
 
-            if (!_isOllieing)
+            if (_ollieNoseStabilizeDone && _ollieAirborne)
+            {
+                float pitch = Mathf.Asin(Mathf.Clamp(_deckRigidBody.transform.forward.y, -1f, 1f));
+                float pitchRate = Vector3.Dot(_deckRigidBody.angularVelocity, _deckRigidBody.transform.right);
+
+                ApplyPitchTorque(pitch, pitchRate, _ollieLevelStrength, _ollieLevelDamping);
+            }
+
+            if (_ollieAirborne && _isGrounded && _deckRigidBody.linearVelocity.y <= 0.5f)
+            {
+                _ollieAirborne = false;
+                _ollieLanded = true;
+                _ollieLandTimer = 0f;
+
+                if (_rigidbodies != null)
+                {
+                    foreach (var rigidbody in _rigidbodies)
+                    {
+                        if (rigidbody == null || rigidbody.isKinematic)
+                            continue;
+
+                        float downwardSpeed = Mathf.Min(0f, Vector3.Dot(rigidbody.linearVelocity, Vector3.up));
+
+                        if (downwardSpeed < 0f)
+                            rigidbody.AddForce(
+                                Vector3.up * (-downwardSpeed * _ollieLandingAbsorb),
+                                ForceMode.VelocityChange
+                            );
+                    }
+                }
+            }
+
+            if (_ollieLanded)
+            {
+                _ollieLandTimer += Time.fixedDeltaTime;
+
+                var heading = Vector3.ProjectOnPlane(_deckRigidBody.transform.forward, Vector3.up);
+
+                if (heading.sqrMagnitude > 0.0001f)
+                {
+                    heading.Normalize();
+
+                    float blend = 1f - Mathf.Exp(-_ollieLandingLevelSharpness * Time.fixedDeltaTime);
+                    _deckRigidBody.rotation = Quaternion.Slerp(_deckRigidBody.rotation, Quaternion.LookRotation(heading, Vector3.up), blend);
+
+                    var angularVelocity = _deckRigidBody.angularVelocity;
+                    _deckRigidBody.angularVelocity = Vector3.Lerp(angularVelocity, Vector3.Project(angularVelocity, heading), blend);
+                }
+
+                if (_ollieLandTimer >= _ollieLandingLevelDuration)
+                    _ollieLanded = false;
+            }
+
+            if (!_isOllieing && !_ollieAirborne && !_ollieLanded)
                 _ollieActive = false;
         }
 
         protected void SteerTrucks()
         {
-            if (_deckRigidBody == null || !_isGrounded)
+            if (_deckRigidBody == null)
                 return;
+
+            float steer = Mathf.Clamp(_smoothedLean, -1f, 1f);
+            float rollAngle = Mathf.Asin(Mathf.Clamp(_deckRigidBody.transform.right.y, -1f, 1f)) * Mathf.Rad2Deg;
+            float camberAngle = -rollAngle * _truckCamberCompensation;
+            float smoothing = 1f - Mathf.Exp(-_truckSteerSmoothing * Time.fixedDeltaTime);
 
             for (int i = 0; _truckEntries != null && i < _truckEntries.Length; i++)
             {
                 var truckEntry = _truckEntries[i];
-                var hanger = truckEntry?.Hanger;
+
                 if (truckEntry?.Hanger == null)
                     continue;
 
-                float angle = _smoothedLean * _truckMaxAngle * (float)truckEntry.RotationDirection;
-                angle = Mathf.Clamp(angle, -_truckMaxAngle, _truckMaxAngle);
+                float angle = Mathf.Clamp(steer * _truckMaxAngle * (float)truckEntry.RotationDirection, -_truckMaxAngle, _truckMaxAngle);
 
-                var deckForward = Vector3.ProjectOnPlane(_deckRigidBody.transform.forward, Vector3.up);
-                if (deckForward.sqrMagnitude < 0.0001f)
-                    deckForward = _deckRigidBody.transform.up;
+                var target = truckEntry.BaseLocalRotation
+                    * Quaternion.AngleAxis(angle, Vector3.up)
+                    * Quaternion.AngleAxis(camberAngle, Vector3.forward);
 
-                var levelDeckRotation = Quaternion.LookRotation(deckForward.normalized, Vector3.up);
-                var yaw = Quaternion.AngleAxis(angle, Vector3.up);
-                var target = levelDeckRotation * truckEntry.BaseLocalRotation * yaw;
-
-                var delta = target * Quaternion.Inverse(hanger.rotation);
-                delta.ToAngleAxis(out float errorDeg, out Vector3 errorAxis);
-
-                if (errorDeg > 180f)
-                    errorDeg -= 360f;
-
-                if (float.IsNaN(errorAxis.x) || errorAxis.sqrMagnitude < 0.0001f)
-                    continue;
-
-                var torque = errorAxis.normalized * (errorDeg * Mathf.Deg2Rad * _truckTorqueStrength);
-                torque -= hanger.angularVelocity * _truckTorqueDamping;
-
-                hanger.AddTorque(torque, ForceMode.Acceleration);
+                var hanger = truckEntry.Hanger;
+                hanger.localRotation = Quaternion.Slerp(hanger.localRotation, target, smoothing);
+                hanger.localPosition = truckEntry.Pivot - hanger.localRotation * truckEntry.Pivot;
             }
+        }
+
+        private void DoCorner()
+        {
+            if (_deckRigidBody == null || !_isGrounded)
+                return;
+
+            var forward = GetHorizontalForward();
+            float forwardSpeed = Vector3.Dot(_deckRigidBody.linearVelocity, forward);
+
+            var yawVelocity = Vector3.Project(_deckRigidBody.angularVelocity, Vector3.up);
+            var torque = Vector3.up * (_smoothedLean * forwardSpeed * _cornerStiffness) - yawVelocity * _cornerDamping;
+
+            _deckRigidBody.AddTorque(torque, ForceMode.Acceleration);
         }
 
         public void Respawn()
