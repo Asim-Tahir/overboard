@@ -19,7 +19,7 @@ namespace Overboard.Editor.Randomizer
                 var character = AssetDatabase.LoadAssetAtPath<SkateboardSO>(path);
                 if (character == null || character.name == "Template") continue;
 
-                character.Speed = Mathf.Round(Random.Range(12f, 18f) * 10f) / 10f;
+                character.Speed = Mathf.Round(Random.Range(10f, 18f) * 10f) / 10f;
                 character.Handling = Mathf.Round(Random.Range(16f, 24f) * 10f) / 10f;
 
                 EditorUtility.SetDirty(character);
