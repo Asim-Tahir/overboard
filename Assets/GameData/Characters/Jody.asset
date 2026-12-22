@@ -15,4 +15,4 @@ MonoBehaviour:
   Name: Jody
   PreviewPrefab: {fileID: 7892633811019413172, guid: a067aadd7de66455f906cb71b483c836, type: 3}
   PlayablePrefab: {fileID: 3568279847656819043, guid: 6f0ef39ffa37e4e18bf6e5d52b538e6e, type: 3}
-  Handling: 18.5
+  Handling: 13.75

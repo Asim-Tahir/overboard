@@ -15,4 +15,4 @@ MonoBehaviour:
   Name: Bryce
   PreviewPrefab: {fileID: 1996199717127655688, guid: 42c73cb7486b34b8da0e8b77473cf376, type: 3}
   PlayablePrefab: {fileID: 6414617336692312762, guid: 99e52330d5bd14fb0907ea4b1f354bf0, type: 3}
-  Handling: 18.8
+  Handling: 15

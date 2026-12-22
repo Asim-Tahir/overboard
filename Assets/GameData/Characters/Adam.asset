@@ -15,4 +15,4 @@ MonoBehaviour:
   Name: Adam
   PreviewPrefab: {fileID: 7958518393753857672, guid: 3390af4bdb9604ff4883b218f495312a, type: 3}
   PlayablePrefab: {fileID: 2401694868910999932, guid: 8224379e2a1a04dfba487bd0ab55dcaf, type: 3}
-  Handling: 19
+  Handling: 17.5
