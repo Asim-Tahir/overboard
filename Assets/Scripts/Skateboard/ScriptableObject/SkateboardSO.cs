@@ -24,10 +24,12 @@ namespace Overboard.Skateboard
         [Range(16f, 24f)] public float Handling = 20f;
 
         [ContextMenu("Randomize Stats")]
-        private void RandomizeStats()
+        public void RandomizeStats()
         {
-            Speed = Mathf.Round(Random.Range(10f, 18f) * 10f) / 10f;
-            Handling = Mathf.Round(Random.Range(16f, 24f) * 10f) / 10f;
+            float balance = Random.value;
+
+            Speed = Mathf.Round(Mathf.Lerp(10f, 18f, balance) * 10f) / 10f;
+            Handling = Mathf.Round(Mathf.Lerp(16f, 24f, Mathf.Clamp01(balance + Random.Range(-0.15f, 0.15f))) * 10f) / 10f;
 
 #if UNITY_EDITOR
             UnityEditor.EditorUtility.SetDirty(this);
