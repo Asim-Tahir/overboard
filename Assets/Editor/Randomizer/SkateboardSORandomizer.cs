@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 using UnityEditor;
 using UnityEngine;
 
@@ -11,6 +13,7 @@ namespace Overboard.Editor.Randomizer
         private static void RandomizeAll()
         {
             var guids = AssetDatabase.FindAssets("t:SkateboardSO");
+            var seen = new HashSet<string>();
             int randomized = 0;
 
             foreach (var guid in guids)
@@ -19,7 +22,12 @@ namespace Overboard.Editor.Randomizer
                 var skateboard = AssetDatabase.LoadAssetAtPath<SkateboardSO>(path);
                 if (skateboard == null || skateboard.name == "Template") continue;
 
-                skateboard.RandomizeStats();
+                do
+                {
+                    skateboard.RandomizeStats();
+                }
+                while (!seen.Add($"{skateboard.Speed}|{skateboard.Handling}"));
+
                 randomized++;
             }
 
