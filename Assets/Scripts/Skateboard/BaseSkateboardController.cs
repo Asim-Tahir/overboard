@@ -58,7 +58,7 @@ namespace Overboard.Skateboard
         [Range(0f, 1f)]
         [SerializeField] protected float _reverseTorqueFactor = 0.5f;
         /// <summary>Top speed, in km/h.</summary>
-        [SerializeField] protected float _maxSpeed = 18f;
+        [SerializeField] protected float _maxSpeed = 10f;
         private float _pushSpeedTarget;
         private float _pushDriveTimer;
 
