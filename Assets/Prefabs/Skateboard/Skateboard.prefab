@@ -1228,7 +1228,7 @@ MonoBehaviour:
   _rollingFrictionStiffness: 0.1
   _reverseSpeedFactor: 0.35
   _reverseTorqueFactor: 0.5
-  _maxSpeed: 10
+  _defaultMaxSpeed: 10
   _rollingResistance: 0.18
   _speedDrag: 0
   _maxLeanAngle: 3

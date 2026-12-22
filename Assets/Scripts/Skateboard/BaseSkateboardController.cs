@@ -57,13 +57,14 @@ namespace Overboard.Skateboard
         /// <summary>Reverse torque as a share of push torque.</summary>
         [Range(0f, 1f)]
         [SerializeField] protected float _reverseTorqueFactor = 0.5f;
-        /// <summary>Top speed, in km/h.</summary>
-        [SerializeField] protected float _maxSpeed = 10f;
+        /// <summary>Fallback top speed in km/h when the skateboard does not define one.</summary>
+        [SerializeField] protected float _defaultMaxSpeed = 10f;
+        private float _maxSpeed;
         private float _pushSpeedTarget;
         private float _pushDriveTimer;
 
         /// <summary>Top speed in km/h.</summary>
-        protected float MaxSpeed => _maxSpeed;
+        protected float MaxSpeed => _maxSpeed > 0f ? _maxSpeed : _defaultMaxSpeed;
 
         [Header("Momentum")]
         /// <summary>Rolling resistance, in km/h per second.</summary>
