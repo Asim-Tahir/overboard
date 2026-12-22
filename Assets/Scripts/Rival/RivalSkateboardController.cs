@@ -121,11 +121,12 @@ namespace Overboard.Rival
     }
 
     /// <summary>Assigns this board's deck/truck/wheel references.</summary>
-    public void AssignWiring(Rigidbody deckRigidBody, SkateboardTruckEntry[] truckEntries, SkateboardWheelController[] wheelControls)
+    public void AssignWiring(Rigidbody deckRigidBody, SkateboardTruckEntry[] truckEntries, SkateboardWheelController[] wheelControls, Transform leanPivot)
     {
       _deckRigidBody = deckRigidBody;
       _truckEntries = truckEntries;
       _wheelControls = wheelControls;
+      _leanPivot = leanPivot;
     }
 
     public void ResetAnimation()
