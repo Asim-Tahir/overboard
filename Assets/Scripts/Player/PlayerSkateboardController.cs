@@ -27,6 +27,7 @@ namespace Overboard.Player
         return;
 
       _skateboardActions.RemoveCallbacks(this);
+      _skateboardActions.Disable();
       _actions.Dispose();
       _actions = null;
     }
