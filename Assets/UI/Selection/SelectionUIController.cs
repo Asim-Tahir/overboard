@@ -307,7 +307,7 @@ namespace Overboard.UI.Selection
                 }
             }
             if (_skateboardSpeedBar != null) _skateboardSpeedBar.value = Mathf.Clamp01((selected.Speed - 10f) / 8f) * 100f;
-            if (_skateboardHandlingBar != null) _skateboardHandlingBar.value = Mathf.Clamp01((selected.Handling - 10f) / 15f) * 100f;
+            if (_skateboardHandlingBar != null) _skateboardHandlingBar.value = Mathf.Clamp01((selected.Handling - 16f) / 8f) * 100f;
         }
 
         private void OnCharacterConfirmClicked()
