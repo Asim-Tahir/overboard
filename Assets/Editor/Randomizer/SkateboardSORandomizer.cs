@@ -16,13 +16,10 @@ namespace Overboard.Editor.Randomizer
             foreach (var guid in guids)
             {
                 var path = AssetDatabase.GUIDToAssetPath(guid);
-                var character = AssetDatabase.LoadAssetAtPath<SkateboardSO>(path);
-                if (character == null || character.name == "Template") continue;
+                var skateboard = AssetDatabase.LoadAssetAtPath<SkateboardSO>(path);
+                if (skateboard == null || skateboard.name == "Template") continue;
 
-                character.Speed = Mathf.Round(Random.Range(10f, 18f) * 10f) / 10f;
-                character.Handling = Mathf.Round(Random.Range(16f, 24f) * 10f) / 10f;
-
-                EditorUtility.SetDirty(character);
+                skateboard.RandomizeStats();
                 randomized++;
             }
 
