@@ -251,22 +251,27 @@ namespace Overboard.Rival
         _legTravelledBase += _closestArc;
       }
 
-      Vector3 destination = SnapToNavMesh(checkpoint.Position, 3f);
-      Vector3 start = SnapToNavMesh(fromPosition, 4f);
+      if (
+        !TrySnapToNavMesh(checkpoint.Position, 3f, out var destination) ||
+        !TrySnapToNavMesh(fromPosition, 4f, out var start)
+      )
+      {
+        ClearPath();
+        return;
+      }
 
       NavMesh.CalculatePath(start, destination, NavMesh.AllAreas, _path);
 
-      if (_path.status == NavMeshPathStatus.PathInvalid)
+      if (
+        _path.status == NavMeshPathStatus.PathInvalid &&
+        TrySnapToNavMesh(fromPosition, 10f, out var retryStart) &&
+        TrySnapToNavMesh(checkpoint.Position, 10f, out var retryDestination) &&
+        (retryStart != start || retryDestination != destination)
+      )
       {
-        Vector3 retryStart = SnapToNavMesh(fromPosition, 10f);
-        Vector3 retryDestination = SnapToNavMesh(checkpoint.Position, 10f);
-
-        if (retryStart != start || retryDestination != destination)
-        {
-          start = retryStart;
-          destination = retryDestination;
-          NavMesh.CalculatePath(start, destination, NavMesh.AllAreas, _path);
-        }
+        start = retryStart;
+        destination = retryDestination;
+        NavMesh.CalculatePath(start, destination, NavMesh.AllAreas, _path);
       }
 
       _pathStatus = _path.status;
@@ -309,11 +314,16 @@ namespace Overboard.Rival
       _pathDeviation = 0f;
     }
 
-    private static Vector3 SnapToNavMesh(Vector3 position, float radius)
+    private static bool TrySnapToNavMesh(Vector3 position, float radius, out Vector3 snapped)
     {
-      return NavMesh.SamplePosition(position, out var hit, radius, NavMesh.AllAreas)
-        ? hit.position
-        : position;
+      if (NavMesh.SamplePosition(position, out var hit, radius, NavMesh.AllAreas))
+      {
+        snapped = hit.position;
+        return true;
+      }
+
+      snapped = position;
+      return false;
     }
 
     private void UpdateClosestPointOnPath()
@@ -415,9 +425,11 @@ namespace Overboard.Rival
         var toCheckpoint = checkpoint.Position - transform.position;
         toCheckpoint.y = 0f;
 
-        return toCheckpoint.sqrMagnitude > 0.0001f
-          ? SnapToNavMesh(transform.position + toCheckpoint.normalized * (_lookaheadDistance * 2f), 5f)
-          : transform.position;
+        if (toCheckpoint.sqrMagnitude <= 0.0001f)
+          return transform.position;
+
+        var aimPoint = transform.position + toCheckpoint.normalized * (_lookaheadDistance * 2f);
+        return TrySnapToNavMesh(aimPoint, 5f, out var snapped) ? snapped : aimPoint;
       }
 
       if (_pathCorners.Count == 1)
