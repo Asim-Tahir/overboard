@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c22624822cc849cf8d8a3ad4629b0fa, type: 3}
   m_Name: Angel
   m_EditorClassIdentifier: Assembly-CSharp::SkateboardSO
-  Name: Angel Skateboard
+  Name: ANGEL SKATEBOARD
   PreviewPrefab: {fileID: 8346779853304190936, guid: 1dbe0d806bad543ef944e74782a44418, type: 3}
   PlayablePrefab: {fileID: 4088756057795746044, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
   ColorPalette: {fileID: 11400000, guid: 6fceb3f45ec6436fa5dc56bda85f61a5, type: 2}

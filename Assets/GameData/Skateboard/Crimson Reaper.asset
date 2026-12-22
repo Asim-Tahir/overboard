@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c22624822cc849cf8d8a3ad4629b0fa, type: 3}
   m_Name: Crimson Reaper
   m_EditorClassIdentifier: Assembly-CSharp::SkateboardSO
-  Name: Crimson Reaper Skateboard
+  Name: CRIMSON REAPER SKATEBOARD
   PreviewPrefab: {fileID: 8346779853304190936, guid: 1dbe0d806bad543ef944e74782a44418, type: 3}
   PlayablePrefab: {fileID: 4088756057795746044, guid: 09f589cc73f0546119f17f1813ab926d, type: 3}
   ColorPalette: {fileID: 11400000, guid: 5e92f0503e1b41cfa2fca1bfc260275a, type: 2}
