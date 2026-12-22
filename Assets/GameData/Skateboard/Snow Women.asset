@@ -21,4 +21,4 @@ MonoBehaviour:
   DeckBottomMaterial: {fileID: 2100000, guid: 06b516bc4752947c797676a1c7623aa6, type: 2}
   DeckSideMaterial: {fileID: 2100000, guid: 276e48f366e1646a2b7194def8a4efc3, type: 2}
   Speed: 18
-  Handling: 17
+  Handling: 24
