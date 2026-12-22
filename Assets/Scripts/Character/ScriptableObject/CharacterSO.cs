@@ -11,12 +11,12 @@ public class CharacterSO : ScriptableObject
     public GameObject PlayablePrefab;
 
     [Header("Stats")]
-    [Range(16f, 24f)] public float Handling = 18f;
+    [Range(10f, 17.5f)] public float Handling = 14f;
 
     [ContextMenu("Randomize Stats")]
     private void RandomizeStats()
     {
-        Handling = Mathf.Round(Random.Range(16f, 24f) * 10f) / 10f;
+        Handling = Mathf.Round(Random.Range(10f, 17.5f) * 10f) / 10f;
 
 #if UNITY_EDITOR
         UnityEditor.EditorUtility.SetDirty(this);
