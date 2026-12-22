@@ -62,9 +62,7 @@ namespace Overboard.UI.Selection
         private Label _playerNameTitleLabel;
         private TextField _playerNameField;
         private Label _playerNameErrorLabel;
-        private Label _characterSpeedLabel;
         private Label _characterHandlingLabel;
-        private ProgressBar _characterSpeedBar;
         private ProgressBar _characterHandlingBar;
         private Button _characterPrevButton;
         private Button _characterNextButton;
@@ -199,9 +197,7 @@ namespace Overboard.UI.Selection
             _playerNameTitleLabel = root.Q<Label>("playerNameTitleLabel");
             _playerNameField = root.Q<TextField>("playerNameField");
             _playerNameErrorLabel = root.Q<Label>("playerNameErrorLabel");
-            _characterSpeedLabel = root.Q<Label>("characterSpeedLabel");
             _characterHandlingLabel = root.Q<Label>("characterHandlingLabel");
-            _characterSpeedBar = root.Q<ProgressBar>("characterSpeedBar");
             _characterHandlingBar = root.Q<ProgressBar>("characterHandlingBar");
             _characterPrevButton = root.Q<Button>("characterPrevButton");
             _characterNextButton = root.Q<Button>("characterNextButton");
@@ -256,9 +252,7 @@ namespace Overboard.UI.Selection
             _playerNameTitleLabel = null;
             _playerNameField = null;
             _playerNameErrorLabel = null;
-            _characterSpeedLabel = null;
             _characterHandlingLabel = null;
-            _characterSpeedBar = null;
             _characterHandlingBar = null;
             _characterPrevButton = null;
             _characterNextButton = null;
@@ -289,7 +283,6 @@ namespace Overboard.UI.Selection
 
             if (_characterNameLabel != null) _characterNameLabel.text = selected.Name;
             if (_playerNameField != null && _characterManager != null) _playerNameField.SetValueWithoutNotify(_characterManager.PlayerName);
-            if (_characterSpeedBar != null) _characterSpeedBar.value = Mathf.Clamp01((selected.Speed - 10f) / 8f) * 100f;
             if (_characterHandlingBar != null) _characterHandlingBar.value = Mathf.Clamp01((selected.Handling - 10f) / 15f) * 100f;
         }
 
@@ -370,7 +363,6 @@ namespace Overboard.UI.Selection
         private void ApplyLocalization()
         {
             _playerNameTitleLabel.SetText(L10n.Get("selection.name"));
-            _characterSpeedLabel.SetText(L10n.Get("selection.speed"));
             _characterHandlingLabel.SetText(L10n.Get("selection.handling"));
             _characterPrevButton.SetText(L10n.Get("selection.prev"));
             _characterConfirmButton.SetText(L10n.Get("selection.select"));

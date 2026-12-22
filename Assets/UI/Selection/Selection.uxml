@@ -14,10 +14,6 @@
       </ui:VisualElement>
       <ui:Label name="playerNameErrorLabel" class="name-error hidden" />
       <ui:VisualElement class="stat-row">
-        <ui:Label name="characterSpeedLabel" text="SPEED" class="stat-label" />
-        <ui:ProgressBar name="characterSpeedBar" class="stat-bar" />
-      </ui:VisualElement>
-      <ui:VisualElement class="stat-row">
         <ui:Label name="characterHandlingLabel" text="HANDLING" class="stat-label" />
         <ui:ProgressBar name="characterHandlingBar" class="stat-bar" />
       </ui:VisualElement>

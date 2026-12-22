@@ -396,11 +396,6 @@ namespace Overboard.Skateboard
             return forward.sqrMagnitude > 0.0001f ? forward.normalized : Vector3.forward;
         }
 
-        public static float GetSpeedMultiplier(CharacterSO character)
-        {
-            return character != null ? 0.85f + (character.Speed - 10f) * 0.0375f : 1f;
-        }
-
         public void ApplyStats(SkateboardSO skateboard, CharacterSO character)
         {
             if (skateboard == null)
