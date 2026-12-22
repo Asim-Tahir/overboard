@@ -41,8 +41,8 @@ namespace Overboard.Skateboard
         [Header("Push")]
         /// <summary>Speed gained per push, as a share of top speed (0.25 = four pushes to top speed).</summary>
         [SerializeField, Range(0.05f, 1f)] protected float _pushSpeedShare = 0.25f;
-        /// <summary>Minimum seconds between pushes while holding the push input.</summary>
-        [SerializeField] protected float _pushInterval = 0.4f;
+        /// <summary>How long the motor drives after a push, in seconds.</summary>
+        [SerializeField] protected float _pushDriveDuration = 0.3f;
         /// <summary>Motor torque per wheel while pushing, in N·m.</summary>
         [SerializeField] protected float _wheelMotorTorque = 7f;
         /// <summary>Brake torque per wheel while braking, in N·m.</summary>
@@ -58,9 +58,9 @@ namespace Overboard.Skateboard
         [Range(0f, 1f)]
         [SerializeField] protected float _reverseTorqueFactor = 0.5f;
         /// <summary>Top speed, in km/h.</summary>
-        [SerializeField] protected float _maxSpeed = 20f;
+        [SerializeField] protected float _maxSpeed = 24f;
         private float _pushSpeedTarget;
-        private float _pushCooldown;
+        private float _pushDriveTimer;
 
         /// <summary>Top speed in km/h.</summary>
         protected float MaxSpeed => _maxSpeed;
@@ -201,7 +201,7 @@ namespace Overboard.Skateboard
             _pumpInput = 0;
             _leanInput = 0;
             _pushSpeedTarget = 0f;
-            _pushCooldown = 0f;
+            _pushDriveTimer = 0f;
             _isOllieing = false;
             _isBraking = false;
             _isPushing = false;
@@ -257,7 +257,16 @@ namespace Overboard.Skateboard
             return _deckRigidBody.worldCenterOfMass + _deckRigidBody.transform.TransformDirection(offset);
         }
 
-        public void OnPushFootLeaveGround() { }
+        public void OnPushFootLeaveGround()
+        {
+            if (_deckRigidBody == null || !_isGrounded || _pumpInput <= 0f)
+                return;
+
+            float forwardSpeed = SpeedConversions.ToKilometersPerHour(Vector3.Dot(_deckRigidBody.linearVelocity, GetHorizontalForward()));
+
+            _pushSpeedTarget = Mathf.Min(MaxSpeed, Mathf.Max(_pushSpeedTarget, forwardSpeed) + MaxSpeed * _pushSpeedShare);
+            _pushDriveTimer = _pushDriveDuration;
+        }
 
         /// <summary>Push and brake torque the wheels, up to the top speed.</summary>
         public void DoPush()
@@ -277,15 +286,9 @@ namespace Overboard.Skateboard
             {
                 if (_pumpInput > 0f)
                 {
-                    _pushCooldown -= Time.fixedDeltaTime;
+                    _pushDriveTimer -= Time.fixedDeltaTime;
 
-                    if (_pushCooldown <= 0f)
-                    {
-                        _pushSpeedTarget = Mathf.Min(MaxSpeed, forwardSpeed + MaxSpeed * _pushSpeedShare);
-                        _pushCooldown = _pushInterval;
-                    }
-
-                    if (forwardSpeed < _pushSpeedTarget)
+                    if (_pushDriveTimer > 0f && forwardSpeed < _pushSpeedTarget)
                     {
                         motorTorque = _wheelMotorTorque * _pumpInput;
                     }
@@ -293,7 +296,7 @@ namespace Overboard.Skateboard
                 else if (_pumpInput < 0f)
                 {
                     _pushSpeedTarget = forwardSpeed;
-                    _pushCooldown = 0f;
+                    _pushDriveTimer = 0f;
 
                     if (forwardSpeed > SpeedConversions.ToKilometersPerHour(0.5f))
                         brakeTorque = _wheelBrakeTorque * Mathf.Abs(_pumpInput);
@@ -303,7 +306,7 @@ namespace Overboard.Skateboard
                 else
                 {
                     _pushSpeedTarget = forwardSpeed;
-                    _pushCooldown = 0f;
+                    _pushDriveTimer = 0f;
                 }
             }
 
@@ -454,7 +457,7 @@ namespace Overboard.Skateboard
             float pitch = Mathf.Asin(Mathf.Clamp(_deckRigidBody.transform.forward.y, -1f, 1f));
             float pitchRate = Vector3.Dot(_deckRigidBody.angularVelocity, _deckRigidBody.transform.right);
 
-            ApplyPitchTorque(pitch, pitchRate, -_pitchTorqueStrength, _pitchDamping);
+            ApplyPitchTorque(pitch, pitchRate, _pitchTorqueStrength, _pitchDamping);
         }
 
         /// <summary>Torque about the deck's right axis that drives the pitch angle to zero.</summary>
