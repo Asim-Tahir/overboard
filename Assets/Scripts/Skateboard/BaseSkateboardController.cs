@@ -407,7 +407,7 @@ namespace Overboard.Skateboard
 
             float handlingMultiplier = character != null ? 0.85f + (character.Handling - 10f) * 0.02f : 1f;
 
-            _maxSpeed = Mathf.Min(_maxSpeed, SpeedConversions.ToKilometersPerHour(skateboard.Speed * GetSpeedMultiplier(character)));
+            _maxSpeed = skateboard.Speed;
             _truckMaxAngle = Mathf.Clamp(skateboard.Handling * handlingMultiplier * 0.5f, 6f, 12f);
         }
 
