@@ -283,7 +283,7 @@ namespace Overboard.UI.Selection
 
             if (_characterNameLabel != null) _characterNameLabel.text = selected.Name;
             if (_playerNameField != null && _characterManager != null) _playerNameField.SetValueWithoutNotify(_characterManager.PlayerName);
-            if (_characterHandlingBar != null) _characterHandlingBar.value = Mathf.Clamp01((selected.Handling - 10f) / 15f) * 100f;
+            if (_characterHandlingBar != null) _characterHandlingBar.value = Mathf.Clamp01((selected.Handling - 10f) / 7.5f) * 100f;
         }
 
         private void RefreshSkateboardUI()
