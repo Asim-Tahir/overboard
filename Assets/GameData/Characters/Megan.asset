@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ea0cfa162e3e4cbb93af01ca4b88509, type: 3}
   m_Name: Megan
   m_EditorClassIdentifier: Assembly-CSharp::CharacterSO
-  Name: Megan
+  Name: MEGAN
   PreviewPrefab: {fileID: 764062638463354243, guid: 972b416f677c24c409bd3b728e0c3580, type: 3}
   PlayablePrefab: {fileID: 88826120372488847, guid: 8d6b96f726b284b2e94e1b244d930009, type: 3}
   Handling: 14.375

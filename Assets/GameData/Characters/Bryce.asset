@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ea0cfa162e3e4cbb93af01ca4b88509, type: 3}
   m_Name: Bryce
   m_EditorClassIdentifier: Assembly-CSharp::CharacterSO
-  Name: Bryce
+  Name: BRYCE
   PreviewPrefab: {fileID: 1996199717127655688, guid: 42c73cb7486b34b8da0e8b77473cf376, type: 3}
   PlayablePrefab: {fileID: 6414617336692312762, guid: 99e52330d5bd14fb0907ea4b1f354bf0, type: 3}
   Handling: 15

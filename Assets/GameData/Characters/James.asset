@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ea0cfa162e3e4cbb93af01ca4b88509, type: 3}
   m_Name: James
   m_EditorClassIdentifier: Assembly-CSharp::CharacterSO
-  Name: James
+  Name: JAMES
   PreviewPrefab: {fileID: 8129533247383746607, guid: ac5a3ed21e23d4c228538c2ae15d5349, type: 3}
   PlayablePrefab: {fileID: 7247332319755748843, guid: c52cfab7606ce4d4d9400867d9faaed0, type: 3}
   Handling: 16.25
