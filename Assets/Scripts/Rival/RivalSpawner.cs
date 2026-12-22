@@ -231,26 +231,31 @@ namespace Overboard.Rival
                 ? existingControl
                 : board.AddComponent<RivalSkateboardController>();
 
-            if (board.TryGetComponent<PlayerSkateboardController>(out var playerControl))
-                DestroyImmediate(playerControl);
+            Transform leanPivot = null;
 
-            AssignBoardWiring(board, skateboardControl);
+            if (board.TryGetComponent<PlayerSkateboardController>(out var playerControl))
+            {
+                leanPivot = playerControl.LeanTransform;
+                DestroyImmediate(playerControl);
+            }
+
+            AssignBoardWiring(board, skateboardControl, leanPivot);
 
             if (board.TryGetComponent<SkateboardMaterialController>(out var materialControl))
                 materialControl.AssignMaterials(skateboard);
 
-            AttachCharacterToBoard(rivalRoot, skateboardControl.DeckTransform);
+            AttachCharacterToBoard(rivalRoot, skateboardControl.LeanTransform);
 
             return skateboardControl;
         }
 
-        private void AssignBoardWiring(GameObject board, RivalSkateboardController skateboardControl)
+        private void AssignBoardWiring(GameObject board, RivalSkateboardController skateboardControl, Transform leanPivot)
         {
             var deckRigidBody = FindDeckRigidbody(board);
             var truckEntries = BuildTruckEntries(board, deckRigidBody);
             var wheelControls = BuildWheelControls(board);
 
-            skateboardControl.AssignWiring(deckRigidBody, truckEntries, wheelControls);
+            skateboardControl.AssignWiring(deckRigidBody, truckEntries, wheelControls, leanPivot);
 
             if (deckRigidBody == null)
                 Debug.LogWarning($"[{nameof(RivalSpawner)}] no Deck Rigidbody found on rival board '{board.name}'.", this);
@@ -275,6 +280,10 @@ namespace Overboard.Rival
         private static SkateboardTruckEntry[] BuildTruckEntries(GameObject board, Rigidbody deckRigidBody)
         {
             var entries = new List<SkateboardTruckEntry>();
+            var wheelCenters = new List<Vector3>();
+
+            foreach (var wheel in board.GetComponentsInChildren<WheelCollider>(true))
+                wheelCenters.Add(wheel.center);
 
             foreach (var hangerName in new[] { "Truck_Hanger_Front", "Truck_Hanger_Rear" })
             {
@@ -282,21 +291,33 @@ namespace Overboard.Rival
                 if (hangerTransform == null)
                     continue;
 
-                var rigidbody = hangerTransform.GetComponent<Rigidbody>();
-                if (rigidbody == null)
-                    continue;
-
                 bool isFront = hangerName.Contains("Front");
+
+                var pivot = Vector3.zero;
+                var pivotCount = 0;
+
+                foreach (var center in wheelCenters)
+                {
+                    if (Mathf.Sign(center.z) != (isFront ? 1f : -1f))
+                        continue;
+
+                    pivot += center;
+                    pivotCount++;
+                }
+
+                if (pivotCount > 0)
+                    pivot /= pivotCount;
 
                 entries.Add(new SkateboardTruckEntry
                 {
-                    Hanger = rigidbody,
+                    Hanger = hangerTransform,
+                    Pivot = pivot,
                     RotationDirection = isFront
                         ? SkateboardTruckRotationDirection.Normal
                         : SkateboardTruckRotationDirection.Reversed,
                     BaseLocalRotation = deckRigidBody != null
-                        ? Quaternion.Inverse(deckRigidBody.rotation) * rigidbody.rotation
-                        : rigidbody.rotation
+                        ? Quaternion.Inverse(deckRigidBody.rotation) * hangerTransform.rotation
+                        : hangerTransform.rotation
                 });
             }
 
