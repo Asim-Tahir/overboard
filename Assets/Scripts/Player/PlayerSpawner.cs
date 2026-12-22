@@ -212,6 +212,9 @@ namespace Overboard.Player
             }
 
             #region Position Constrains
+            var playerSkateboardControl = _playerSkateboardInstance.GetComponentInChildren<BaseSkateboardController>(true);
+            var riderSource = playerSkateboardControl != null ? playerSkateboardControl.LeanTransform : _deckRigidbody.transform;
+
             PositionConstraint playerPositionConstraint;
             if (_playerInstance.TryGetComponent<PositionConstraint>(out var existPlayerPositionConstraint))
             {
@@ -224,7 +227,7 @@ namespace Overboard.Player
 
             playerPositionConstraint.AddSource(new()
             {
-                sourceTransform = _deckRigidbody.transform,
+                sourceTransform = riderSource,
                 weight = 1f
             });
             playerPositionConstraint.weight = 1f;
@@ -245,7 +248,7 @@ namespace Overboard.Player
 
             playerRotationConstraint.AddSource(new()
             {
-                sourceTransform = _deckRigidbody.transform,
+                sourceTransform = riderSource,
                 weight = 1f
             });
             playerRotationConstraint.weight = 0.972f;
