@@ -119,8 +119,10 @@ namespace Overboard.UI.HUD
             _lastUIVersion = version;
 
             UIHoverSound.Detach(Root);
+            UIClickSound.Detach(Root);
             Root = root;
             UIHoverSound.Attach(Root);
+            UIClickSound.Attach(Root);
             UnwireSettingsButton();
 
             _settingsButton = root.Q<Button>("settingsButton");
