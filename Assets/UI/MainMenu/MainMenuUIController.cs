@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using Unity.Scripting.LifecycleManagement;
 
+using Overboard.Audio;
 using Overboard.Localization;
 using Overboard.SceneManagement;
 using Overboard.UI.Extensions;
@@ -521,6 +522,8 @@ namespace Overboard.UI.MainMenu
                 return;
             }
 
+            SoundEffectManager.Instance?.PlayClose();
+
             var overlay = _howToPlayPanel;
             UIShowAnimation.HideWithPop(_howToPlayDialog, () => overlay.AddToClassList("hidden"));
             _howToPlayButton?.Focus();
@@ -549,6 +552,8 @@ namespace Overboard.UI.MainMenu
             {
                 return;
             }
+
+            SoundEffectManager.Instance?.PlayClose();
 
             var overlay = _creditsPanel;
             UIShowAnimation.HideWithPop(_creditsDialog, () => overlay.AddToClassList("hidden"));
