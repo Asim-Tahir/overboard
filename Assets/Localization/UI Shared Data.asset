@@ -167,6 +167,10 @@ MonoBehaviour:
     m_Key: validation.max
     m_Metadata:
       m_Items: []
+  - m_Id: 837804040
+    m_Key: settings.audio
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

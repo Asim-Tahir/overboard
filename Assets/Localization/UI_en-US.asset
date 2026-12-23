@@ -209,6 +209,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 2442578714836074803
+  - m_Id: 837804040
+    m_Localized: AUDIO
+    m_Metadata:
+      m_Items:
+      - rid: 2442578714836074803
   references:
     version: 2
     RefIds:
@@ -255,3 +260,4 @@ MonoBehaviour:
         - id: 837804037
         - id: 837804038
         - id: 837804039
+        - id: 837804040
