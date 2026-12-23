@@ -35,7 +35,7 @@
         </ui:VisualElement>
         <ui:VisualElement class="control-row">
           <ui:VisualElement class="keycap keycap-space" />
-          <ui:Label name="ollieDescLabel" text="Ollie" class="control-desc" />
+          <ui:Label name="ollieDescLabel" text="Ollie / Jump" class="control-desc" />
         </ui:VisualElement>
         <ui:VisualElement class="control-row">
           <ui:VisualElement class="keycap keycap-r" />
