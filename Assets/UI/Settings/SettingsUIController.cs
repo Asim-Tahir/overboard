@@ -197,6 +197,7 @@ namespace Overboard.UI.Settings
             _root = root;
             Root = root;
             UIHoverSound.Attach(_root);
+            UIClickSound.Attach(_root);
 
             _panel = root.Q<VisualElement>("settingsPanel");
             _dialog = root.Q<VisualElement>("settingsDialog");
@@ -265,6 +266,7 @@ namespace Overboard.UI.Settings
         private void Unwire()
         {
             UIHoverSound.Detach(_root);
+            UIClickSound.Detach(_root);
 
             if (_closeButton != null)
             {
