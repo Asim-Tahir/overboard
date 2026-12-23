@@ -8,6 +8,7 @@ using Overboard.Localization;
 using Overboard.SceneManagement;
 using Overboard.UI.Extensions;
 using Overboard.UI.Common.Animation;
+using Overboard.UI.Common.Audio;
 using Overboard.UI.Settings;
 
 namespace Overboard.UI.MainMenu
@@ -319,6 +320,7 @@ namespace Overboard.UI.MainMenu
         private void Wire(VisualElement root)
         {
             _root = root;
+            UIHoverSound.Attach(_root);
 
             _howToPlayPanel = root.Q<VisualElement>("howToPlayPanel");
             _howToPlayDialog = root.Q<VisualElement>("howToPlayDialog");
@@ -396,6 +398,8 @@ namespace Overboard.UI.MainMenu
 
         private void Unwire()
         {
+            UIHoverSound.Detach(_root);
+
             if (_playButton != null)
             {
                 _playButton.clicked -= Play;
