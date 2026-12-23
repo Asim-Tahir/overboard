@@ -16,6 +16,7 @@ namespace Overboard.Audio
     [SerializeField] private AudioClip _uiCloseClip;
     [SerializeField] private AudioClip _uiPopClip;
     [SerializeField] private AudioClip _uiErrorClip;
+    [SerializeField] private AudioClip _uiHoverClip;
 
     private AudioSource _audioSource;
 
@@ -54,6 +55,12 @@ namespace Overboard.Audio
     public void PlayError()
     {
       Play(_uiErrorClip);
+    }
+
+    /// <summary>Plays the sound used when the pointer hovers over an interactive UI element.</summary>
+    public void PlayHover()
+    {
+      Play(_uiHoverClip);
     }
 
     private void Play(AudioClip clip)
