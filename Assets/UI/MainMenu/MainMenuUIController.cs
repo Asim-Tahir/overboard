@@ -515,6 +515,8 @@ namespace Overboard.UI.MainMenu
                 return;
             }
 
+            SoundEffectManager.Instance?.PlayPop();
+
             _howToPlayPanel.RemoveFromClassList("hidden");
             UIShowAnimation.ShowWithPop(_howToPlayDialog);
             _closeHowToPlayButton?.Focus();
@@ -545,6 +547,8 @@ namespace Overboard.UI.MainMenu
             {
                 return;
             }
+
+            SoundEffectManager.Instance?.PlayPop();
 
             _creditsPanel.RemoveFromClassList("hidden");
             UIShowAnimation.ShowWithPop(_creditsDialog);
