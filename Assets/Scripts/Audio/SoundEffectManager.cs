@@ -12,33 +12,29 @@ namespace Overboard.Audio
   {
     public static SoundEffectManager Instance { get; private set; }
 
-    private AudioSource _audioSource;
-
     [Header("UI Sound Effects")]
     [SerializeField] private AudioClip _uiCloseClip;
     [SerializeField] private AudioClip _uiPopClip;
 
+    private AudioSource _audioSource;
+
     private void Awake()
     {
-      if (Instance == null)
-      {
-        Instance = this;
-        DontDestroyOnLoad(gameObject);
-
-        _audioSource = GetComponent<AudioSource>();
-      }
-      else
+      if (Instance != null)
       {
         Destroy(gameObject);
+        return;
       }
+
+      Instance = this;
+      DontDestroyOnLoad(gameObject);
+
+      _audioSource = GetComponent<AudioSource>();
     }
 
     private void OnDestroy()
     {
-      if (Instance == this)
-      {
-        Instance = null;
-      }
+      if (Instance == this) Instance = null;
     }
 
     /// <summary>Plays the sound used when a UI panel or dialog closes.</summary>
