@@ -56,7 +56,11 @@ namespace Overboard.UI.Settings
         private Button _musicMuteButton;
         private Button _sfxMuteButton;
         private Button _closeButton;
+        private TabView _tabView;
+        private Tab _audioTab;
+        private Tab _languageTab;
         private DropdownField _languageDropdown;
+        private SettingsTab _selectedTab = SettingsTab.Audio;
         private int _lastUIVersion = -1;
         private bool _refreshingLanguage;
 
@@ -205,11 +209,19 @@ namespace Overboard.UI.Settings
             _musicMuteButton = root.Q<Button>("musicMuteButton");
             _sfxMuteButton = root.Q<Button>("sfxMuteButton");
             _closeButton = root.Q<Button>("closeSettingsButton");
+            _tabView = root.Q<TabView>("settingsTabView");
+            _audioTab = root.Q<Tab>("audioTab");
+            _languageTab = root.Q<Tab>("languageTab");
             _languageDropdown = root.Q<DropdownField>("languageDropdown");
 
             if (_closeButton != null)
             {
                 _closeButton.clicked += ClosePanel;
+            }
+
+            if (_tabView != null)
+            {
+                _tabView.activeTabChanged += OnActiveTabChanged;
             }
 
             if (_musicSlider != null)
@@ -239,6 +251,13 @@ namespace Overboard.UI.Settings
             }
 
             root.RegisterCallback<KeyDownEvent>(OnKeyDown);
+
+            if (_tabView != null)
+            {
+                _tabView.selectedTabIndex = _selectedTab == SettingsTab.Language && _languageTab != null
+                    ? (int)SettingsTab.Language
+                    : (int)SettingsTab.Audio;
+            }
         }
 
         private void Unwire()
@@ -246,6 +265,11 @@ namespace Overboard.UI.Settings
             if (_closeButton != null)
             {
                 _closeButton.clicked -= ClosePanel;
+            }
+
+            if (_tabView != null)
+            {
+                _tabView.activeTabChanged -= OnActiveTabChanged;
             }
 
             if (_musicSlider != null)
@@ -295,6 +319,9 @@ namespace Overboard.UI.Settings
             _musicMuteButton = null;
             _sfxMuteButton = null;
             _closeButton = null;
+            _tabView = null;
+            _audioTab = null;
+            _languageTab = null;
             _languageDropdown = null;
         }
 
@@ -369,6 +396,16 @@ namespace Overboard.UI.Settings
             evt.StopPropagation();
         }
 
+        private void OnActiveTabChanged(Tab previousTab, Tab activeTab)
+        {
+            if (_tabView != null)
+            {
+                _selectedTab = _tabView.selectedTabIndex == (int)SettingsTab.Language
+                    ? SettingsTab.Language
+                    : SettingsTab.Audio;
+            }
+        }
+
         private void ApplyLocalization()
         {
             if (_root == null)
@@ -380,6 +417,17 @@ namespace Overboard.UI.Settings
             _musicLabel.SetText(L10n.Get("settings.music"));
             _sfxLabel.SetText(L10n.Get("settings.soundEffects"));
             _languageLabel.SetText(L10n.Get("settings.language"));
+            string audioTabLabel = L10n.Get("settings.audio");
+            if (_audioTab != null && !string.IsNullOrEmpty(audioTabLabel))
+            {
+                _audioTab.label = audioTabLabel;
+            }
+
+            string languageTabLabel = L10n.Get("settings.language");
+            if (_languageTab != null && !string.IsNullOrEmpty(languageTabLabel))
+            {
+                _languageTab.label = languageTabLabel;
+            }
             _closeButton.SetText(L10n.Get("common.back"));
             RefreshLanguageDropdown();
         }

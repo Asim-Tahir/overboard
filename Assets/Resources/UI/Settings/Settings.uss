@@ -35,6 +35,11 @@
   margin-bottom: var(--spacing-16);
 }
 
+.settings-tabview {
+  width: 100%;
+  margin-bottom: var(--spacing-16);
+}
+
 .settings-row {
   flex-direction: row;
   align-items: center;
