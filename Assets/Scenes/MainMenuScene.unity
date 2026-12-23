@@ -823,6 +823,7 @@ MonoBehaviour:
   _uiPopClip: {fileID: 8300000, guid: 8f4ba598c19df4b69af93483e6dc0eb6, type: 3}
   _uiErrorClip: {fileID: 8300000, guid: ec3d27579f3c64e10bb2bcb53649920c, type: 3}
   _uiHoverClip: {fileID: 8300000, guid: 03dc967d2f9b24a6e93ce1502344186d, type: 3}
+  _uiClickClip: {fileID: 8300000, guid: 2d9a4da1a5a7f48108497449bfe0df98, type: 3}
 --- !u!1 &1982169506
 GameObject:
   m_ObjectHideFlags: 0
