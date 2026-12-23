@@ -243,6 +243,12 @@ namespace Overboard.UI.MainMenu
                 author: "Kryston Schwarze",
                 assetUrl: "https://github.com/krystonschwarze/coolicons/blob/main/icons/svg/fill/round/external-link.svg",
                 authorUrl: "https://github.com/krystonschwarze"
+            ),
+            new(
+                title: "UI Close Sound Effect",
+                author: "LitUpSubway",
+                assetUrl: "https://pixabay.com/sound-effects/technology-ui-close-sfx-513359/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=513359",
+                authorUrl: "https://pixabay.com/users/litupsubway-55283183/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=513359"
             )
         };
 

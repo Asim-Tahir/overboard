@@ -201,3 +201,4 @@ The build scenes are configured in `ProjectSettings/EditorBuildSettings.asset`:
 - [biskit Volume Mute Icon](https://github.com/alekseevnn/biskit-icons/blob/main/icons/volume-mute.svg) by [Nikita Alekseiev](https://github.com/alekseevnn)
 - [biskit Volume Off Icon](https://github.com/alekseevnn/biskit-icons/blob/main/icons/volume-off.svg) by [Nikita Alekseiev](https://github.com/alekseevnn)
 - [coolicons External Link Icon](https://github.com/krystonschwarze/coolicons/blob/main/icons/svg/fill/round/external-link.svg) by [Kryston Schwarze](https://github.com/krystonschwarze)
+- [UI Close Sound Effect](https://pixabay.com/sound-effects/technology-ui-close-sfx-513359/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=513359) by [LitUpSubway](https://pixabay.com/users/litupsubway-55283183/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=513359)
