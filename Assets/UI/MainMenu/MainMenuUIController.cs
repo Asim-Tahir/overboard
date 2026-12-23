@@ -250,6 +250,11 @@ namespace Overboard.UI.MainMenu
                 author: "LitUpSubway",
                 assetUrl: "https://pixabay.com/sound-effects/technology-ui-close-sfx-513359/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=513359",
                 authorUrl: "https://pixabay.com/users/litupsubway-55283183/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=513359"
+            ),
+            new(
+                title: "UI Pop Sound Effect",
+                author: "Unknown",
+                assetUrl: "https://pixabay.com/sound-effects/film-special-effects-ui-pop-sound-316482/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=316482"
             )
         };
 
