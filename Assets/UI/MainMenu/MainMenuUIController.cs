@@ -326,6 +326,7 @@ namespace Overboard.UI.MainMenu
         {
             _root = root;
             UIHoverSound.Attach(_root);
+            UIClickSound.Attach(_root);
 
             _howToPlayPanel = root.Q<VisualElement>("howToPlayPanel");
             _howToPlayDialog = root.Q<VisualElement>("howToPlayDialog");
@@ -404,6 +405,7 @@ namespace Overboard.UI.MainMenu
         private void Unwire()
         {
             UIHoverSound.Detach(_root);
+            UIClickSound.Detach(_root);
 
             if (_playButton != null)
             {
