@@ -24,7 +24,7 @@
         <ui:VisualElement class="control-row">
           <ui:VisualElement class="keycap keycap-s" />
           <ui:VisualElement class="keycap keycap-down" />
-          <ui:Label name="brakeDescLabel" text="Brake" class="control-desc" />
+          <ui:Label name="brakeDescLabel" text="Brake / go back" class="control-desc" />
         </ui:VisualElement>
         <ui:VisualElement class="control-row">
           <ui:VisualElement class="keycap keycap-a" />
