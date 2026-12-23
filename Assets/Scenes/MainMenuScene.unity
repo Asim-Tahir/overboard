@@ -550,6 +550,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Overboard.Audio.SoundEffectManager
   _uiCloseClip: {fileID: 8300000, guid: de77c33c28b3f4a3a8399b99f9045f70, type: 3}
+  _uiPopClip: {fileID: 8300000, guid: 8f4ba598c19df4b69af93483e6dc0eb6, type: 3}
 --- !u!1 &1038453470
 GameObject:
   m_ObjectHideFlags: 0

@@ -16,6 +16,7 @@ namespace Overboard.Audio
 
     [Header("UI Sound Effects")]
     [SerializeField] private AudioClip _uiCloseClip;
+    [SerializeField] private AudioClip _uiPopClip;
 
     private void Awake()
     {
@@ -44,6 +45,12 @@ namespace Overboard.Audio
     public void PlayClose()
     {
       Play(_uiCloseClip);
+    }
+
+    /// <summary>Plays the sound used when a UI panel or dialog pops open.</summary>
+    public void PlayPop()
+    {
+      Play(_uiPopClip);
     }
 
     private void Play(AudioClip clip)
