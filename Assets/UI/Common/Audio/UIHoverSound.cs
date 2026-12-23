@@ -6,7 +6,7 @@ using Overboard.Audio;
 
 namespace Overboard.UI.Common.Audio
 {
-    /// <summary>Plays the hover sound when the pointer moves over an enabled button, slider or inactive tab header.</summary>
+    /// <summary>Plays the hover sound when the pointer moves over an enabled button, slider, dropdown or inactive tab header.</summary>
     [NoAutoStaticsCleanup]
     public static class UIHoverSound
     {
@@ -87,7 +87,7 @@ namespace Overboard.UI.Common.Audio
         {
             while (element != null)
             {
-                if (element is Button or Slider)
+                if (element is Button or Slider or DropdownField)
                     return element.enabledSelf;
 
                 element = element.parent;
