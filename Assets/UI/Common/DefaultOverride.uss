@@ -219,3 +219,84 @@
   display: none;
 }
 /* #endregion */
+
+/* #region Tab View */
+.unity-tab-view__header-container {
+  flex-direction: row;
+  width: 100%;
+  background-color: transparent;
+  margin-bottom: var(--spacing-16);
+}
+
+.unity-tab__header {
+  flex-grow: 1;
+  flex-basis: 0px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-8) var(--spacing-16);
+  background-color: var(--color-button-bg);
+  color: var(--color-text);
+  border-width: var(--spacing-1);
+  border-color: var(--color-button-border);
+  border-radius: 0;
+  cursor: var(--cursor-pointer) 12 2;
+  transition-property: background-color, border-color, color;
+  transition-duration: 0.18s;
+  transition-timing-function: ease-out;
+}
+
+.unity-tab__header:hover {
+  background-color: var(--color-button-hover-bg);
+  border-color: var(--color-accent);
+}
+
+.unity-tab__header:checked {
+  background-color: transparent;
+  color: var(--color-accent);
+  border-color: transparent;
+  cursor: var(--cursor-arrow) 7 2;
+}
+
+.unity-tab__header-underline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--spacing-2);
+  background-color: transparent;
+  transform-origin: 50% 50%;
+  scale: 0 1;
+  transition-property: scale, background-color;
+  transition-duration: 0.18s;
+  transition-timing-function: ease-out;
+}
+
+.unity-tab__header:checked > .unity-tab__header-underline {
+  background-color: var(--color-accent);
+  scale: 1 1;
+}
+
+.unity-tab__header-label {
+  font-size: var(--text-4xl);
+  letter-spacing: var(--spacing-2);
+  color: var(--color-text);
+  cursor: var(--cursor-pointer) 12 2;
+  transition-property: color;
+  transition-duration: 0.18s;
+  transition-timing-function: ease-out;
+}
+
+.unity-tab__header:checked .unity-tab__header-label {
+  color: var(--color-accent);
+  cursor: var(--cursor-arrow) 7 2;
+}
+
+.unity-tab-view__content-viewport {
+  background-color: transparent;
+}
+
+.unity-tab__content-container {
+  height: 136px;
+}
+/* #endregion */
