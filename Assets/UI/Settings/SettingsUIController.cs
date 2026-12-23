@@ -368,6 +368,7 @@ namespace Overboard.UI.Settings
         private void Show()
         {
             RefreshSettingsControls();
+            SoundEffectManager.Instance?.PlayPop();
             _panel.RemoveFromClassList(HIDDEN_CLASS);
             UIShowAnimation.ShowWithPop(_dialog);
             _closeButton?.Focus();
