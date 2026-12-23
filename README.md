@@ -205,4 +205,4 @@ The build scenes are configured in `ProjectSettings/EditorBuildSettings.asset`:
 - [UI Pop Sound Effect](https://pixabay.com/sound-effects/film-special-effects-ui-pop-sound-316482/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=316482) by Unknown
 - [UI Error Sound Effect](https://pixabay.com/sound-effects/film-special-effects-ui-error-pop-515668/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=515668) by [SoundShelfStudio](https://pixabay.com/users/soundshelfstudio-46480698/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=515668)
 - [UI Hover Sound Effect](https://pixabay.com/sound-effects/film-special-effects-ui-sounds-pack-5-19-359747/) by Unknown
-- [UI Click](https://pixabay.com/sound-effects/film-special-effects-ui-sounds-pack-4-2-359741/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=359741) by Unknown
+- [UI Click Sound Effect](https://pixabay.com/sound-effects/film-special-effects-ui-sounds-pack-4-2-359741/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=359741) by Unknown

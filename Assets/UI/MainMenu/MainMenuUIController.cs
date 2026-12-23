@@ -269,7 +269,7 @@ namespace Overboard.UI.MainMenu
                 assetUrl: "https://pixabay.com/sound-effects/film-special-effects-ui-sounds-pack-5-19-359747/"
             ),
             new(
-                title: "UI Click",
+                title: "UI Click Sound Effect",
                 author: "Unknown",
                 assetUrl: "https://pixabay.com/sound-effects/film-special-effects-ui-sounds-pack-4-2-359741/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=359741"
             )
