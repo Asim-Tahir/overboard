@@ -381,6 +381,8 @@ namespace Overboard.UI.Settings
 
         private void Hide()
         {
+            SoundEffectManager.Instance?.PlayClose();
+
             var panel = _panel;
             UIShowAnimation.HideWithPop(_dialog, () => panel.AddToClassList(HIDDEN_CLASS));
         }
