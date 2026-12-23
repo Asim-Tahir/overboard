@@ -261,6 +261,11 @@ namespace Overboard.UI.MainMenu
                 author: "SoundShelfStudio",
                 assetUrl: "https://pixabay.com/sound-effects/film-special-effects-ui-error-pop-515668/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=515668",
                 authorUrl: "https://pixabay.com/users/soundshelfstudio-46480698/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=515668"
+            ),
+            new(
+                title: "UI Hover Sound Effect",
+                author: "Unknown",
+                assetUrl: "https://pixabay.com/sound-effects/film-special-effects-ui-sounds-pack-5-19-359747/"
             )
         };
 
