@@ -255,6 +255,12 @@ namespace Overboard.UI.MainMenu
                 title: "UI Pop Sound Effect",
                 author: "Unknown",
                 assetUrl: "https://pixabay.com/sound-effects/film-special-effects-ui-pop-sound-316482/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=316482"
+            ),
+            new(
+                title: "UI Error Sound Effect",
+                author: "SoundShelfStudio",
+                assetUrl: "https://pixabay.com/sound-effects/film-special-effects-ui-error-pop-515668/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=515668",
+                authorUrl: "https://pixabay.com/users/soundshelfstudio-46480698/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=515668"
             )
         };
 
