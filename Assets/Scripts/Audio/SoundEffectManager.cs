@@ -15,6 +15,7 @@ namespace Overboard.Audio
     [Header("UI Sound Effects")]
     [SerializeField] private AudioClip _uiCloseClip;
     [SerializeField] private AudioClip _uiPopClip;
+    [SerializeField] private AudioClip _uiErrorClip;
 
     private AudioSource _audioSource;
 
@@ -47,6 +48,12 @@ namespace Overboard.Audio
     public void PlayPop()
     {
       Play(_uiPopClip);
+    }
+
+    /// <summary>Plays the sound used when a UI action fails or shows an error.</summary>
+    public void PlayError()
+    {
+      Play(_uiErrorClip);
     }
 
     private void Play(AudioClip clip)
