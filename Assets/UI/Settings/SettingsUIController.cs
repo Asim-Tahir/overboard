@@ -11,6 +11,7 @@ using Overboard.Localization;
 using Overboard.Settings;
 using Overboard.UI.Extensions;
 using Overboard.UI.Common.Animation;
+using Overboard.UI.Common.Audio;
 
 namespace Overboard.UI.Settings
 {
@@ -195,6 +196,7 @@ namespace Overboard.UI.Settings
         {
             _root = root;
             Root = root;
+            UIHoverSound.Attach(_root);
 
             _panel = root.Q<VisualElement>("settingsPanel");
             _dialog = root.Q<VisualElement>("settingsDialog");
@@ -262,6 +264,8 @@ namespace Overboard.UI.Settings
 
         private void Unwire()
         {
+            UIHoverSound.Detach(_root);
+
             if (_closeButton != null)
             {
                 _closeButton.clicked -= ClosePanel;
