@@ -6,6 +6,7 @@ using Overboard.Localization;
 using Overboard.Player;
 using Overboard.Race;
 using Overboard.UI.Settings;
+using Overboard.UI.Common.Audio;
 
 namespace Overboard.UI.HUD
 {
@@ -117,7 +118,9 @@ namespace Overboard.UI.HUD
 
             _lastUIVersion = version;
 
+            UIHoverSound.Detach(Root);
             Root = root;
+            UIHoverSound.Attach(Root);
             UnwireSettingsButton();
 
             _settingsButton = root.Q<Button>("settingsButton");
