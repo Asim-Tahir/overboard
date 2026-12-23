@@ -5,6 +5,7 @@ using FluentValidation.Results;
 using UnityEngine;
 using UnityEngine.UIElements;
 
+using Overboard.Audio;
 using Overboard.Localization;
 using Overboard.Validation;
 using Overboard.Validation.Player;
@@ -187,6 +188,7 @@ namespace Overboard.UI.Selection
             }
             else
             {
+                SoundEffectManager.Instance?.PlayPop();
                 UIShowAnimation.ShowWithPop(panel);
             }
         }
