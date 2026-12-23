@@ -12,6 +12,7 @@ using Overboard.Validation.Player;
 using Overboard.Skateboard;
 using Overboard.UI.Extensions;
 using Overboard.UI.Common.Animation;
+using Overboard.UI.Common.Audio;
 using Overboard.UI.Settings;
 
 namespace Overboard.UI.Selection
@@ -195,6 +196,8 @@ namespace Overboard.UI.Selection
 
         private void Wire(VisualElement root)
         {
+            UIHoverSound.Attach(Root);
+
             _characterNameLabel = root.Q<Label>("characterNameLabel");
             _playerNameTitleLabel = root.Q<Label>("playerNameTitleLabel");
             _playerNameField = root.Q<TextField>("playerNameField");
@@ -237,6 +240,8 @@ namespace Overboard.UI.Selection
 
         private void Unwire()
         {
+            UIHoverSound.Detach(Root);
+
             if (_settingsButton != null) _settingsButton.clicked -= OpenSettings;
 
             if (_characterPrevButton != null && _characterManager != null) _characterPrevButton.clicked -= _characterManager.PrevCharacter;
