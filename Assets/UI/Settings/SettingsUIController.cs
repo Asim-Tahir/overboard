@@ -376,6 +376,11 @@ namespace Overboard.UI.Settings
 
         private void ShowImmediate()
         {
+            if (_panel.ClassListContains(HIDDEN_CLASS))
+            {
+                SoundEffectManager.Instance?.PlayPop();
+            }
+
             _panel.RemoveFromClassList(HIDDEN_CLASS);
             _closeButton?.Focus();
         }
