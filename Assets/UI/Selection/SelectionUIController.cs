@@ -355,6 +355,7 @@ namespace Overboard.UI.Selection
                 ValidationMessage.Get(fieldLabel, result, PlayerNameValidator.MinLength, PlayerNameValidator.MaxLength)
             );
             _playerNameErrorLabel.RemoveFromClassList("hidden");
+            SoundEffectManager.Instance?.PlayError();
         }
 
         private void HidePlayerNameError()
