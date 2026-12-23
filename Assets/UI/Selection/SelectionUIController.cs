@@ -197,6 +197,7 @@ namespace Overboard.UI.Selection
         private void Wire(VisualElement root)
         {
             UIHoverSound.Attach(Root);
+            UIClickSound.Attach(Root);
 
             _characterNameLabel = root.Q<Label>("characterNameLabel");
             _playerNameTitleLabel = root.Q<Label>("playerNameTitleLabel");
@@ -241,6 +242,7 @@ namespace Overboard.UI.Selection
         private void Unwire()
         {
             UIHoverSound.Detach(Root);
+            UIClickSound.Detach(Root);
 
             if (_settingsButton != null) _settingsButton.clicked -= OpenSettings;
 
