@@ -17,13 +17,13 @@ https://github.com/user-attachments/assets/90184c8a-a7b8-4ef9-b61f-ea4edae59fbc
   <tr>
     <td>
       <figure>
-        <img width="1600" alt="Main menu" src="https://github.com/user-attachments/assets/33a1ad39-5d3b-46ed-9ae4-85f1afe7d0a1" />
+        <img width="1600" alt="Main menu" src="https://github.com/user-attachments/assets/f607651f-31ab-48e5-9a28-939ebe5e329c" />
         <figcaption align="center">Main menu</figcaption>
       </figure>
     </td>
     <td>
       <figure>
-        <img width="1600" alt="How to play sub-menu" src="https://github.com/user-attachments/assets/7bfcf960-18f1-4243-ba01-20b9dd784033" />
+        <img width="1600" alt="How to play sub-menu" src="https://github.com/user-attachments/assets/bc4b15ab-b062-4d63-ac40-bf58c146ecc3" />
         <figcaption align="center">How to play sub-menu</figcaption>
       </figure>
     </td>
@@ -31,27 +31,41 @@ https://github.com/user-attachments/assets/90184c8a-a7b8-4ef9-b61f-ea4edae59fbc
   <tr>
     <td>
       <figure>
-        <img width="1600" alt="Settings menu for music and SFX volume levels" src="https://github.com/user-attachments/assets/f1f991fb-e37e-4ac6-90cd-fbe35bf187ca" />
-        <figcaption align="center">Settings menu for adjusting music and SFX volume levels</figcaption>
+        <img width="1600" alt="Credits for used assets in-game" src="https://github.com/user-attachments/assets/4ab6f553-9eea-4668-8448-e32c3cc5cf6c" />
+        <figcaption align="center">Credits for used assets in-game</figcaption>
       </figure>
     </td>
     <td>
       <figure>
-        <img width="1600" alt="Loading screen when transitioning between scenes" src="https://github.com/user-attachments/assets/a5b4d0fd-edab-429d-bd54-d7d7e96ac45e" />
-        <figcaption align="center">Loading screen when transitioning between scenes</figcaption>
+        <img width="1600" alt="Settings menu for music and SFX volume levels" src="https://github.com/user-attachments/assets/d2fbeb84-767e-431d-b5b8-008e1071c3a8" />
+        <figcaption align="center">Settings menu for adjusting music and SFX volume levels</figcaption>
       </figure>
     </td>
   </tr>
   <tr>
     <td>
       <figure>
-        <img width="1600" alt="Character selection" src="https://github.com/user-attachments/assets/f3dd9a15-7929-4152-a072-23c0570989da" />
+        <img width="1600" alt="Settings menu to change language" src="https://github.com/user-attachments/assets/a404263a-e693-4115-bcf0-e4ea17a219a0" />
+        <figcaption align="center">Settings menu for change language</figcaption>
+      </figure>
+    </td>
+    <td>
+      <figure>
+        <img width="1600" alt="Custom character name with validation" src="https://github.com/user-attachments/assets/9d7b39f4-5332-4e1a-98cc-218775334d7b" />
+        <figcaption align="center">Custom character name with validation</figcaption>
+      </figure>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <figure>
+        <img width="1600" alt="Character selection" src="https://github.com/user-attachments/assets/f3afd7c5-b160-43d5-a837-b9f1e74670f6" />
         <figcaption align="center">Character selection</figcaption>
       </figure>
     </td>
     <td>
       <figure>
-        <img width="1600" alt="Skateboard selection" src="https://github.com/user-attachments/assets/b96b079f-44d2-4594-929c-143278a7a136" />
+        <img width="1600" alt="Skateboard selection" src="https://github.com/user-attachments/assets/64035455-887e-42e7-b47a-ed01e10c38ac" />
         <figcaption align="center">Skateboard selection</figcaption>
       </figure>
     </td>
@@ -59,14 +73,28 @@ https://github.com/user-attachments/assets/90184c8a-a7b8-4ef9-b61f-ea4edae59fbc
   <tr>
     <td>
       <figure>
-        <img width="1600" alt="Race countdown" src="https://github.com/user-attachments/assets/e78c3bb6-f3c6-4130-a0b8-34330e91054d" />
-        <figcaption align="center">Race countdown</figcaption>
+        <img width="1600" alt="Loading screen when transitioning between scenes" src="https://github.com/user-attachments/assets/59502ecf-20f5-4a4d-9a3b-2193448c4ae8" />
+        <figcaption align="center">Loading screen when transitioning between scenes</figcaption>
       </figure>
     </td>
     <td>
       <figure>
-        <img width="1600" alt="Start race when start light turn into green" src="https://github.com/user-attachments/assets/3e20951e-1482-43b3-84e9-a0a51d4295dd" />
+        <img width="1600" alt="Race countdown" src="https://github.com/user-attachments/assets/ed30c15b-82e0-4235-a7dd-5f6aaceca0fd" />
+        <figcaption align="center">Race countdown</figcaption>
+      </figure>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <figure>
+        <img width="1600" alt="Start race when start light turn into green" src="https://github.com/user-attachments/assets/bbbefb3d-4acc-45b2-b7d5-3e35fdc7911c" />
         <figcaption align="center">Start race when start light turn into green</figcaption>
+      </figure>
+    </td>
+    <td>
+      <figure>
+        <img width="1600" alt="In-game race" src="https://github.com/user-attachments/assets/6fdd63b7-bb22-4a35-82d6-33a4f09423d8" />
+        <figcaption align="center">In-game race</figcaption>
       </figure>
     </td>
   </tr>
