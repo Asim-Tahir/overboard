@@ -114,7 +114,7 @@ https://github.com/user-attachments/assets/90184c8a-a7b8-4ef9-b61f-ea4edae59fbc
 
 ## Requirements
 
-- Unity **6000.6.12f1** (Unity 6)
+- Unity **6000.7.0f1** (Unity 6.7)
 - A desktop build target supported by Unity
 
 The Unity project is configured for 3D URP and uses the Unity Input System, Cinemachine, and URP packages.
@@ -129,7 +129,7 @@ The Unity project is configured for 3D URP and uses the Unity Input System, Cine
    ```
 
 2. Open the repository folder in Unity Hub.
-3. Select **Unity 6000.6.12f1**.
+3. Select **Unity 6000.7.0f1**.
 4. Open `Assets/Scenes/MainMenuScene.unity` (the starting scene) and press **Play** — or `Assets/Scenes/SelectionScene.unity` to pick a rider and board first, or `Assets/Scenes/GameScene.unity` to play directly (the game scene falls back to a default skateboard when none was selected).
 5. Press **Play** in the Unity Editor.
 
