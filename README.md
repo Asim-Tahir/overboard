@@ -102,12 +102,19 @@ https://github.com/user-attachments/assets/90184c8a-a7b8-4ef9-b61f-ea4edae59fbc
 
 ## Features
 
-- UI Toolkit interface for every screen: main menu, character/skateboard selection, and the race countdown HUD
+- UI Toolkit interface for every screen: main menu, character/skateboard selection, race HUD, settings, and loading
 - Character and skateboard selection with rotating 3D previews, names, and speed/handling stat bars
-- Custom arrow and pointer cursors shared across all UI
+- Custom player-name entry with validation (FluentValidation)
 - Physics-based skateboarding: push, brake, lean with truck steering, ollie, and respawn
 - Third-person skater driven by Animator (idle, push, jump) and attached to the deck
 - Cinemachine orbital follow camera with mouse look
+- AI rivals that race the player around the track
+- Race HUD with lap counter, speedometer, and live rankings
+- Settings screen with audio (music/SFX) and language tabs; pauses the game while open during a race
+- Localization (English and Turkish) via Unity Localization, with locales and string tables delivered through Addressables
+- Loading screen during scene transitions
+- In-game credits dialog listing every third-party asset
+- Custom arrow and pointer cursors shared across all UI
 - ScriptableObject-based skateboard definitions with per-skateboard material customization
 - Keyboard and mouse input via the Unity Input System
 - URP 3D rendering (PC and Mobile pipeline assets)
@@ -117,7 +124,7 @@ https://github.com/user-attachments/assets/90184c8a-a7b8-4ef9-b61f-ea4edae59fbc
 - Unity **6000.7.0f1** (Unity 6.7)
 - A desktop build target supported by Unity
 
-The Unity project is configured for 3D URP and uses the Unity Input System, Cinemachine, and URP packages.
+The Unity project is configured for 3D URP and uses the Unity Input System, Cinemachine, URP, Localization, Addressables, NaughtyAttributes, and FluentValidation packages.
 
 ## Getting Started
 
@@ -158,19 +165,27 @@ The Unity project is configured for 3D URP and uses the Unity Input System, Cine
 
 ```text
 Assets/
-├── Animations/            Player and skateboard animation clips and controllers
-├── Fonts/                 Custom fonts
-├── GameData/              Scriptable object definitions (skateboard items, stats, materials)
-├── InputSystem_Actions.*  Project-wide input actions
-├── Materials/             Material assets
-├── Meshes/                Player, skateboard, and realistic skateboard meshes
-├── Prefabs/               Player and skateboard (preview and playable) prefabs
-├── Scenes/                Main menu, selection and game scenes
-├── Scripts/               C# gameplay scripts (player, skateboard selection and control)
-├── UI/                    UI Toolkit controllers, UXML/USS, shared variables and cursors
-├── Settings/              URP assets, renderers, and volume profiles
-├── TextMesh Pro/          TextMesh Pro resources
-└── Textures/              Texture images
+├── AddressableAssetsData/     Addressables settings and groups (locales, string tables)
+├── Animations/                Player and skateboard animation clips and controllers
+├── Audio/                     Music and SFX clips, main mixer
+├── CartoonTracksPack1/        Third-party cartoon race track asset pack
+├── Editor/                    Editor-only tooling (drawers, randomizer)
+├── Fonts/                     Custom fonts
+├── GameData/                  Scriptable object definitions (characters, skateboards, race routes)
+├── Localization/              Locales and UI string tables (en-US, tr-TR)
+├── MARFTH_Showroom/           Third-party showroom asset pack
+├── Materials/                 Material assets
+├── Meshes/                    Player, skateboard, and realistic skateboard meshes
+├── Prefabs/                   Player, skateboard, and obstacle prefabs
+├── Resources/                 Runtime-loaded UI (shared PanelSettings, Settings/Loading UXML) and rivals
+├── Scenes/                    Main menu, selection and game scenes
+├── Scripts/                   C# gameplay scripts (player, race, rivals, audio, localization)
+├── Settings/                  Input actions, URP assets, renderers, and volume profiles
+├── SpaceZeta_Spotlight/       Third-party spotlight asset pack
+├── Textures/                  Texture images
+├── UI/                        UI Toolkit screens (UXML/USS and controllers)
+├── Validation/                FluentValidation validators (player name)
+└── Xelu Controller & Key Prompts/  Third-party controller and keyboard prompt art
 ```
 
 ## UI
@@ -179,23 +194,27 @@ All UI is UI Toolkit (UXML + USS) rendered through a `PanelRenderer`:
 
 ```text
 Assets/UI/
-├── Common/                Shared Variables.uss design tokens and cursor textures
-├── MainMenu/              MainMenu.uxml/.uss, MainMenuUIController, PanelSettings
+├── Common/                Shared Variables.uss design tokens, icons, and cursor textures
+├── Countdown/             Countdown.uxml/.uss, CountdownUIController
+├── Extensions/            TextElement extensions
+├── HUD/                   HUD.uxml/.uss, HUDUIController (laps, speed, rankings)
+├── Loading/               LoadingUIController (UXML/USS live in Assets/Resources/UI/Loading/)
+├── MainMenu/              MainMenu.uxml/.uss, MainMenuUIController
 ├── Selection/             Selection.uxml/.uss, SelectionUIController
-└── Countdown/             Countdown.uxml/.uss, CountdownUIController
+└── Settings/              SettingsUIController (UXML/USS live in Assets/Resources/UI/Settings/)
 ```
 
 - Each screen's UI logic lives in its controller under `Assets/UI/`; gameplay scripts only handle state, input and previews.
 - `Assets/UI/Common/Variables.uss` holds every color, spacing, font size and cursor used by the UI.
-- `Assets/UI/MainMenu/MainMenuPanelSettings.asset` is the shared PanelSettings for all screens.
+- `Assets/Resources/UI/Common/PanelSettings.asset` is the shared PanelSettings for all screens.
 
 ## Scenes
 
 The build scenes are configured in `ProjectSettings/EditorBuildSettings.asset`:
 
-1. `Assets/Scenes/MainMenuScene.unity` — main menu: Play to selection, How to Play, Quit
-2. `Assets/Scenes/SelectionScene.unity` — choose a rider, then a skateboard, then start the game
-3. `Assets/Scenes/GameScene.unity` — race gameplay with the countdown HUD
+1. `Assets/Scenes/MainMenuScene.unity` — main menu: Play, How to Play, Settings, Credits, Quit
+2. `Assets/Scenes/SelectionScene.unity` — enter a name, choose a rider, then a skateboard, then start the game
+3. `Assets/Scenes/GameScene.unity` — race gameplay against AI rivals with the countdown and race HUD
 
 ## Credit
 
