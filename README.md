@@ -9,7 +9,7 @@ Overboard is a simple 3D skateboarding game where you pick a rider and skateboar
 > [!TIP]
 > For the best experience, turn on the audio.
 
-https://github.com/user-attachments/assets/90184c8a-a7b8-4ef9-b61f-ea4edae59fbc
+https://github.com/user-attachments/assets/dc1169f1-6fdf-4e93-a280-a2da6bb98947
 
 ## Screenshots
 
